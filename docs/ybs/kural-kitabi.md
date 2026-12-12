@@ -33,7 +33,7 @@ Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon**
 | **ESK-3E** *(Takım kuralı)* | 3 | `KURUM_DAYANMA_GUCU_ASILDI` | İsteğe bağlı `kurum_dayanma_gucu_usd` girilmişse ve kalan zarar bu değere ulaşırsa Seviye 3 ve `yikici` işareti atanır (girilmezse çalışmaz). | Üst Komuta / Kriz Masası | 10 dk | Başlangıç krizine `kurum_dayanma_gucu_usd = 200000` girilince `ESK-3A` ile birlikte tetiklenir |
 | **ESK-3F** *(Takım kuralı)* | 3 | `PLAN_GECERSIZ` | Önerilen plan geçerli değilse ("en az zararlı" ise) planı her zaman Üst Komuta / Kriz Masası onaylar. | Üst Komuta / Kriz Masası | 10 dk | `UC-30` (2 → 3); ayrıca `UC-05`, `UC-07` ve `TEST-3A` plan sonrasında Seviye 3 olur |
 
-*Arayüz Durumu:* `kurum_dayanma_gucu_usd` girişi ve `yikici` işareti motorda çalışmaktadır; arayüze henüz eklenmemiştir (Yunus ekleyecektir).
+*Arayüz Durumu:* Yıkıcı zarar uyarısı (`yikici`) artık ekranda gösterilmektedir.
 
 ---
 
@@ -59,7 +59,7 @@ Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon**
 ## 3. Kaynak Kaydırma ve Plan Politikaları
 
 - **Stok Sırası:** Müdahalesiz durumda takvim sırasıyla, planlarda öncelik sırasıyla (`STRATEGIC > HIGH > NORMAL > DEFERRABLE`) dağıtılır.
-- **Ekip Kaydırma:** Plan A ve B'de ortak ekip, bekleyen görev yerine hazır olan görevi öne alabilir. Görev başka bir ekibe devredilemez; ekip kapalıysa görev `EKIP_YOK` olur ve iptal edilemezse `ESK-3B` tetiklenir.
+- **Ekip Kaydırma:** Plan A ve B'de ortak ekip, bekleyen görev yerine hazır olan görevi öne alabilir. Ekip, görev yerine varmadan iş alamaz. Görev başka bir ekibe devredilemez; ekip kapalıysa görev `EKIP_YOK` olur ve iptal edilemezse `ESK-3B` tetiklenir.
 - **Ek Harcama Sınırı:** Varsayılan sınır 75.000 $'dır ve yalnızca acil hava ikmali harcamalarını kapsar. Sınırı aşan plan yasaklanmaz; `ESK-3C` ile Seviye 3 onayına taşınır.
 
 | Plan | İzin Verilen Hamleler | Yasak Hamleler |
