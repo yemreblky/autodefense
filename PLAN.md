@@ -267,7 +267,7 @@ npm test
 
 **Sonrası:** **11.00 kod dondurma** → 11.00–11.30 yedek video (90–120 sn) → 11.30–11.50 son prova → **11.50 teslim**.
 
-**Ekran kararı:** Verildi. Asıl ekran `src/`, gerçek motora bağlandı ve bütün sahneler denendi. `demo/` yedek kalır. Asıl ekranda eksik olanlar: KPI yüzdeleri ve kurum dayanma gücü girişi.
+**Ekran kararı:** Verildi. Asıl ekran `src/`, gerçek motora bağlandı ve bütün sahneler denendi. `demo/` yedek kalır. Yeni özellik eklenmez; kurum dayanma gücü girişi yalnızca `demo/` ekranında kalır. Vakit, belirsizlik ve acil görev kapalı "Gelişmiş" bölümündedir.
 
 **Geride kalırsak çıkarma sırası:** bağımlılık grafiği → Gantt yerine saatli tablo → karar kaydının dışa aktarımı.
 **Dokunulmayacaklar:** üç plan kıyaslaması, çift eskalasyon, karar gerekçesi, TEST-3A/B/C.
