@@ -1,0 +1,492 @@
+{
+ "aciklama": "Takımın sunum senaryosu. Yarışma verisi DEĞİLDİR. Yer ve birlikler kurgudur; dayanaklar 'kaynaklar', bizim seçtiklerimiz 'varsayimlar' alanındadır.",
+ "kaynaklar": [
+  {
+   "konu": "Olayın esini",
+   "deger": "TAG Otoyolu 18 Ocak 2022 gecesi kardan kapandı, ertesi gün kontrollü açıldı",
+   "kaynak": "Hürriyet, 19 Ocak 2022",
+   "url": "https://www.hurriyet.com.tr/gundem/gaziantep-valisi-duyurdu-tag-otoyolu-kontrollu-sekilde-ulasima-acildi-41985761",
+   "guven": "sayfa okundu"
+  },
+  {
+   "konu": "Olayın büyüklüğü",
+   "deger": "1.780 araç ve 2.800 kişi kurtarıldı",
+   "kaynak": "Türkiye Gazetesi, 20 Ocak 2022",
+   "url": "https://www.turkiyegazetesi.com.tr/yasam/817638.aspx",
+   "guven": "sayfa okundu"
+  },
+  {
+   "konu": "Jeneratör yakıtı",
+   "deger": "kW başına saatte 0,07 galon",
+   "kaynak": "FEMA IS-815 eğitimi",
+   "url": "https://emilms.fema.gov/IS0815/groups/90.html",
+   "guven": "sayfa okundu"
+  },
+  {
+   "konu": "Sahra hastanesi gücü",
+   "deger": "Cerrahi sahra hastanesi 20-50 kW; üst değer alındı",
+   "kaynak": "ABD Ordusu, Ukrayna enerji raporu 26-1116",
+   "url": "https://api.army.mil/e2/c/downloads/2026/03/30/c260713f/no-26-1116-powering-the-front-tactical-energy-delivery-and-management-in-the-ukraine-war.pdf",
+   "guven": "arama özeti"
+  },
+  {
+   "konu": "Radar gücü",
+   "deger": "AN/TPQ-53 tipi radar: 60 kW jeneratör",
+   "kaynak": "GlobalSecurity",
+   "url": "https://www.globalsecurity.org/military/systems/ground/an-tpq-53.htm",
+   "guven": "arama özeti"
+  },
+  {
+   "konu": "Su arıtma gücü",
+   "deger": "TWPS sistemi: 60 kW jeneratör",
+   "kaynak": "ABD Ordusu TM 10-4610-309-14",
+   "url": "https://waterdecontamination.tpub.com/TM-10-4610-309-14/TM-10-4610-309-140017.htm",
+   "guven": "arama özeti"
+  },
+  {
+   "konu": "96 saat hedefi",
+   "deger": "Hastaneler 96 saate kadar sürdürme planı yapar (stok zorunluluğu değil)",
+   "kaynak": "Joint Commission",
+   "url": "https://jointcommission.org/standards/standard-faqs/home-care/environment-of-care-ec/000001246",
+   "guven": "arama özeti"
+  },
+  {
+   "konu": "Helikopter",
+   "deger": "UH-60M 5.087 $/uçuş saati (2025, federal olmayan kullanıcı)",
+   "kaynak": "Military Machine, ABD savunma ücretini aktarıyor",
+   "url": "https://militarymachine.com/black-hawk-helicopter-cost",
+   "guven": "ikincil kaynak okundu"
+  },
+  {
+   "konu": "Tahliyenin önemi",
+   "deger": "ABD ordusunda ağır yaralı için 60 dakika standardı",
+   "kaynak": "JAMA Surgery 2016, Kotwal ve ark.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26422778/",
+   "guven": "arama özeti"
+  },
+  {
+   "konu": "Gecikme cezası ve teminat",
+   "deger": "Günlük binde 2; %6 kesin teminat",
+   "kaynak": "senaryo-3-gercekci.json kaynakları",
+   "url": "https://www.lexpera.com.tr/mevzuat/genelgeler/2557-sayili-genelge-2557",
+   "guven": "takım setinden aktarıldı"
+  }
+ ],
+ "varsayimlar": [
+  "Yer, birlik ve görevler kurgudur; gerçek bir harekâtı anlatmaz",
+  "Asgari yakıt: hastane ve radar 72, su arıtma 48 saatlik. Tam: 96 ve 72 saatlik",
+  "Bidon 20 litre; miktar = kW x 0,07 galon x 3,785 x saat / 20, yukarı yuvarlanır",
+  "Hava ikmali: sorti başına 3 uçuş saati ve 1,5 acil çarpanı. Yakıt 2 sorti, 70 bidon; diğerleri 1 sorti",
+  "Görev süreleri, toleranslar, ekip atamaları, depo miktarları ve sözleşme bedelleri",
+  "Saatlik ceza = ekip bekleme 320 $ (ertelenebilirde 160 $) + boşluğu helikopterle kapatma (stratejik 5.087 $, HIGH bunun %25'i) + sözleşmenin binde 2'si / 24",
+  "İptal bedeli = sözleşmenin %31'i (%6 teminat + %25 elde kalan malzeme; %25 kaynaksızdır)",
+  "Bütçe sınırı, makam ve SLA yarışma verisinden alındı",
+  "Ekipler, aksi girilmedikçe 0. saatte görev yerindedir. Görevler arası yol süresi görev süresinin içindedir"
+ ],
+ "scenario_id": "SUNUM-FIRTINA",
+ "title": "Kar Fırtınası: Yakıt Konvoyu Yolda Kaldı",
+ "simulation_start_hour": 0,
+ "planning_horizon_hours": 48,
+ "max_rebalancing_budget_usd": 75000,
+ "escalation_rules": {
+  "level_1_operational": {
+   "label": "Seviye 1 — Operasyonel",
+   "owner": "Saha Planlama Sorumlusu",
+   "sla_minutes": 30,
+   "condition": "Yalnızca NORMAL veya DEFERRABLE görevler tolerans içinde öteleniyor"
+  },
+  "level_2_tactical": {
+   "label": "Seviye 2 — Taktik",
+   "owner": "Operasyon & Lojistik Koordinasyon Merkezi",
+   "sla_minutes": 15,
+   "condition": "HIGH öncelikli görev etkileniyor veya görevler arası stok/ekip kaydırması gerekiyor"
+  },
+  "level_3_strategic": {
+   "label": "Seviye 3 — Stratejik / Kriz Masası",
+   "owner": "Üst Komuta / Kriz Masası",
+   "sla_minutes": 10,
+   "condition": "STRATEGIC görev toleransını aşıyor, iptal riski doğuyor veya ek maliyet 75.000 USD üstünde"
+  }
+ },
+ "supply_hubs": [
+  {
+   "supply_id": "SUP-HUB-1",
+   "name": "Batı Yakıt Deposu",
+   "item": "Motorin, 20 litrelik bidon",
+   "planned_delivery_hour": 4,
+   "planned_units": 240,
+   "delay_hours": 10,
+   "delivered_ratio": 0.9,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 70,
+   "emergency_airlift_cost_usd": 45783,
+   "status": "DELAYED"
+  },
+  {
+   "supply_id": "SUP-HUB-2",
+   "name": "Merkez Muhabere Deposu",
+   "item": "Şifreli telsiz seti",
+   "planned_delivery_hour": 6,
+   "planned_units": 20,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": false,
+   "emergency_airlift_lead_hours": 0,
+   "emergency_airlift_max_units": 0,
+   "emergency_airlift_cost_usd": 0,
+   "status": "ON_TIME"
+  },
+  {
+   "supply_id": "SUP-HUB-3",
+   "name": "Tıbbi Malzeme Deposu",
+   "item": "Acil tıbbi set",
+   "planned_delivery_hour": 6,
+   "planned_units": 50,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 30,
+   "emergency_airlift_cost_usd": 22892,
+   "status": "ON_TIME"
+  },
+  {
+   "supply_id": "SUP-HUB-4",
+   "name": "Batarya Deposu",
+   "item": "İHA ve sensör bataryası",
+   "planned_delivery_hour": 8,
+   "planned_units": 65,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 45,
+   "emergency_airlift_cost_usd": 22892,
+   "status": "ON_TIME"
+  }
+ ],
+ "local_buffer_inventory": {
+  "SUP-HUB-1": 40,
+  "SUP-HUB-2": 5,
+  "SUP-HUB-3": 10,
+  "SUP-HUB-4": 10
+ },
+ "shared_teams": [
+  {
+   "team_id": "TEAM-ALPHA",
+   "name": "Enerji Ekibi Alpha",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-BRAVO",
+   "name": "Muhabere ve Radar Ekibi Bravo",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-CHARLIE",
+   "name": "Lojistik ve Sıhhiye Ekibi Charlie",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-DELTA",
+   "name": "İHA ve Sensör Ekibi Delta",
+   "max_concurrent_missions": 1
+  }
+ ],
+ "frontline_missions": [
+  {
+   "mission_id": "MSN-01",
+   "name": "Sahra Hastanesinin Enerjisi",
+   "priority": "STRATEGIC",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 64,
+   "min_partial_units": 48,
+   "shared_team": "TEAM-ALPHA",
+   "scheduled_start_hour": 6,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 2,
+   "contract_value_usd": 8000000,
+   "delay_penalty_per_hour_usd": 6074,
+   "cancellation_penalty_usd": 2480000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-04"
+   ],
+   "quantity_basis": {
+    "kW": 50,
+    "tam_saat": 96,
+    "asgari_saat": 72
+   }
+  },
+  {
+   "mission_id": "MSN-02",
+   "name": "Hava Gözetleme Radarının Enerjisi",
+   "priority": "STRATEGIC",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 77,
+   "min_partial_units": 58,
+   "shared_team": "TEAM-BRAVO",
+   "scheduled_start_hour": 8,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 3,
+   "contract_value_usd": 11000000,
+   "delay_penalty_per_hour_usd": 6324,
+   "cancellation_penalty_usd": 3410000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-03"
+   ],
+   "quantity_basis": {
+    "kW": 60,
+    "tam_saat": 96,
+    "asgari_saat": 72
+   }
+  },
+  {
+   "mission_id": "MSN-03",
+   "name": "Şifreli Haberleşme Hattı",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-2",
+   "required_units": 20,
+   "min_partial_units": 15,
+   "shared_team": "TEAM-BRAVO",
+   "scheduled_start_hour": 12,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 4,
+   "contract_value_usd": 3000000,
+   "delay_penalty_per_hour_usd": 1842,
+   "cancellation_penalty_usd": 930000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-06"
+   ]
+  },
+  {
+   "mission_id": "MSN-04",
+   "name": "Yaralı Tahliye Koridoru",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-3",
+   "required_units": 24,
+   "min_partial_units": 18,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 11,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 5,
+   "contract_value_usd": 2500000,
+   "delay_penalty_per_hour_usd": 1800,
+   "cancellation_penalty_usd": 775000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-09"
+   ]
+  },
+  {
+   "mission_id": "MSN-05",
+   "name": "Su Arıtma Tesisi",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 58,
+   "min_partial_units": 39,
+   "shared_team": "TEAM-ALPHA",
+   "scheduled_start_hour": 12,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 8,
+   "contract_value_usd": 3500000,
+   "delay_penalty_per_hour_usd": 1883,
+   "cancellation_penalty_usd": 1085000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [],
+   "quantity_basis": {
+    "kW": 60,
+    "tam_saat": 72,
+    "asgari_saat": 48
+   }
+  },
+  {
+   "mission_id": "MSN-06",
+   "name": "İHA Keşif Uçuşları",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-4",
+   "required_units": 40,
+   "min_partial_units": 30,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 17,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 5,
+   "contract_value_usd": 4000000,
+   "delay_penalty_per_hour_usd": 1925,
+   "cancellation_penalty_usd": 1240000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-08"
+   ]
+  },
+  {
+   "mission_id": "MSN-07",
+   "name": "İkmal Konvoyunun Yakıt Dolumu",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 50,
+   "min_partial_units": 40,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 7,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 10,
+   "contract_value_usd": 80000,
+   "delay_penalty_per_hour_usd": 327,
+   "cancellation_penalty_usd": 24800,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-08",
+   "name": "Sınır Sensörlerinin Batarya Değişimi",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-4",
+   "required_units": 30,
+   "min_partial_units": 20,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 21,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 8,
+   "contract_value_usd": 600000,
+   "delay_penalty_per_hour_usd": 370,
+   "cancellation_penalty_usd": 186000,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-09",
+   "name": "Köylere Tıbbi Malzeme Dağıtımı",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-3",
+   "required_units": 30,
+   "min_partial_units": 20,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 21,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 8,
+   "contract_value_usd": 300000,
+   "delay_penalty_per_hour_usd": 345,
+   "cancellation_penalty_usd": 93000,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-10",
+   "name": "Eğitim Alanı Yakıt Yedeği",
+   "priority": "DEFERRABLE",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 30,
+   "min_partial_units": 0,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 26,
+   "duration_hours": 2,
+   "max_delay_tolerance_hours": 12,
+   "contract_value_usd": 40000,
+   "delay_penalty_per_hour_usd": 163,
+   "cancellation_penalty_usd": 12400,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  }
+ ],
+ "stress_test_presets": [
+  {
+   "id": "SAHNE-1",
+   "name": "Sakin gün: her şey zamanında",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1
+   }
+  },
+  {
+   "id": "SAHNE-2",
+   "name": "Tıbbi setlerin %80'i geldi",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delivered_ratio": 0.8
+   }
+  },
+  {
+   "id": "SAHNE-3",
+   "name": "Yakıt 4 saat gecikti",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 4,
+    "SUP-HUB-1.delivered_ratio": 1
+   }
+  },
+  {
+   "id": "SAHNE-4",
+   "name": "Yakıt 4 saat geç, %85'i geldi: stok kaydırma yetiyor",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 4,
+    "SUP-HUB-1.delivered_ratio": 0.85
+   }
+  },
+  {
+   "id": "SAHNE-5",
+   "name": "Fırtına büyüyor: 16 saat gecikme",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 16
+   }
+  },
+  {
+   "id": "SAHNE-6",
+   "name": "Yakıtın yarısı yolda kaldı (%50)",
+   "changes": {
+    "SUP-HUB-1.delivered_ratio": 0.5
+   }
+  },
+  {
+   "id": "SAHNE-7",
+   "name": "Üç depo birden: yakıt, tıbbi set, batarya",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 12,
+    "SUP-HUB-4.delay_hours": 18
+   }
+  },
+  {
+   "id": "SAHNE-8",
+   "name": "Onay gecikti: karar 6. saatte",
+   "changes": {
+    "karar_saati": 6
+   }
+  },
+  {
+   "id": "SAHNE-9",
+   "name": "Fırtınada uçuş yok",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_available": false
+   }
+  },
+  {
+   "id": "SAHNE-10",
+   "name": "Tam çöküş: ikmal, yedek ve uçuş yok",
+   "changes": {
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "SUP-HUB-2.emergency_airlift_available": false,
+    "local_buffer_inventory.SUP-HUB-2": 0,
+    "SUP-HUB-3.delivered_ratio": 0,
+    "SUP-HUB-3.emergency_airlift_available": false,
+    "local_buffer_inventory.SUP-HUB-3": 0,
+    "SUP-HUB-4.delivered_ratio": 0,
+    "SUP-HUB-4.emergency_airlift_available": false,
+    "local_buffer_inventory.SUP-HUB-4": 0
+   }
+  },
+  {
+   "id": "SAHNE-11",
+   "name": "Yakıt geldi ama Bravo ekibi karda kaldı",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "TEAM-BRAVO.ready_hour": 14
+   }
+  }
+ ]
+}

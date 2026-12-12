@@ -1,0 +1,51 @@
+{
+ "aciklama": "Örnek şirketler; gerçek bir şirket değildir. Ciro, KOBİ sınırlarından; kâr marjı (%3,08) ve özkaynak (%46,7 = 1 - %53,3 borç) imalat sanayi ortalamasından. VARSAYIM: varlık = ciro, nakit = cironun %5'i.",
+ "siniflar": [
+  {
+   "id": "KARSILANIR",
+   "ad": "Yıllık kârdan karşılanır",
+   "kosul": "zarar <= yıllık net kâr"
+  },
+  {
+   "id": "NAKIT_SIKISIR",
+   "ad": "Nakit sıkışır",
+   "kosul": "zarar <= nakit"
+  },
+  {
+   "id": "OZKAYNAK_ERIR",
+   "ad": "Özkaynak erir, kredi gerekir",
+   "kosul": "zarar <= özkaynak"
+  },
+  {
+   "id": "BATIRIR",
+   "ad": "Şirketi batırır",
+   "kosul": "zarar > özkaynak (borca batık)"
+  }
+ ],
+ "profiller": [
+  {
+   "id": "KUCUK",
+   "ad": "Küçük işletme (100 milyon TL ciro)",
+   "ciro_usd": 1965212,
+   "yillik_net_kar_usd": 60529,
+   "nakit_usd": 98261,
+   "ozkaynak_usd": 917754
+  },
+  {
+   "id": "ORTA",
+   "ad": "Orta işletme (1 milyar TL ciro)",
+   "ciro_usd": 19652118,
+   "yillik_net_kar_usd": 605285,
+   "nakit_usd": 982606,
+   "ozkaynak_usd": 9177539
+  },
+  {
+   "id": "BUYUK",
+   "ad": "Büyük işletme (10 milyar TL ciro, varsayım)",
+   "ciro_usd": 196521182,
+   "yillik_net_kar_usd": 6052852,
+   "nakit_usd": 9826059,
+   "ozkaynak_usd": 91775392
+  }
+ ]
+}

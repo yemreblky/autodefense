@@ -1,0 +1,310 @@
+{
+ "aciklama": "En küçük olaydan şirketi batırabilecek olaya kadar. Sayılar varsayımdır. 'carpan' yarışma verisindeki para ve birimleri büyütür/küçültür, 'changes' What-If değişikliğidir. 'olculen' alanını motor/olcek-testi.ts yazar.",
+ "senaryolar": [
+  {
+   "id": "OL-01",
+   "name": "Hiç sapma yok",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 1
+   },
+   "beklenen": {
+    "onerilen": "C",
+    "krizSeviyesi": 0,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "C",
+    "krizSeviyesi": 0,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 0,
+    "mudahalesizMaliyet": 0,
+    "planMaliyeti": 0,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-02",
+   "name": "Yalnızca 1 saat gecikme, tampon karşılıyor",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 1,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 1
+   },
+   "beklenen": {
+    "onerilen": "C",
+    "krizSeviyesi": 0,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "C",
+    "krizSeviyesi": 0,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 0,
+    "mudahalesizMaliyet": 0,
+    "planMaliyeti": 0,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-03",
+   "name": "Kuruşluk kriz: bütün paralar 1/1000",
+   "carpan": {
+    "para": 0.001
+   },
+   "changes": {},
+   "beklenen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296,
+    "planMaliyeti": 75.5,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-04",
+   "name": "Başlangıç krizi, paralar 1.000 kat (296 milyon $)",
+   "carpan": {
+    "para": 1000
+   },
+   "changes": {},
+   "beklenen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296000000,
+    "planMaliyeti": 75500000,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-05",
+   "name": "Dev lojistik: birimler 10.000, paralar 100.000 kat",
+   "carpan": {
+    "para": 100000,
+    "birim": 10000
+   },
+   "changes": {},
+   "beklenen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 29600000000,
+    "planMaliyeti": 7550000000,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-06",
+   "name": "Paralar büyük, bütçe sınırı küçük kaldı",
+   "carpan": {
+    "para": 1000
+   },
+   "changes": {
+    "max_rebalancing_budget_usd": 75000
+   },
+   "beklenen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": true
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": true,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296000000,
+    "planMaliyeti": 75500000,
+    "korunanStratejik": 2,
+    "uyarilar": [
+     "Ek harcama (42.000.000 $) bütçe sınırını 41.925.000 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "OL-07",
+   "name": "Şirket batıran çözüm: hava ikmali 50 milyon $",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_cost_usd": 50000000
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "uyariVar": true
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": true,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296000,
+    "planMaliyeti": 50033500,
+    "korunanStratejik": 2,
+    "uyarilar": [
+     "Ek harcama (50.000.000 $) bütçe sınırını 49.925.000 $ aşıyor",
+     "Bu plan, müdahale etmemekten 49.737.500 $ daha pahalı"
+    ]
+   }
+  },
+  {
+   "id": "OL-08",
+   "name": "Çözüm krizden 1 $ ucuz",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_cost_usd": 262499,
+    "max_rebalancing_budget_usd": 1000000
+   },
+   "beklenen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296000,
+    "planMaliyeti": 295999,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-09",
+   "name": "Çözüm krizden 1 $ pahalı",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_cost_usd": 262501,
+    "max_rebalancing_budget_usd": 1000000
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "uyariVar": true
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": true,
+    "oneriTuru": "GECERLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 296000,
+    "planMaliyeti": 296001,
+    "korunanStratejik": 2,
+    "uyarilar": [
+     "Bu plan, müdahale etmemekten 1 $ daha pahalı"
+    ]
+   }
+  },
+  {
+   "id": "OL-10",
+   "name": "Tek görev iptali 1 milyar $",
+   "changes": {
+    "MSN-01.cancellation_penalty_usd": 1000000000,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "local_buffer_inventory.SUP-HUB-1": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "A",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 1000265000,
+    "planMaliyeti": 1000265000,
+    "korunanStratejik": 0,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-11",
+   "name": "Tam çöküş: hiç teslimat, stok, hava ikmali ve ekip yok",
+   "changes": {
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "SUP-HUB-3.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "local_buffer_inventory.SUP-HUB-2": 0,
+    "local_buffer_inventory.SUP-HUB-3": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "SUP-HUB-3.emergency_airlift_available": false,
+    "TEAM-ALPHA.max_concurrent_missions": 0,
+    "TEAM-BRAVO.max_concurrent_missions": 0,
+    "TEAM-CHARLIE.max_concurrent_missions": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "uyariVar": false
+   },
+   "olculen": {
+    "onerilen": "A",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 614000,
+    "planMaliyeti": 614000,
+    "korunanStratejik": 0,
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "OL-12",
+   "name": "Gecikme 1 yıl (8.760 saat)",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 8760
+   },
+   "beklenen": {
+    "krizSeviyesi": 3
+   },
+   "olculen": {
+    "onerilen": "B",
+    "krizSeviyesi": 3,
+    "uyariVar": false,
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "seviye": 3,
+    "mudahalesizMaliyet": 445000,
+    "planMaliyeti": 133000,
+    "korunanStratejik": 2,
+    "uyarilar": []
+   }
+  }
+ ]
+}

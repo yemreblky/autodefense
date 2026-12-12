@@ -1,0 +1,118 @@
+[
+ {
+  "id": "HV-01",
+  "name": "Teslimat oranı 1'den büyük",
+  "changes": {
+   "SUP-HUB-1.delivered_ratio": 1.2
+  },
+  "beklenenHata": "GECERSIZ_ORAN"
+ },
+ {
+  "id": "HV-02",
+  "name": "Negatif gecikme",
+  "changes": {
+   "SUP-HUB-1.delay_hours": -4
+  },
+  "beklenenHata": "GECERSIZ_GECIKME"
+ },
+ {
+  "id": "HV-03",
+  "name": "Boş gecikme alanı",
+  "changes": {
+   "SUP-HUB-1.delay_hours": null
+  },
+  "beklenenHata": "GECERSIZ_GECIKME"
+ },
+ {
+  "id": "HV-04",
+  "name": "Metin olarak girilmiş oran",
+  "changes": {
+   "SUP-HUB-1.delivered_ratio": "0.5"
+  },
+  "beklenenHata": "GECERSIZ_ORAN"
+ },
+ {
+  "id": "HV-05",
+  "name": "Olmayan ikmal noktası",
+  "changes": {
+   "MSN-01.depends_on_supply": "SUP-HUB-9"
+  },
+  "beklenenHata": "BILINMEYEN_IKMAL"
+ },
+ {
+  "id": "HV-06",
+  "name": "Olmayan ekip",
+  "changes": {
+   "MSN-01.shared_team": "TEAM-DELTA"
+  },
+  "beklenenHata": "BILINMEYEN_EKIP"
+ },
+ {
+  "id": "HV-07",
+  "name": "Döngüsel bağımlılık",
+  "changes": {
+   "MSN-04.downstream_dependent_missions": [
+    "MSN-01"
+   ]
+  },
+  "beklenenHata": "DONGUSEL_BAGIMLILIK"
+ },
+ {
+  "id": "HV-08",
+  "name": "Kısmi miktar tam miktardan büyük",
+  "changes": {
+   "MSN-01.min_partial_units": 40
+  },
+  "beklenenHata": "KISMI_TAMDAN_BUYUK"
+ },
+ {
+  "id": "HV-09",
+  "name": "Boş görev listesi",
+  "changes": {
+   "frontline_missions": []
+  },
+  "beklenenHata": "GOREV_LISTESI_BOS"
+ },
+ {
+  "id": "HV-10",
+  "name": "Tanımsız öncelik adı",
+  "changes": {
+   "MSN-07.priority": "MEDIUM"
+  },
+  "beklenenHata": "BILINMEYEN_ONCELIK"
+ },
+ {
+  "id": "HV-11",
+  "name": "Negatif tampon stok",
+  "changes": {
+   "local_buffer_inventory.SUP-HUB-1": -5
+  },
+  "beklenenHata": "GECERSIZ_TAMPON"
+ },
+ {
+  "id": "HV-12",
+  "name": "Olmayan bağımlı görev",
+  "changes": {
+   "MSN-01.downstream_dependent_missions": [
+    "MSN-99"
+   ]
+  },
+  "beklenenHata": "BILINMEYEN_BAGIMLI_GOREV"
+ },
+ {
+  "id": "HV-13",
+  "name": "Tekrar eden görev kimliği",
+  "changes": {
+   "MSN-08.mission_id": "MSN-07"
+  },
+  "beklenenHata": "TEKRAR_EDEN_ID"
+ },
+ {
+  "id": "HV-14",
+  "name": "Negatif bütçe",
+  "changes": {
+   "max_rebalancing_budget_usd": -1
+  },
+  "beklenenHata": "GECERSIZ_BUTCE"
+ }
+]

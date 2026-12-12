@@ -1,0 +1,1125 @@
+{
+ "veri": "senaryo-3-gercekci.json",
+ "olaylar": [
+  {
+   "id": "GR-01",
+   "name": "Sapma yok",
+   "changes": {},
+   "beklenenKrizSeviyesi": 0,
+   "olculen": {
+    "krizSeviyesi": 0,
+    "kural": "ESK-0",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 0,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 0,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-02",
+   "name": "Batarya 1 saat geç, görevlerden önce geliyor",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 1
+   },
+   "beklenenKrizSeviyesi": 0,
+   "olculen": {
+    "krizSeviyesi": 0,
+    "kural": "ESK-0",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 0,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 0,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-03",
+   "name": "Jeneratör 4 saat geç, tampon ilk görevi karşılamıyor ama zamanında geliyor",
+   "changes": {
+    "SUP-HUB-4.delay_hours": 4
+   },
+   "beklenenKrizSeviyesi": 0,
+   "olculen": {
+    "krizSeviyesi": 0,
+    "kural": "ESK-0",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 0,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 0,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-04",
+   "name": "Yakıt %80 geldi, toplam yetiyor",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.8
+   },
+   "beklenenKrizSeviyesi": 0,
+   "olculen": {
+    "krizSeviyesi": 0,
+    "kural": "ESK-0",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 0,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 0,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-05",
+   "name": "Yalnız eğitim deposuna batarya yetmiyor",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0.6
+   },
+   "beklenenKrizSeviyesi": 1,
+   "olculen": {
+    "krizSeviyesi": 1,
+    "kural": "ESK-1A",
+    "onerilen": "A",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 1,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 46500,
+    "planMaliyeti": 46500,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-06",
+   "name": "Devriye yakıtı eksik",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.5
+   },
+   "beklenenKrizSeviyesi": 1,
+   "olculen": {
+    "krizSeviyesi": 1,
+    "kural": "ESK-1A",
+    "onerilen": "A",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 1,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 248000,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-07",
+   "name": "Devriye yakıtı eksik, hava ikmali yok",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.5,
+    "SUP-HUB-3.emergency_airlift_available": false
+   },
+   "beklenenKrizSeviyesi": 1,
+   "olculen": {
+    "krizSeviyesi": 1,
+    "kural": "ESK-1A",
+    "onerilen": "A",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 1,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 248000,
+    "planMaliyeti": 0,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-08",
+   "name": "Radar bağlantısı 2 saat uzuyor, sensör görevi ekip bekliyor",
+   "changes": {
+    "MSN-07.scheduled_start_hour": 16,
+    "MSN-05.duration_hours": 6
+   },
+   "beklenenKrizSeviyesi": 1,
+   "olculen": {
+    "krizSeviyesi": 1,
+    "kural": "ESK-1A",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 1,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 806,
+    "planMaliyeti": 806,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-09",
+   "name": "Batarya 4 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 4
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2A",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 12814,
+    "planMaliyeti": 12814,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-10",
+   "name": "Telsiz 5 saat geç",
+   "changes": {
+    "SUP-HUB-2.delay_hours": 5
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2A",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 20313,
+    "planMaliyeti": 20313,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-11",
+   "name": "Yakıt 6 saat geç",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 6
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2A",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 7788,
+    "planMaliyeti": 7788,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-12",
+   "name": "Jeneratör 8 saat geç",
+   "changes": {
+    "SUP-HUB-4.delay_hours": 8
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2A",
+    "onerilen": "C",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 10489,
+    "planMaliyeti": 10489,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-13",
+   "name": "Jeneratör 12 saat geç, HIGH toleransı aşılıyor",
+   "changes": {
+    "SUP-HUB-4.delay_hours": 12
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2A",
+    "onerilen": "A",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 24053,
+    "planMaliyeti": 3780,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-14",
+   "name": "İkinci yakıt partisi 24 saat geç, NORMAL tolerans aşılıyor",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 24,
+    "SUP-HUB-3.delivered_ratio": 0.6,
+    "local_buffer_inventory.SUP-HUB-3": 140
+   },
+   "beklenenKrizSeviyesi": 2,
+   "olculen": {
+    "krizSeviyesi": 2,
+    "kural": "ESK-2D",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 3870,
+    "planMaliyeti": 60000,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Bu plan, müdahale etmemekten 56.130 $ daha pahalı"
+    ]
+   }
+  },
+  {
+   "id": "GR-15",
+   "name": "Batarya 5 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 5
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 23155,
+    "planMaliyeti": 60000,
+    "mudahalesizEtki": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Bu plan, müdahale etmemekten 36.845 $ daha pahalı"
+    ]
+   }
+  },
+  {
+   "id": "GR-16",
+   "name": "Batarya 10 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 76816,
+    "planMaliyeti": 60000,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-17",
+   "name": "Batarya 24 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 24
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 576134,
+    "planMaliyeti": 370860,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-18",
+   "name": "Batarya yarım geldi, 10 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10,
+    "SUP-HUB-1.delivered_ratio": 0.5
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 431360,
+    "planMaliyeti": 60000,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-19",
+   "name": "Telsiz 12 saat geç",
+   "changes": {
+    "SUP-HUB-2.delay_hours": 12
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 76306,
+    "planMaliyeti": 45610,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "KARSILANIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-20",
+   "name": "Jeneratör hiç gelmiyor, hava ikmali mümkün değil",
+   "changes": {
+    "SUP-HUB-4.delay_hours": 0,
+    "SUP-HUB-4.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-4": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 1922000,
+    "planMaliyeti": 1922000,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-21",
+   "name": "Yakıt hiç gelmiyor",
+   "changes": {
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 1550000,
+    "planMaliyeti": 308000,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-22",
+   "name": "Batarya ve yakıt 12 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 12,
+    "SUP-HUB-3.delay_hours": 12
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 121943,
+    "planMaliyeti": 120000,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (120.000 $) bütçe sınırını 45.000 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-23",
+   "name": "Batarya ve telsiz 12 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 12,
+    "SUP-HUB-2.delay_hours": 12
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 174954,
+    "planMaliyeti": 105610,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (96.400 $) bütçe sınırını 21.400 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-24",
+   "name": "Dört ikmal noktası birden 12 saat geç",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 12,
+    "SUP-HUB-2.delay_hours": 12,
+    "SUP-HUB-3.delay_hours": 12,
+    "SUP-HUB-4.delay_hours": 12
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 198249,
+    "planMaliyeti": 169390,
+    "mudahalesizEtki": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (156.400 $) bütçe sınırını 81.400 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-25",
+   "name": "Alpha ekibi kullanılamıyor",
+   "changes": {
+    "TEAM-ALPHA.max_concurrent_missions": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 1,
+    "mudahalesizZarar": 6510000,
+    "planMaliyeti": 6510000,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "NAKIT_SIKISIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "NAKIT_SIKISIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-26",
+   "name": "Delta ekibi kullanılamıyor",
+   "changes": {
+    "TEAM-DELTA.max_concurrent_missions": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 1906500,
+    "planMaliyeti": 1906500,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-27",
+   "name": "Batarya 10 saat geç, hava ikmali fiyatı 3 kat",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10,
+    "SUP-HUB-1.emergency_airlift_cost_usd": 180000
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 76816,
+    "planMaliyeti": 180000,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (180.000 $) bütçe sınırını 105.000 $ aşıyor",
+     "Bu plan, müdahale etmemekten 103.184 $ daha pahalı"
+    ]
+   }
+  },
+  {
+   "id": "GR-28",
+   "name": "Batarya 10 saat geç, kötü hava nedeniyle uçuş yok",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10,
+    "SUP-HUB-1.emergency_airlift_available": false
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 1,
+    "mudahalesizZarar": 76816,
+    "planMaliyeti": 76816,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-29",
+   "name": "Batarya 10 saat geç, karar 4 saat gecikti",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10,
+    "karar_saati": 4
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 2,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 76816,
+    "planMaliyeti": 66407,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-30",
+   "name": "Batarya 10 saat geç, karar 12 saat gecikti",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 10,
+    "karar_saati": 12
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3A",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 1,
+    "mudahalesizZarar": 76816,
+    "planMaliyeti": 76816,
+    "mudahalesizEtki": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "NAKIT_SIKISIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-31",
+   "name": "Batarya ve telsiz hiç gelmiyor",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 10276500,
+    "planMaliyeti": 452900,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "OZKAYNAK_ERIR",
+     "ORTA": "KARSILANIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (96.400 $) bütçe sınırını 21.400 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-32",
+   "name": "Batarya ve telsiz hiç gelmiyor, tampon da boş",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "local_buffer_inventory.SUP-HUB-2": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "B",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 10586500,
+    "planMaliyeti": 2622900,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (96.400 $) bütçe sınırını 21.400 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-33",
+   "name": "Aynı kriz, uçuş da yok",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "local_buffer_inventory.SUP-HUB-2": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "SUP-HUB-2.emergency_airlift_available": false
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 0,
+    "mudahalesizZarar": 10586500,
+    "planMaliyeti": 10586500,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-34",
+   "name": "Hiçbir ikmal gelmiyor, tampon var",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0,
+    "SUP-HUB-4.delay_hours": 0,
+    "SUP-HUB-4.delivered_ratio": 0
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "B",
+    "oneriTuru": "GECERLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 11826500,
+    "planMaliyeti": 1132900,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": [
+     "Ek harcama (156.400 $) bütçe sınırını 81.400 $ aşıyor"
+    ]
+   }
+  },
+  {
+   "id": "GR-35",
+   "name": "Tam çöküş: ikmal, tampon ve uçuş yok",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-2": 0,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-3": 0,
+    "SUP-HUB-4.delay_hours": 0,
+    "SUP-HUB-4.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-4": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "SUP-HUB-2.emergency_airlift_available": false,
+    "SUP-HUB-3.emergency_airlift_available": false
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 0,
+    "mudahalesizZarar": 12136500,
+    "planMaliyeti": 12136500,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "BATIRIR",
+     "BUYUK": "OZKAYNAK_ERIR"
+    },
+    "uyarilar": []
+   }
+  },
+  {
+   "id": "GR-36",
+   "name": "Jeneratör hiç gelmiyor, küçük işletmenin özkaynağı dayanma gücü girildi",
+   "changes": {
+    "SUP-HUB-4.delivered_ratio": 0,
+    "local_buffer_inventory.SUP-HUB-4": 0,
+    "kurum_dayanma_gucu_usd": 917754
+   },
+   "beklenenKrizSeviyesi": 3,
+   "olculen": {
+    "krizSeviyesi": 3,
+    "kural": "ESK-3B",
+    "onerilen": "A",
+    "oneriTuru": "EN_AZ_ZARARLI",
+    "planSonrasiSeviye": 3,
+    "korunanStratejik": 2,
+    "mudahalesizZarar": 1922000,
+    "planMaliyeti": 1922000,
+    "mudahalesizEtki": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "planEtkisi": {
+     "KUCUK": "BATIRIR",
+     "ORTA": "OZKAYNAK_ERIR",
+     "BUYUK": "KARSILANIR"
+    },
+    "uyarilar": []
+   }
+  }
+ ]
+}

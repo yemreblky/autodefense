@@ -1,0 +1,30 @@
+{
+  "versiyon": "2.0",
+  "aciklama": "Seviye 1-3 makam, SLA ve varsayılan bütçe sınırı senaryo verisindeki escalation_rules ve max_rebalancing_budget_usd alanlarından okunur; Seviye 0 otomatik izlemedir. Kısmi kapsam yalnızca min_partial_units > 0 olan görevlerde uygulanır.",
+  "gorevKurallari": {
+    "STRATEGIC":  { "sira": 0, "kismiKapsamIzinli": true,  "iptalOnerilebilir": false },
+    "HIGH":       { "sira": 1, "kismiKapsamIzinli": true,  "iptalOnerilebilir": false },
+    "NORMAL":     { "sira": 2, "kismiKapsamIzinli": true,  "iptalOnerilebilir": true },
+    "DEFERRABLE": { "sira": 3, "kismiKapsamIzinli": true,  "iptalOnerilebilir": true }
+  },
+  "planPolitikalari": {
+    "A": { "ad": "Kritik Görev Koruma", "havaIkmali": "YASAK",   "iptal": true,  "kismi": true,  "ekipSirasiDegisir": true },
+    "B": { "ad": "Hızlı İkmal",         "havaIkmali": "ZORUNLU", "iptal": true,  "kismi": true,  "ekipSirasiDegisir": true },
+    "C": { "ad": "Zaman Kaydırma",      "havaIkmali": "YASAK",   "iptal": false, "kismi": false, "ekipSirasiDegisir": false }
+  },
+  "zararEsikleri": { "kritikUsd": 1000000, "yikiciUsd": 10000000 },
+  "eskalasyonKurallari": [
+    { "id": "ESK-3A", "seviye": 3, "kosul": "STRATEJIK_TOLERANS_ASIMI",     "aciklama": "Stratejik görev toleransını aşıyor." },
+    { "id": "ESK-3B", "seviye": 3, "kosul": "IPTAL_EDILEMEZ_YAPILAMIYOR",   "aciklama": "İptal edilemeyen bir görev yapılamıyor." },
+    { "id": "ESK-3C", "seviye": 3, "kosul": "EK_HARCAMA_SINIRI_ASILDI",     "aciklama": "Ek harcama yürürlükteki bütçe sınırını aşıyor." },
+    { "id": "ESK-3D", "seviye": 3, "kosul": "KALAN_ZARAR_KRITIK",           "aciklama": "Kalan zarar kritik eşiğe ulaşıyor." },
+    { "id": "ESK-3E", "seviye": 3, "kosul": "KURUM_DAYANMA_GUCU_ASILDI",    "aciklama": "Kalan zarar kurumun dayanma gücüne ulaşıyor." },
+    { "id": "ESK-3F", "seviye": 3, "kosul": "PLAN_GECERSIZ",                "aciklama": "Plan geçerli değil; en az zararlı seçenek üst makam kararı ister." },
+    { "id": "ESK-2A", "seviye": 2, "kosul": "STRATEJIK_VEYA_HIGH_ETKILENDI","aciklama": "Stratejik veya yüksek öncelikli görev gecikiyor ya da kısmi yürüyor." },
+    { "id": "ESK-2B", "seviye": 2, "kosul": "KAYNAK_KAYDIRMA",              "aciklama": "Görevler arasında stok veya ekip kaydırılıyor." },
+    { "id": "ESK-2C", "seviye": 2, "kosul": "HAVA_IKMALI",                  "aciklama": "Acil hava ikmali harcaması gerekiyor." },
+    { "id": "ESK-2D", "seviye": 2, "kosul": "DUSUK_ONCELIK_TOLERANS_ASIMI", "aciklama": "Normal veya ertelenebilir görev toleransını aşıyor." },
+    { "id": "ESK-1A", "seviye": 1, "kosul": "DUSUK_ONCELIK_ETKILENDI",      "aciklama": "Yalnızca normal veya ertelenebilir görevler etkileniyor." },
+    { "id": "ESK-0",  "seviye": 0, "kosul": "SAPMA_YOK",                    "aciklama": "Tüm görevler planlanan saatte ve tam kapsamda." }
+  ]
+}

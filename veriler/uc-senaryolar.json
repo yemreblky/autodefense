@@ -1,0 +1,1063 @@
+{
+ "aciklama": "Temel veri: senaryo-3-entegre-verisi.json. 'changes' biçimi hazır stress_test_presets ile aynıdır. 'beklenen' değerleri motor çalıştırılmadan elle yazıldı (yalnızca UC-07 sonradan düzeltildi: MSN-03 ufka sığıyormuş); 'olculen' değerleri motor/dogrula.ts ekler. ESK-3F kararıyla (geçersiz plan Seviye 3) UC-05, UC-07 ve UC-30'un planSonrasiSeviye değeri 2'den 3'e güncellendi.",
+ "senaryolar": [
+  {
+   "id": "UC-01",
+   "grup": "Gecikme",
+   "name": "Sapma yok",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 1
+   },
+   "beklenen": {
+    "krizSeviyesi": 0,
+    "onerilen": "C",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 0
+   },
+   "neden_onemli": "Taban çizgisi: hiçbir alarm çıkmamalı.",
+   "olculen": {
+    "mudahalesizMaliyet": 0,
+    "planMaliyetleri": {
+     "A": 0,
+     "B": 24000,
+     "C": 0
+    },
+    "kuralId": "ESK-0",
+    "planSonrasiKural": "ESK-0",
+    "gorevler": []
+   }
+  },
+  {
+   "id": "UC-02",
+   "grup": "Gecikme",
+   "name": "HUB-1 gecikme 4 sa, teslimat %100",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 4,
+    "SUP-HUB-1.delivered_ratio": 1
+   },
+   "beklenen": {
+    "krizSeviyesi": 2,
+    "onerilen": "C",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "MSN-01 tam tolerans sınırında; zaman kaydırma yeterli.",
+   "olculen": {
+    "mudahalesizMaliyet": 48500,
+    "planMaliyetleri": {
+     "A": 48500,
+     "B": 56000,
+     "C": 48500
+    },
+    "kuralId": "ESK-2A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: TAM +2 sa",
+     "MSN-04: TAM +1 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-03",
+   "grup": "Gecikme",
+   "name": "HUB-1 gecikme 5 sa, teslimat %100",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 5,
+    "SUP-HUB-1.delivered_ratio": 1
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "Sınır 1 saat aşılır; Seviye 2'den 3'e geçiş.",
+   "olculen": {
+    "mudahalesizMaliyet": 81000,
+    "planMaliyetleri": {
+     "A": 81000,
+     "B": 68000,
+     "C": 81000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-02: TAM +1 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-04",
+   "grup": "Gecikme",
+   "name": "HUB-1 gecikme 4 sa, teslimat %75",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 4
+   },
+   "beklenen": {
+    "krizSeviyesi": 2,
+    "onerilen": "A",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "Stok 5 birim eksik; MSN-08 iptal edilir, stratejik görevler kısılmaz.",
+   "olculen": {
+    "mudahalesizMaliyet": 53500,
+    "planMaliyetleri": {
+     "A": 53500,
+     "B": 56000,
+     "C": 53500
+    },
+    "kuralId": "ESK-2A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: TAM +2 sa",
+     "MSN-04: TAM +1 sa",
+     "MSN-05: TAM +2 sa",
+     "MSN-08: STOK_YOK"
+    ]
+   }
+  },
+  {
+   "id": "UC-05",
+   "grup": "Gecikme",
+   "name": "HUB-1 gecikme 24 sa",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 24
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Kitapçıktaki en uzun gecikme.",
+   "olculen": {
+    "mudahalesizMaliyet": 870000,
+    "planMaliyetleri": {
+     "A": 727500,
+     "B": 171500,
+     "C": 870000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3F",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +17 sa (tolerans aşıldı)",
+     "MSN-05: TAM +2 sa",
+     "MSN-08: IPTAL"
+    ]
+   }
+  },
+  {
+   "id": "UC-06",
+   "grup": "Gecikme",
+   "name": "HUB-1 gecikme 36 sa",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 36
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Sevkiyat 36 saatlik ufkun dışına düşer; MSN-04 hiç yapılamaz.",
+   "olculen": {
+    "mudahalesizMaliyet": 445000,
+    "planMaliyetleri": {
+     "A": 445000,
+     "B": 133000,
+     "C": 445000
+    },
+    "kuralId": "ESK-3B",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: UFUK_DISI",
+     "MSN-05: TAM +2 sa",
+     "MSN-08: UFUK_DISI"
+    ]
+   }
+  },
+  {
+   "id": "UC-07",
+   "grup": "Gecikme",
+   "name": "Üç ikmal noktası 24 sa gecikmeli",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 24,
+    "SUP-HUB-2.delay_hours": 24,
+    "SUP-HUB-3.delay_hours": 24
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 66000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "HUB-2'nin hava ikmali yok; MSN-03 30. saatte başlayıp ufka 2 saat kala biter, toleransı 14 saat aşar.",
+   "olculen": {
+    "mudahalesizMaliyet": 1054000,
+    "planMaliyetleri": {
+     "A": 1030000,
+     "B": 360500,
+     "C": 1054000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3F",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-03: TAM +18 sa (tolerans aşıldı)",
+     "MSN-04: TAM +17 sa (tolerans aşıldı)",
+     "MSN-06: UFUK_DISI",
+     "MSN-07: IPTAL",
+     "MSN-08: IPTAL"
+    ]
+   }
+  },
+  {
+   "id": "UC-08",
+   "grup": "Teslimat",
+   "name": "HUB-1 teslimat %0",
+   "changes": {
+    "SUP-HUB-1.delivered_ratio": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Yalnızca tampon + hava ikmali (45 birim) kalır.",
+   "olculen": {
+    "mudahalesizMaliyet": 440000,
+    "planMaliyetleri": {
+     "A": 440000,
+     "B": 133000,
+     "C": 440000
+    },
+    "kuralId": "ESK-3B",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: STOK_YOK",
+     "MSN-05: TAM +2 sa",
+     "MSN-08: STOK_YOK"
+    ]
+   }
+  },
+  {
+   "id": "UC-09",
+   "grup": "Teslimat",
+   "name": "HUB-3 teslimat %50, diğerleri tam",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.5
+   },
+   "beklenen": {
+    "krizSeviyesi": 1,
+    "onerilen": "A",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 1
+   },
+   "neden_onemli": "Seviye 1'in tek başına görüldüğü durum; MSN-07 25 birimle yürür.",
+   "olculen": {
+    "mudahalesizMaliyet": 20000,
+    "planMaliyetleri": {
+     "A": 0,
+     "B": 24000,
+     "C": 20000
+    },
+    "kuralId": "ESK-1A",
+    "planSonrasiKural": "ESK-1A",
+    "gorevler": [
+     "MSN-07: KISMI"
+    ]
+   }
+  },
+  {
+   "id": "UC-10",
+   "grup": "Teslimat",
+   "name": "HUB-3 teslimat %49, diğerleri tam",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.49
+   },
+   "beklenen": {
+    "krizSeviyesi": 1,
+    "onerilen": "A",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 1
+   },
+   "neden_onemli": "Bir birim eksik; MSN-07 kısmi kapsama bile yetmez ve iptal edilir.",
+   "olculen": {
+    "mudahalesizMaliyet": 20000,
+    "planMaliyetleri": {
+     "A": 20000,
+     "B": 24000,
+     "C": 20000
+    },
+    "kuralId": "ESK-1A",
+    "planSonrasiKural": "ESK-1A",
+    "gorevler": [
+     "MSN-07: STOK_YOK"
+    ]
+   }
+  },
+  {
+   "id": "UC-11",
+   "grup": "Teslimat",
+   "name": "HUB-2 teslimat %0, diğerleri tam",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 1,
+    "SUP-HUB-2.delay_hours": 0,
+    "SUP-HUB-2.delivered_ratio": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "A",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Hazır testlerde hiç denenmeyen nokta; MSN-03 için çare yok.",
+   "olculen": {
+    "mudahalesizMaliyet": 109000,
+    "planMaliyetleri": {
+     "A": 85000,
+     "B": 109000,
+     "C": 109000
+    },
+    "kuralId": "ESK-3B",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-03: STOK_YOK",
+     "MSN-06: KISMI"
+    ]
+   }
+  },
+  {
+   "id": "UC-12",
+   "grup": "Teslimat",
+   "name": "Bütün teslimatlar %0",
+   "changes": {
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "SUP-HUB-3.delivered_ratio": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 66000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Yalnızca tampon ve hava ikmaliyle ayakta kalma.",
+   "olculen": {
+    "mudahalesizMaliyet": 609000,
+    "planMaliyetleri": {
+     "A": 609000,
+     "B": 248000,
+     "C": 609000
+    },
+    "kuralId": "ESK-3B",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-03: STOK_YOK",
+     "MSN-04: STOK_YOK",
+     "MSN-06: KISMI",
+     "MSN-07: STOK_YOK",
+     "MSN-08: STOK_YOK"
+    ]
+   }
+  },
+  {
+   "id": "UC-13",
+   "grup": "Teslimat",
+   "name": "Ondalık yuvarlama: HUB-3 %29, tampon 41",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 0.29,
+    "local_buffer_inventory.SUP-HUB-3": 41
+   },
+   "beklenen": {
+    "krizSeviyesi": 1,
+    "onerilen": "A",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 1
+   },
+   "neden_onemli": "0,29 × 100 bilgisayarda 28,999 çıkar; 28'e yuvarlanırsa MSN-07 yanlışlıkla iptal edilir.",
+   "olculen": {
+    "mudahalesizMaliyet": 20000,
+    "planMaliyetleri": {
+     "A": 0,
+     "B": 24000,
+     "C": 20000
+    },
+    "kuralId": "ESK-1A",
+    "planSonrasiKural": "ESK-1A",
+    "gorevler": [
+     "MSN-07: KISMI"
+    ]
+   }
+  },
+  {
+   "id": "UC-14",
+   "grup": "Tampon stok",
+   "name": "HUB-1 tampon 14",
+   "changes": {
+    "local_buffer_inventory.SUP-HUB-1": 14
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "14 + 30 = 44: iki stratejik görev için tam sınır.",
+   "olculen": {
+    "mudahalesizMaliyet": 317500,
+    "planMaliyetleri": {
+     "A": 317500,
+     "B": 75500,
+     "C": 317500
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-15",
+   "grup": "Tampon stok",
+   "name": "HUB-1 tampon 13",
+   "changes": {
+    "local_buffer_inventory.SUP-HUB-1": 13
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "1 birim eksik; yalnızca bir stratejik görev korunur.",
+   "olculen": {
+    "mudahalesizMaliyet": 317500,
+    "planMaliyetleri": {
+     "A": 317500,
+     "B": 195000,
+     "C": 317500
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-02: TAM +6 sa (tolerans aşıldı)",
+     "MSN-03: TAM +5 sa (tolerans aşıldı)",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa",
+     "MSN-06: TAM +4 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-16",
+   "grup": "Tampon stok",
+   "name": "HUB-1 tampon 25",
+   "changes": {
+    "local_buffer_inventory.SUP-HUB-1": 25
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "25 + 30 = 55: iki stratejik görev de tam kapsamla yürür.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 153000,
+     "B": 75500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-17",
+   "grup": "Tampon stok",
+   "name": "Bütün tamponlar 0",
+   "changes": {
+    "local_buffer_inventory.SUP-HUB-1": 0,
+    "local_buffer_inventory.SUP-HUB-2": 0,
+    "local_buffer_inventory.SUP-HUB-3": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Hava ikmali tek başına bir stratejik göreve yeter.",
+   "olculen": {
+    "mudahalesizMaliyet": 322500,
+    "planMaliyetleri": {
+     "A": 322500,
+     "B": 195000,
+     "C": 322500
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-02: TAM +6 sa (tolerans aşıldı)",
+     "MSN-03: TAM +5 sa (tolerans aşıldı)",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa",
+     "MSN-06: TAM +4 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-18",
+   "grup": "Hava ikmali",
+   "name": "HUB-1 hava ikmali kapalı",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_available": false
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "A",
+    "gecerli": 0,
+    "korunanStratejik": 0,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Hiçbir plan stratejik görevleri kurtaramaz; karar Kriz Masası'nın.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 306000,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-01: TAM +8 sa (tolerans aşıldı)",
+     "MSN-02: TAM +6 sa (tolerans aşıldı)",
+     "MSN-03: TAM +5 sa (tolerans aşıldı)",
+     "MSN-04: TAM +7 sa (tolerans aşıldı)",
+     "MSN-05: TAM +2 sa",
+     "MSN-06: TAM +4 sa",
+     "MSN-08: STOK_YOK"
+    ]
+   }
+  },
+  {
+   "id": "UC-19",
+   "grup": "Hava ikmali",
+   "name": "HUB-1 hava ikmali 8 saatte gelir",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_lead_hours": 8
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "MSN-01 için kabul edilebilir en geç varış.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 103500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: KISMI +2 sa",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-20",
+   "grup": "Hava ikmali",
+   "name": "HUB-1 hava ikmali 9 saatte gelir",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_lead_hours": 9
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "MSN-01 toleransı 1 saat aşar; yalnızca MSN-02 korunur.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 129500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-01: KISMI +3 sa (tolerans aşıldı)",
+     "MSN-02: KISMI +1 sa",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-21",
+   "grup": "Hava ikmali",
+   "name": "HUB-1 hava ikmali kapasitesi 28",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_max_units": 28
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "43 birim, 44'lük sınırın altında.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 195000,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-02: TAM +6 sa (tolerans aşıldı)",
+     "MSN-03: TAM +5 sa (tolerans aşıldı)",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa",
+     "MSN-06: TAM +4 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-22",
+   "grup": "Hava ikmali",
+   "name": "Karar 5. saatte veriliyor",
+   "changes": {
+    "karar_saati": 5
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "Hava ikmali için son güvenli karar saati.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 103500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: KISMI +2 sa",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-23",
+   "grup": "Hava ikmali",
+   "name": "Karar 6. saatte veriliyor",
+   "changes": {
+    "karar_saati": 6
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Bir saat geç karar, bir stratejik görev kaybettirir.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 129500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3A",
+    "gorevler": [
+     "MSN-01: KISMI +3 sa (tolerans aşıldı)",
+     "MSN-02: KISMI +1 sa",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-24",
+   "grup": "Bütçe",
+   "name": "Hava ikmali 75.000 $",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_cost_usd": 75000
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 75000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "Sınıra eşit harcama aşım sayılmaz.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 108500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-25",
+   "grup": "Bütçe",
+   "name": "Hava ikmali 75.001 $",
+   "changes": {
+    "SUP-HUB-1.emergency_airlift_cost_usd": 75001
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 75001,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "1 $ fazlası onayı Seviye 3'te tutar.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 108501,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3C",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-26",
+   "grup": "Bütçe",
+   "name": "Bütçe sınırı %20 düşük (60.000 $) + TEST-3C",
+   "changes": {
+    "max_rebalancing_budget_usd": 60000,
+    "SUP-HUB-1.delay_hours": 12,
+    "SUP-HUB-3.delay_hours": 10
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 66000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Jürinin örnek sorusu: eşik %20 düşerse kim onaylar?",
+   "olculen": {
+    "mudahalesizMaliyet": 436200,
+    "planMaliyetleri": {
+     "A": 373700,
+     "B": 105700,
+     "C": 436200
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3C",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +5 sa",
+     "MSN-07: TAM +3 sa",
+     "MSN-08: TAM +1 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-27",
+   "grup": "Bütçe",
+   "name": "Bütçe sınırı 0 $",
+   "changes": {
+    "max_rebalancing_budget_usd": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Bütçe KPI'ında sıfıra bölme olmamalı.",
+   "olculen": {
+    "mudahalesizMaliyet": 296000,
+    "planMaliyetleri": {
+     "A": 296000,
+     "B": 75500,
+     "C": 296000
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3C",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-28",
+   "grup": "Ekip ve görev",
+   "name": "TEAM-ALPHA kullanılamıyor",
+   "changes": {
+    "TEAM-ALPHA.max_concurrent_missions": 0
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 0,
+    "korunanStratejik": 1,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Malzeme var, ekip yok; MSN-01'e stok ayrılmamalı.",
+   "olculen": {
+    "mudahalesizMaliyet": 385500,
+    "planMaliyetleri": {
+     "A": 385500,
+     "B": 308000,
+     "C": 385500
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-01: EKIP_YOK",
+     "MSN-04: EKIP_YOK",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-29",
+   "grup": "Ekip ve görev",
+   "name": "TEAM-BRAVO aynı anda 2 görev yapabiliyor",
+   "changes": {
+    "TEAM-BRAVO.max_concurrent_missions": 2
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "B",
+    "gecerli": 1,
+    "korunanStratejik": 2,
+    "ekHarcama": 42000,
+    "planSonrasiSeviye": 2
+   },
+   "neden_onemli": "Müdahalesiz durumda MSN-03 artık gecikmez.",
+   "olculen": {
+    "mudahalesizMaliyet": 248500,
+    "planMaliyetleri": {
+     "A": 248500,
+     "B": 75500,
+     "C": 248500
+    },
+    "kuralId": "ESK-3A",
+    "planSonrasiKural": "ESK-2A",
+    "gorevler": [
+     "MSN-01: KISMI",
+     "MSN-02: KISMI",
+     "MSN-04: TAM +3 sa",
+     "MSN-05: TAM +2 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-30",
+   "grup": "Ekip ve görev",
+   "name": "MSN-02 süresi 12 sa, ikmal tam",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 0,
+    "SUP-HUB-1.delivered_ratio": 1,
+    "SUP-HUB-3.delay_hours": 0,
+    "SUP-HUB-3.delivered_ratio": 1,
+    "MSN-02.duration_hours": 12
+   },
+   "beklenen": {
+    "krizSeviyesi": 2,
+    "onerilen": "A",
+    "gecerli": 0,
+    "korunanStratejik": 2,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "İkmal kusursuz; gecikme yalnızca ekip üzerinden yayılır.",
+   "olculen": {
+    "mudahalesizMaliyet": 77500,
+    "planMaliyetleri": {
+     "A": 77500,
+     "B": 101500,
+     "C": 77500
+    },
+    "kuralId": "ESK-3F",
+    "planSonrasiKural": "ESK-3F",
+    "gorevler": [
+     "MSN-03: TAM +8 sa (tolerans aşıldı)",
+     "MSN-06: TAM +7 sa"
+    ]
+   }
+  },
+  {
+   "id": "UC-31",
+   "grup": "Birleşik",
+   "name": "En kötü durum",
+   "changes": {
+    "SUP-HUB-1.delay_hours": 36,
+    "SUP-HUB-1.delivered_ratio": 0,
+    "SUP-HUB-1.emergency_airlift_available": false,
+    "SUP-HUB-2.delay_hours": 36,
+    "SUP-HUB-2.delivered_ratio": 0,
+    "SUP-HUB-2.emergency_airlift_available": false,
+    "SUP-HUB-3.delay_hours": 36,
+    "SUP-HUB-3.delivered_ratio": 0,
+    "SUP-HUB-3.emergency_airlift_available": false
+   },
+   "beklenen": {
+    "krizSeviyesi": 3,
+    "onerilen": "A",
+    "gecerli": 0,
+    "korunanStratejik": 0,
+    "ekHarcama": 0,
+    "planSonrasiSeviye": 3
+   },
+   "neden_onemli": "Her şey çöker; sistem hata vermeden durumu Kriz Masası'na taşımalı.",
+   "olculen": {
+    "mudahalesizMaliyet": 609000,
+    "planMaliyetleri": {
+     "A": 609000,
+     "B": null,
+     "C": 609000
+    },
+    "kuralId": "ESK-3B",
+    "planSonrasiKural": "ESK-3B",
+    "gorevler": [
+     "MSN-01: STOK_YOK",
+     "MSN-02: STOK_YOK",
+     "MSN-03: STOK_YOK",
+     "MSN-04: ONCUL_YOK",
+     "MSN-05: STOK_YOK",
+     "MSN-06: ONCUL_YOK",
+     "MSN-07: ONCUL_YOK"
+    ]
+   }
+  }
+ ]
+}

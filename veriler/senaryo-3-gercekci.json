@@ -1,0 +1,423 @@
+{
+ "aciklama": "Yarışma verisi DEĞİLDİR. Fiyatlar 'kaynaklar' alanındaki gerçek verilerden hesaplandı; sözleşme bedelleri, görev süreleri ve 'varsayimlar' bizim varsayımımızdır.",
+ "varsayimlar": [
+  "Acil uçuş çarpanı 1,5",
+  "Uçuş süresi: uçak 4 saat, helikopter 3 saat (konumlanma dahil)",
+  "Ekip bekleme 320 $/saat (8 kişi x 40 $), ertelenebilir görevde 160 $",
+  "Stratejik görev gecikince boşluk UH-60M ile kapatılır (5.087 $/saat), HIGH görevde bunun %25'i",
+  "Saatlik ceza = bekleme + boşluk kapatma + sözleşme x binde 2 / 24",
+  "İptal bedeli = sözleşme x (%6 kesin teminat + %25 elde kalan stok). %25 kaynaksız varsayımdır",
+  "Görevlerin sözleşme bedelleri (toplam 39,15 milyon $, orta işletmenin yaklaşık 2 yıllık işi)"
+ ],
+ "kaynaklar": [
+  {
+   "kalem": "Batarya (BB-2590 tipi, 251 Wh)",
+   "deger": 523,
+   "birim": "$/adet",
+   "not_": "Satıcı liste fiyatı",
+   "url": "https://www.thesupplynet.com/bb-2590-hi-capacity-battery-251-wh",
+   "guven": "orta"
+  },
+  {
+   "kalem": "Şifreli el telsizi (AN/PRC-152A tipi)",
+   "deger": 17500,
+   "birim": "$/adet",
+   "not_": "15.000-20.000 $ aralığının ortası; satıcı rehberi, sayfası doğrulanamadı",
+   "url": "https://electronics.alibaba.com/buyingguides/us-military-walkie-talkie-guide-what-civilians-should-know",
+   "guven": "düşük"
+  },
+  {
+   "kalem": "Motorin",
+   "deger": 1.68,
+   "birim": "$/litre",
+   "not_": "İstanbul 85,50 TL (8 Aralık 2026), kur 50,89",
+   "url": "https://paratic.com/motorine-5-72-tl-indirim-geldi-litre-fiyati-85-50-tlye-geriledi/",
+   "guven": "yüksek"
+  },
+  {
+   "kalem": "Römorklu jeneratör 100 kW",
+   "deger": 90000,
+   "birim": "$/adet",
+   "not_": "2026 model satıcı ilanı",
+   "url": "https://surplusrecord.com/listing/100kw-wanco-wsp140-trailer-mounted-tier-4f-sound-attenuated-enclosure-277-480v-0-hours-2026-90k-1160431/",
+   "guven": "orta"
+  },
+  {
+   "kalem": "An-12 kargo uçağı kiralama",
+   "deger": 10000,
+   "birim": "$/uçuş saati",
+   "not_": "8.600-10.000+ $ aralığının üstü",
+   "url": "https://www.aircharterservice.com/aircraft-guide/cargo/antonov-ukraine/antonovan-12",
+   "guven": "orta"
+  },
+  {
+   "kalem": "An-26 kargo uçağı kiralama",
+   "deger": 5600,
+   "birim": "$/uçuş saati",
+   "not_": "3.900-5.600 $ aralığının üstü",
+   "url": "https://aviapages.com/aircraft-type/an-26-an26/",
+   "guven": "orta"
+  },
+  {
+   "kalem": "CH-47F yük helikopteri",
+   "deger": 8089,
+   "birim": "$/uçuş saati",
+   "not_": "ABD savunma ücreti (federal olmayan kullanıcı), ikincil kaynak, 2025",
+   "url": "https://militarymachine.com/chinook-helicopter-cost",
+   "guven": "orta"
+  },
+  {
+   "kalem": "UH-60M helikopter",
+   "deger": 5087,
+   "birim": "$/uçuş saati",
+   "not_": "ABD savunma ücreti (federal olmayan kullanıcı), ikincil kaynak, 2025",
+   "url": "https://militarymachine.com/black-hawk-helicopter-cost",
+   "guven": "orta"
+  },
+  {
+   "kalem": "Kamu mal alımı gecikme cezası",
+   "deger": 0.002,
+   "birim": "sözleşme bedeli/gün",
+   "not_": "Makina ve Kimya Endüstrisi Kurumu genelgesi, 2008; en düşük oran",
+   "url": "https://www.lexpera.com.tr/mevzuat/genelgeler/2557-sayili-genelge-2557",
+   "guven": "orta"
+  },
+  {
+   "kalem": "Kesin teminat",
+   "deger": 0.06,
+   "birim": "sözleşme bedeline oran",
+   "not_": "4734 sayılı Kanun m. 43",
+   "url": "https://www.lexpera.com.tr/resmi-gazete/metin/kamu-ihale-sozlesmeleri-kanunu-24648-4735",
+   "guven": "orta"
+  },
+  {
+   "kalem": "KOBİ ciro/bilanço üst sınırı",
+   "deger": 1000000000,
+   "birim": "TL",
+   "not_": "Ağustos 2025 değişikliği",
+   "url": "https://www.bloomberght.com/kobi-taniminda-degisiklik-3754346",
+   "guven": "yüksek"
+  },
+  {
+   "kalem": "İmalatçı net kâr marjı 2025",
+   "deger": 0.0308,
+   "birim": "ciroya oran",
+   "not_": "TCMB verisini aktaran haber",
+   "url": "https://www.ekonomigazetesi.com/ekonomi/imalatcinin-3-yillik-hasar-kaydi-agir-oldu-89349",
+   "guven": "yüksek"
+  },
+  {
+   "kalem": "İmalatçı borç/varlık oranı 2025",
+   "deger": 0.533,
+   "birim": "varlığa oran",
+   "not_": "TCMB verisini aktaran haber",
+   "url": "https://www.ekonomigazetesi.com/ekonomi/imalatcinin-3-yillik-hasar-kaydi-agir-oldu-89349",
+   "guven": "yüksek"
+  },
+  {
+   "kalem": "Dolar kuru",
+   "deger": 50.8851,
+   "birim": "TL",
+   "not_": "TCMB gösterge satış kuru, 3 Aralık 2026",
+   "url": "https://www.hisse.net/haber/amp/2026-doviz-karnesi-yilbasindan-bugune-euro-ve-dolarda-aylik-degisim-110164",
+   "guven": "yüksek"
+  }
+ ],
+ "scenario_id": "GERCEKCI-10",
+ "title": "Gerçekçi fiyatlı genişletilmiş set",
+ "simulation_start_hour": 0,
+ "planning_horizon_hours": 36,
+ "max_rebalancing_budget_usd": 75000,
+ "escalation_rules": {
+  "level_1_operational": {
+   "label": "Seviye 1 — Operasyonel",
+   "owner": "Saha Planlama Sorumlusu",
+   "sla_minutes": 30,
+   "condition": "Yalnızca NORMAL veya DEFERRABLE görevler tolerans içinde öteleniyor"
+  },
+  "level_2_tactical": {
+   "label": "Seviye 2 — Taktik",
+   "owner": "Operasyon & Lojistik Koordinasyon Merkezi",
+   "sla_minutes": 15,
+   "condition": "HIGH öncelikli görev etkileniyor veya görevler arası stok/ekip kaydırması gerekiyor"
+  },
+  "level_3_strategic": {
+   "label": "Seviye 3 — Stratejik / Kriz Masası",
+   "owner": "Üst Komuta / Kriz Masası",
+   "sla_minutes": 10,
+   "condition": "STRATEGIC görev toleransını aşıyor, iptal riski doğuyor veya ek maliyet 75.000 USD üstünde"
+  }
+ },
+ "supply_hubs": [
+  {
+   "supply_id": "SUP-HUB-1",
+   "name": "Batı İkmal Deposu",
+   "item": "BB-2590 tipi batarya",
+   "unit_cost_usd": 523,
+   "planned_delivery_hour": 4,
+   "planned_units": 400,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 160,
+   "emergency_airlift_cost_usd": 60000,
+   "status": "ON_TIME",
+   "emergency_airlift_vehicle": "An-12"
+  },
+  {
+   "supply_id": "SUP-HUB-2",
+   "name": "Merkez Teknik İkmal",
+   "item": "Şifreli el telsizi",
+   "unit_cost_usd": 17500,
+   "planned_delivery_hour": 6,
+   "planned_units": 60,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 25,
+   "emergency_airlift_cost_usd": 36400,
+   "status": "ON_TIME",
+   "emergency_airlift_vehicle": "CH-47F"
+  },
+  {
+   "supply_id": "SUP-HUB-3",
+   "name": "Doğu Yakıt Deposu",
+   "item": "Motorin, 200 litrelik varil",
+   "unit_cost_usd": 336,
+   "planned_delivery_hour": 5,
+   "planned_units": 300,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": true,
+   "emergency_airlift_lead_hours": 3,
+   "emergency_airlift_max_units": 95,
+   "emergency_airlift_cost_usd": 60000,
+   "status": "ON_TIME",
+   "emergency_airlift_vehicle": "An-12"
+  },
+  {
+   "supply_id": "SUP-HUB-4",
+   "name": "Ağır Ekipman Deposu",
+   "item": "100 kW römorklu jeneratör",
+   "unit_cost_usd": 90000,
+   "planned_delivery_hour": 8,
+   "planned_units": 6,
+   "delay_hours": 0,
+   "delivered_ratio": 1,
+   "emergency_airlift_available": false,
+   "emergency_airlift_lead_hours": 0,
+   "emergency_airlift_max_units": 0,
+   "emergency_airlift_cost_usd": 0,
+   "status": "ON_TIME"
+  }
+ ],
+ "local_buffer_inventory": {
+  "SUP-HUB-1": 80,
+  "SUP-HUB-2": 10,
+  "SUP-HUB-3": 60,
+  "SUP-HUB-4": 1
+ },
+ "shared_teams": [
+  {
+   "team_id": "TEAM-ALPHA",
+   "name": "Ekip Alpha",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-BRAVO",
+   "name": "Ekip Bravo",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-CHARLIE",
+   "name": "Ekip Charlie",
+   "max_concurrent_missions": 1
+  },
+  {
+   "team_id": "TEAM-DELTA",
+   "name": "Ekip Delta",
+   "max_concurrent_missions": 1
+  }
+ ],
+ "frontline_missions": [
+  {
+   "mission_id": "MSN-01",
+   "name": "Kuzey Radar Mevzii Enerji Beslemesi",
+   "priority": "STRATEGIC",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 150,
+   "min_partial_units": 120,
+   "shared_team": "TEAM-ALPHA",
+   "scheduled_start_hour": 6,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 2,
+   "contract_value_usd": 12000000,
+   "delay_penalty_per_hour_usd": 6407,
+   "cancellation_penalty_usd": 3720000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-05"
+   ]
+  },
+  {
+   "mission_id": "MSN-02",
+   "name": "Komuta Merkezi Şifreli Haberleşme",
+   "priority": "STRATEGIC",
+   "depends_on_supply": "SUP-HUB-2",
+   "required_units": 24,
+   "min_partial_units": 20,
+   "shared_team": "TEAM-BRAVO",
+   "scheduled_start_hour": 8,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 3,
+   "contract_value_usd": 9000000,
+   "delay_penalty_per_hour_usd": 6157,
+   "cancellation_penalty_usd": 2790000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-06"
+   ]
+  },
+  {
+   "mission_id": "MSN-03",
+   "name": "İHA Şarj İstasyonu",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 90,
+   "min_partial_units": 70,
+   "shared_team": "TEAM-ALPHA",
+   "scheduled_start_hour": 12,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 5,
+   "contract_value_usd": 4000000,
+   "delay_penalty_per_hour_usd": 1925,
+   "cancellation_penalty_usd": 1240000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-04",
+   "name": "Batı Üssü Yakıt İkmali",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-3",
+   "required_units": 140,
+   "min_partial_units": 110,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 7,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 4,
+   "contract_value_usd": 3000000,
+   "delay_penalty_per_hour_usd": 1842,
+   "cancellation_penalty_usd": 930000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": [
+    "MSN-08"
+   ]
+  },
+  {
+   "mission_id": "MSN-05",
+   "name": "Radar Yedek Jeneratör Bağlantısı",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-4",
+   "required_units": 2,
+   "min_partial_units": 1,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 12,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 6,
+   "contract_value_usd": 5000000,
+   "delay_penalty_per_hour_usd": 2009,
+   "cancellation_penalty_usd": 1550000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-06",
+   "name": "Haberleşme Röle Hattı",
+   "priority": "HIGH",
+   "depends_on_supply": "SUP-HUB-2",
+   "required_units": 18,
+   "min_partial_units": 14,
+   "shared_team": "TEAM-BRAVO",
+   "scheduled_start_hour": 13,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 5,
+   "contract_value_usd": 3000000,
+   "delay_penalty_per_hour_usd": 1842,
+   "cancellation_penalty_usd": 930000,
+   "can_be_cancelled": false,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-07",
+   "name": "Sensör Kalibrasyonu",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 60,
+   "min_partial_units": 45,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 18,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 8,
+   "contract_value_usd": 1000000,
+   "delay_penalty_per_hour_usd": 403,
+   "cancellation_penalty_usd": 310000,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-08",
+   "name": "Üs Yedek Jeneratör Kurulumu",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-4",
+   "required_units": 2,
+   "min_partial_units": 1,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 13,
+   "duration_hours": 4,
+   "max_delay_tolerance_hours": 10,
+   "contract_value_usd": 1200000,
+   "delay_penalty_per_hour_usd": 420,
+   "cancellation_penalty_usd": 372000,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-09",
+   "name": "Devriye Araçları Yakıt Dolumu",
+   "priority": "NORMAL",
+   "depends_on_supply": "SUP-HUB-3",
+   "required_units": 100,
+   "min_partial_units": 70,
+   "shared_team": "TEAM-CHARLIE",
+   "scheduled_start_hour": 19,
+   "duration_hours": 3,
+   "max_delay_tolerance_hours": 8,
+   "contract_value_usd": 800000,
+   "delay_penalty_per_hour_usd": 387,
+   "cancellation_penalty_usd": 248000,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  },
+  {
+   "mission_id": "MSN-10",
+   "name": "Eğitim Batarya Deposu",
+   "priority": "DEFERRABLE",
+   "depends_on_supply": "SUP-HUB-1",
+   "required_units": 60,
+   "min_partial_units": 0,
+   "shared_team": "TEAM-DELTA",
+   "scheduled_start_hour": 23,
+   "duration_hours": 2,
+   "max_delay_tolerance_hours": 10,
+   "contract_value_usd": 150000,
+   "delay_penalty_per_hour_usd": 172,
+   "cancellation_penalty_usd": 46500,
+   "can_be_cancelled": true,
+   "downstream_dependent_missions": []
+  }
+ ],
+ "stress_test_presets": []
+}
