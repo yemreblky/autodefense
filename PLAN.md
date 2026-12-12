@@ -98,7 +98,7 @@ type Sonuc = {
 
 **Gerekçe metni:** `motor/gerekce.ts` içindeki `planGerekcesi(sonuc, planId)`, planın neden önerildiğini veya önerilmediğini 3–5 cümleyle döner. Veri hatalıysa tek cümle gelir.
 
-**Ek özellikler:** Karar motorunu yalnızca çağırırlar; kural veya seçim sırası eklemezler. Örnek kullanım `demo/` klasöründe.
+**Ek özellikler:** Karar motorunu yalnızca çağırırlar; kural veya seçim sırası eklemezler. Ekranda `src/ekran/` klasöründeki Analiz, AcilGorevFormu ve Kararlar dosyaları kullanır.
 
 | İşlev | Dosya | Cevapladığı soru |
 |---|---|---|
@@ -107,7 +107,7 @@ type Sonuc = {
 | `gorevEkle`, `planFarki` | `motor/acil-gorev.ts` | Yeni görev çıkarsa plan nasıl değişir, hangi görevler etkilenir? |
 | `kararOlustur`, `kararKpi` | `motor/karar-kaydi.ts` | Kim, ne sürede, hangi planı seçti? Karar süresi ve kabul oranı |
 
-İlk ikisi motoru onlarca kez çalıştırır (sunum senaryosunda yaklaşık 2, en ağır sahnede 13 saniye); arayüzde arka planda çalıştırılmalı (`demo/analiz-isci.ts`).
+İlk ikisi motoru onlarca kez çalıştırır (sunum senaryosunda yaklaşık 2, en ağır sahnede 13 saniye); arayüzde arka planda çalıştırılmalı (`src/ekran/analiz-isci.ts`).
 
 **Hata durumu:** `hatalar` doluysa yalnızca o gösterilir. Bilinmeyen alan `BILINMEYEN_DEGISIKLIK`, bozuk kural dosyası `KURAL_HATASI`, yanlış türde hava ikmali değeri `GECERSIZ_DEGER` döner.
 
@@ -259,7 +259,7 @@ npm test
 | **20.00–21.30** | Ek özellikler: vakit, belirsizlik, acil görev, karar kaydı (hazır) | Repoyu al; üst bant, veri seçici, üç plan kartı | Süreç akışlarını tamamla | `surec-akislari.md` repoda |
 | **21.30–23.00** | Yunus'un ekranını motora bağlamasına destek; ek özellikleri anlatma çalışması | Kaydırıcılar, sahne düğmeleri, görev tablosu | Slayt iskeleti (en çok 10) | Ana kriz Yunus'un ekranında 143.488 $ → 52.165 $ |
 | **23.00–23.30** | Birleştir, testleri çalıştır | Birleştirme hataları | Kural–ekran eşleşmesi | `main` çalışıyor |
-| **23.30–01.00** | 2. mentör turu: motor | 2. mentör turu: demo | 2. mentör turu: süreç ve kurallar | **CP2.** 01.00'de ekran kararı |
+| **23.30–01.00** | 2. mentör turu: motor | 2. mentör turu: demo | 2. mentör turu: süreç ve kurallar | **CP2** |
 | **01.00–04.00** | Mentör düzeltmeleri, jüri sorularına hazırlık | Gerekçe, uyarılar, onay ve karar kaydı | **Uyku** | Karar ekranda nedeniyle görünüyor |
 | **04.00–07.30** | **Uyku** | 05.00'te **uyku** (08.30'a kadar) | Slaytlar, kaynak doğrulama, README | Slayt taslağı tamam |
 | **07.30–09.00** | 11 sahneyi asıl ekranda dene, statik bağlantı | 08.30'da uyan, görsel son dokunuş | KPI sayılarını ekranla eşle | **09.00'da yeni özellik durur** |
@@ -267,7 +267,7 @@ npm test
 
 **Sonrası:** **11.00 kod dondurma** → 11.00–11.30 yedek video (90–120 sn) → 11.30–11.50 son prova → **11.50 teslim**.
 
-**01.00 ekran kararı:** Yunus'un ekranında ana kriz, kaydırıcılar ve üç plan çalışmıyorsa asıl ekran `demo/` olur, Yunus onu geliştirir.
+**Ekran kararı:** Verildi. Asıl ekran `src/`, gerçek motora bağlandı ve bütün sahneler denendi. `demo/` yedek kalır. Asıl ekranda eksik olanlar: KPI yüzdeleri ve kurum dayanma gücü girişi.
 
 **Geride kalırsak çıkarma sırası:** bağımlılık grafiği → Gantt yerine saatli tablo → karar kaydının dışa aktarımı.
 **Dokunulmayacaklar:** üç plan kıyaslaması, çift eskalasyon, karar gerekçesi, TEST-3A/B/C.
@@ -322,7 +322,7 @@ npm test
 
 ## 11. Gerçek ölçek ve yıkıcı zarar
 
-**Durum:** 12 Aralık'ta Furkan onayladı. Motor tarafı **kodlandı ve sınandı**; ekran tarafı bekliyor. Bölüm 4'teki kurallar geçerli kalır, bunlar üzerine eklenir.
+**Durum:** 12 Aralık'ta Furkan onayladı. Motor tarafı **kodlandı ve sınandı**; ekran durumu aşağıdaki tabloda. Bölüm 4'teki kurallar geçerli kalır, bunlar üzerine eklenir.
 
 **İlke:** Yarışma verisi değişmez ve başlangıç ekranı olarak kalır. Tutarlar örnektir; eşikler ayarlanabilir olur. Kaynağı olmayan her sayı "varsayım" etiketi taşır.
 
@@ -330,13 +330,13 @@ npm test
 
 | # | Kural | Ayrıntı | Motor | Ekran |
 |---|---|---|---|---|
-| 1 | **Zarar eşiği** | Kalan zarar 1.000.000 $ ve üzeriyse, öncelik ne olursa olsun Seviye 3 (ESK-3D). 10.000.000 $ ve üzeriyse ayrıca `yikici` işareti. Eşikler `kurallar.json`'da | Var | Seviye görünüyor, `yikici` **yok** |
-| 2 | **Kurum dayanma gücü** | İsteğe bağlı `kurum_dayanma_gucu_usd`. Kalan zarar buna ulaşırsa Seviye 3 (ESK-3E) ve `yikici` işareti. Girilmezse kural çalışmaz | Var | **Yok** |
-| 3 | **Orantısız harcama uyarısı** | Plan müdahale etmemekten pahalıysa `uyarilar` alanına yazılır. Plan yasaklanmaz | Var | **Yok** |
+| 1 | **Zarar eşiği** | Kalan zarar 1.000.000 $ ve üzeriyse, öncelik ne olursa olsun Seviye 3 (ESK-3D). 10.000.000 $ ve üzeriyse ayrıca `yikici` işareti. Eşikler `kurallar.json`'da | Var | Var |
+| 2 | **Kurum dayanma gücü** | İsteğe bağlı `kurum_dayanma_gucu_usd`. Kalan zarar buna ulaşırsa Seviye 3 (ESK-3E) ve `yikici` işareti. Girilmezse kural çalışmaz | Var | Yalnızca `demo/` |
+| 3 | **Orantısız harcama uyarısı** | Plan müdahale etmemekten pahalıysa `uyarilar` alanına yazılır. Plan yasaklanmaz | Var | Var |
 | 4 | **Veri ve kural kontrolü** | Geçersiz sayı, boş makam, bilinmeyen alan ve bozuk `kurallar.json` reddedilir | Var | Hata kodu görünüyor |
-| 5 | **Çok görev** | Bileşim 50.000'i aşınca sınırlı arama, `aramaTuru: "SINIRLI"` | Var | **Yok** |
+| 5 | **Çok görev** | Bileşim 50.000'i aşınca sınırlı arama, `aramaTuru: "SINIRLI"` | Var | Var |
 | 6 | **Geçersiz plan** | ESK-3F: geçerli olmayan planda plan sonrası Seviye 3 | Var | Seviye görünüyor |
-| 7 | **Gerekçe metni** | `motor/gerekce.ts` | Var | **Yok** |
+| 7 | **Gerekçe metni** | `motor/gerekce.ts` | Var | Var |
 
 - **Kalan zarar:** Gecikme ve iptal cezalarının toplamı (`cezaMaliyeti`). Ek harcama dahil değildir, onun sınırı ayrıdır.
 - 1 ve 2, hem müdahalesiz krize hem plan sonrasına uygulanır.
