@@ -11,8 +11,8 @@ npm install
 npm run dev
 ```
 
-- `http://localhost:5173/demo.html`: çalışan geçici demo ekranı
 - `http://localhost:5173/`: asıl ekran (`src/`)
+- `http://localhost:5173/demo.html`: yedek ekran (`demo/`)
 
 ```
 npm test         # bütün sınamalar, 1-2 dakika
@@ -23,7 +23,7 @@ npm run build    # dist/ klasörüne üretim çıktısı
 
 | Kişi | Klasör | İçerik |
 |---|---|---|
-| **Yunus** | `src/` | Asıl ekran |
+| **Yunus** | `src/` | Asıl ekran. Motorla bağlantı `src/motor-baglantisi.ts` dosyasında |
 | **Yasir** | `docs/ybs/` | Kural kitabı, süreç akışları, KPI kartları, mentör yanıtları |
 | **Furkan** | `motor/`, `veriler/`, `demo/`, `PLAN.md` | Karar motoru, veri setleri, testler |
 
