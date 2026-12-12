@@ -98,6 +98,17 @@ type Sonuc = {
 
 **Gerekçe metni:** `motor/gerekce.ts` içindeki `planGerekcesi(sonuc, planId)`, planın neden önerildiğini veya önerilmediğini 3–5 cümleyle döner. Veri hatalıysa tek cümle gelir.
 
+**Ek özellikler:** Karar motorunu yalnızca çağırırlar; kural veya seçim sırası eklemezler. Örnek kullanım `demo/` klasöründe.
+
+| İşlev | Dosya | Cevapladığı soru |
+|---|---|---|
+| `vakit` | `motor/analiz.ts` | Hava ikmali kararı en geç kaçta verilmeli? Kaç saat gecikmeye kadar geçerli plan var? |
+| `belirsizlik` | `motor/analiz.ts` | Gecikme bir aralıktaysa her plan kaç durumda geçerli? Olasılık değildir |
+| `gorevEkle`, `planFarki` | `motor/acil-gorev.ts` | Yeni görev çıkarsa plan nasıl değişir, hangi görevler etkilenir? |
+| `kararOlustur`, `kararKpi` | `motor/karar-kaydi.ts` | Kim, ne sürede, hangi planı seçti? Karar süresi ve kabul oranı |
+
+İlk ikisi motoru onlarca kez çalıştırır (sunum senaryosunda yaklaşık 2, en ağır sahnede 13 saniye); arayüzde arka planda çalıştırılmalı (`demo/analiz-isci.ts`).
+
 **Hata durumu:** `hatalar` doluysa yalnızca o gösterilir. Bilinmeyen alan `BILINMEYEN_DEGISIKLIK`, bozuk kural dosyası `KURAL_HATASI`, yanlış türde hava ikmali değeri `GECERSIZ_DEGER` döner.
 
 ## 4. Karar motoru
@@ -239,21 +250,24 @@ npm test
 - Kararın alındığı saat yalnızca hava ikmalinin varışını kaydırır.
 - Plan başına 50.000 bileşim aşılınca arama sınırlıdır. Canlı demoda 8 görevli yarışma verisini kullanın.
 
-## 7. 20 saatlik akış
+## 7. Kalan akış (Cumartesi 20.00 – Pazar 12.00)
 
-| Saat | Furkan (motor) | Yunus (arayüz) | Yasir (YBS) | Çıkış ölçütü |
+16 saat var; kod 11.00'de donuyor. Resmî kontroller: 23.30–01.00 ve 09.00–11.00 mentör turları, 12.00 teslim.
+
+| Saat | Furkan | Yunus | Yasir | Çıkış ölçütü |
 |---|---|---|---|---|
-| **13.30–15.00** | Projeyi paylaş, referans motoru öğren | Ekran yerleşimi, eskalasyon bandı | Kural kitabı | 6. bölümdeki kararlar konuşuldu |
-| **15.00–17.00** | Motoru denetle, tipleri kilitle | What-If paneli | Mentör soruları, `kurallar.json` son hali | **CP1:** sözleşme ve kurallar kilitli |
-| **17.00–20.00** | Gerekçe metinleri | Görev listesi, plan kartları | Süreç akışları, KPI kartları | Ekranda 296.000 $ ve 75.500 $ |
-| **20.00–23.30** | Mentör yanıtlarını kurala işle | Gerekçeleri bağla, KPI alanı | Belgeleri ekranla eşle, slayt iskeleti | Motor ekrana canlı bağlı |
-| **23.30–01.00** | Testleri ekrandan doğrula | Test düğmeleri, hata düzeltme | Kural–ekran eşleşme kontrolü | **CP2:** çalışan MVP + YBS taslağı |
-| **01.00–04.00** | Hatalı veri uyarıları, hız | Gantt, önce/sonra farkı | **Uyku** | Her kararın nedeni ekranda |
-| **04.00–07.00** | **Uyku** | Onay/revizyon, karar kaydı; 05.30'da uyku | Slaytlar, README | 8–10 slayt taslağı |
-| **07.00–08.30** | Uç senaryoları ekranda dene | **Uyku** (08.30'a kadar) | KPI sayılarını ekranla eşle | Kaydırıcı uçlarında çökme yok |
-| **08.30–09.30** | Build ve statik link | Görsel son dokunuş | Birlikte ilk prova | **Yeni özellik 09.00'da durur** |
+| **20.00–21.30** | Ek özellikler: vakit, belirsizlik, acil görev, karar kaydı (hazır) | Repoyu al; üst bant, veri seçici, üç plan kartı | Süreç akışlarını tamamla | `surec-akislari.md` repoda |
+| **21.30–23.00** | Yunus'un ekranını motora bağlamasına destek; ek özellikleri anlatma çalışması | Kaydırıcılar, sahne düğmeleri, görev tablosu | Slayt iskeleti (en çok 10) | Ana kriz Yunus'un ekranında 143.488 $ → 52.165 $ |
+| **23.00–23.30** | Birleştir, testleri çalıştır | Birleştirme hataları | Kural–ekran eşleşmesi | `main` çalışıyor |
+| **23.30–01.00** | 2. mentör turu: motor | 2. mentör turu: demo | 2. mentör turu: süreç ve kurallar | **CP2.** 01.00'de ekran kararı |
+| **01.00–04.00** | Mentör düzeltmeleri, jüri sorularına hazırlık | Gerekçe, uyarılar, onay ve karar kaydı | **Uyku** | Karar ekranda nedeniyle görünüyor |
+| **04.00–07.30** | **Uyku** | 05.00'te **uyku** (08.30'a kadar) | Slaytlar, kaynak doğrulama, README | Slayt taslağı tamam |
+| **07.30–09.00** | 11 sahneyi asıl ekranda dene, statik bağlantı | 08.30'da uyan, görsel son dokunuş | KPI sayılarını ekranla eşle | **09.00'da yeni özellik durur** |
+| **09.00–11.00** | 3. mentör turu, hata düzeltme, 2 prova | Aynı | Aynı | Demo iki kez hatasız |
 
-**Sonrası:** 09.30–11.00 mentör turu ve stres testleri → **11.00 kod dondurma** → 11.00–11.30 yedek video (90–120 sn) → 11.30–11.50 son prova → **11.50 teslim**.
+**Sonrası:** **11.00 kod dondurma** → 11.00–11.30 yedek video (90–120 sn) → 11.30–11.50 son prova → **11.50 teslim**.
+
+**01.00 ekran kararı:** Yunus'un ekranında ana kriz, kaydırıcılar ve üç plan çalışmıyorsa asıl ekran `demo/` olur, Yunus onu geliştirir.
 
 **Geride kalırsak çıkarma sırası:** bağımlılık grafiği → Gantt yerine saatli tablo → karar kaydının dışa aktarımı.
 **Dokunulmayacaklar:** üç plan kıyaslaması, çift eskalasyon, karar gerekçesi, TEST-3A/B/C.
@@ -331,7 +345,7 @@ npm test
 
 ### Testler
 
-`npm test` altı betiği sırayla çalıştırır:
+`npm test` yedi betiği sırayla çalıştırır:
 
 | Betik | Neyi sınar? |
 |---|---|
@@ -341,6 +355,7 @@ npm test
 | `kural-testi.ts` | Zarar eşikleri, dayanma gücü, boş makam, bilinmeyen alan, bozuk kurallar |
 | `gerekce-testi.ts` | Gerekçe metinlerinin verilerle uyumu |
 | `sunum-testi.ts` | Sunum senaryosunun formülleri, sahneleri ve sınırları |
+| `ozellik-testi.ts` | Vakit, belirsizlik, acil görev ve karar kaydı |
 
 Gerçekçi set (`senaryo-3-gercekci.json`) yarışma verisi değildir; sözleşme bedelleri ve bazı oranlar varsayımdır.
 
