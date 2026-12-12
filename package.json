@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node motor/dogrula.ts && node motor/olcek-testi.ts && node motor/gercekci-test.ts && node motor/kural-testi.ts && node motor/gerekce-testi.ts && node motor/sunum-testi.ts"
+    "test": "node motor/dogrula.ts && node motor/olcek-testi.ts && node motor/gercekci-test.ts && node motor/kural-testi.ts && node motor/gerekce-testi.ts && node motor/sunum-testi.ts && node motor/ozellik-testi.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
