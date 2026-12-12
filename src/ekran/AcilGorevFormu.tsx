@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { gorevEkle, ortalamaCeza, type AcilGorev } from "../motor/acil-gorev.ts";
-import { hesapla } from "../motor/referans-motor.ts";
-import kurallar from "../veriler/kurallar.json";
+import { gorevEkle, ortalamaCeza, type AcilGorev } from "../../motor/acil-gorev.ts";
+import { hesapla } from "../../motor/referans-motor.ts";
+import kurallar from "../../veriler/kurallar.json";
 
 const ONCELIK = { STRATEGIC: "Stratejik", HIGH: "Yüksek", NORMAL: "Normal", DEFERRABLE: "Ertelenebilir" };
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { Belirsizlik, Vakit } from "../motor/analiz.ts";
-import type { Degisiklikler } from "../motor/referans-motor.ts";
+import type { Belirsizlik, Vakit } from "../../motor/analiz.ts";
+import type { Degisiklikler } from "../../motor/referans-motor.ts";
 
 const para = (n: number) => `${Math.round(n).toLocaleString("tr-TR")} $`;
 

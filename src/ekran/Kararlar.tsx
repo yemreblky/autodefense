@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { kararKpi, kararOlustur, type KararKaydi } from "../motor/karar-kaydi.ts";
-import type { Plan, Sonuc } from "../motor/referans-motor.ts";
+import { kararKpi, kararOlustur, type KararKaydi } from "../../motor/karar-kaydi.ts";
+import type { Plan, Sonuc } from "../../motor/referans-motor.ts";
 
 const ANAHTAR = "autodefense-kararlar";
 const oku = (): KararKaydi[] => { try { const k = JSON.parse(localStorage.getItem(ANAHTAR) ?? "[]"); return Array.isArray(k) ? k : []; } catch { return []; } };
