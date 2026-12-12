@@ -12,7 +12,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #2f7fd1; outline-
 .s0 { background: #27613f; } .s1 { background: #35618c; } .s2 { background: #8a5200; } .s3 { background: #a12622; }
 .uyari { padding: 10px 14px; border-radius: 8px; background: #5c0f0c; color: #fff; font-weight: 600; }
 .govde { display: grid; grid-template-columns: 290px 1fr; gap: 14px; align-items: start; }
-aside, article, .gorevler, .alt { background: #fff; border: 1px solid #d5dbe1; border-radius: 8px; padding: 12px; }
+aside, article, .gorevler, .alt, .analiz, .acil, .kararlar { background: #fff; border: 1px solid #d5dbe1; border-radius: 8px; padding: 12px; }
 aside { display: flex; flex-direction: column; gap: 6px; } aside h2 { margin-top: 6px; }
 fieldset { border: 1px solid #d5dbe1; border-radius: 6px; padding: 4px 10px; min-width: 0; } legend { font-weight: 600; }
 label { display: block; } label b { float: right; } input { width: 100%; font: inherit; }
@@ -23,6 +23,10 @@ mark { padding: 1px 7px; border-radius: 4px; white-space: nowrap; } .yesil { bac
 .gorevler { margin: 12px 0; overflow-x: auto; } table { width: 100%; border-collapse: collapse; margin-top: 8px; }
 th, td { text-align: left; padding: 5px 8px; border-top: 1px solid #e3e8ed; vertical-align: top; }
 .alt { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; } .alt b { font-size: 18px; }
-.onay { margin-left: auto; background: #1f3a56; color: #fff; font-weight: 600; } .onay:disabled { background: #27613f; cursor: default; }
-.not { color: #55616e; }
-@media (max-width: 1000px) { .govde, .planlar, .bant { grid-template-columns: 1fr; } }
+.onay { background: #1f3a56; color: #fff; font-weight: 600; } .onay:disabled { background: #27613f; cursor: default; }
+.not { color: #55616e; font-size: 14px; }
+.analiz { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .analiz, .acil, .kararlar { margin-top: 12px; }
+.satir { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0; } .satir label { width: 150px; } .satir .genis { flex: 1; min-width: 220px; }
+select { width: 100%; font: inherit; padding: 5px; } .satir input { padding: 5px; } summary { cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .65; cursor: default; }
+@media (max-width: 1000px) { .govde, .planlar, .bant, .analiz { grid-template-columns: 1fr; } }
