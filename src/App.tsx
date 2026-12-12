@@ -8,6 +8,7 @@ import { SahneSecici } from "./ekran/SahneSecici";
 import { SolPanel } from "./ekran/SolPanel";
 import { OrtaAlan } from "./ekran/OrtaAlan";
 import { AltPlanAlani } from "./ekran/AltPlanAlani";
+import { KpiAlani } from "./ekran/KpiAlani";
 import { Kararlar } from "./ekran/Kararlar";
 import { Analiz } from "./ekran/Analiz";
 import { AcilGorevFormu } from "./ekran/AcilGorevFormu";
@@ -138,21 +139,25 @@ export default function App() {
       </main>
 
       <AltPlanAlani planlar={sonuc.planlar} mudahalesizMaliyet={sonuc.mudahalesizMaliyet} sinirliArama={sonuc.sinirliArama} />
+      <KpiAlani kpiler={sonuc.kpiler} />
       <Kararlar
         sonuc={sonuc.ham}
         senaryo={`${VERILER[secim].ad}: ${durumAdi}${acilGorevler.length ? ` + ${acilGorevler.length} acil görev` : ""}`}
       />
-      <Analiz girdi={hesap} />
-      <section className="acil">
-        <AcilGorevFormu key={secim} veri={asil} ekle={(g) => setAcilGorevler([...acilGorevler, g])} />
-        {acilGorevler.length > 0 && (
-          <>
-            <p><b>Eklenen: {acilGorevler.map((g) => g.ad).join(", ")}</b></p>
-            {acilEtki.map((x) => <p key={x}>{x}</p>)}
-            <button type="button" onClick={() => setAcilGorevler([])}>Acil görevleri kaldır</button>
-          </>
-        )}
-      </section>
+      <details className="gelismis">
+        <summary>Gelişmiş: kalan vakit, belirsizlik ve acil görev</summary>
+        <Analiz girdi={hesap} />
+        <section className="acil">
+          <AcilGorevFormu key={secim} veri={asil} ekle={(g) => setAcilGorevler([...acilGorevler, g])} />
+          {acilGorevler.length > 0 && (
+            <>
+              <p><b>Eklenen: {acilGorevler.map((g) => g.ad).join(", ")}</b></p>
+              {acilEtki.map((x) => <p key={x}>{x}</p>)}
+              <button type="button" onClick={() => setAcilGorevler([])}>Acil görevleri kaldır</button>
+            </>
+          )}
+        </section>
+      </details>
     </div>
   );
 }

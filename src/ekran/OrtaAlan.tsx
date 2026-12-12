@@ -83,7 +83,10 @@ export function OrtaAlan({
                 </div>
               </div>
 
-              <p className="gorev-aciklama">{gorev.aciklama}</p>
+              <p className="gorev-aciklama">
+                {gorev.etki && <strong>{gorev.etki}: </strong>}
+                {gorev.aciklama}
+              </p>
 
               <div className="gorev-metrikler">
                 <span

@@ -37,6 +37,14 @@ export function AltPlanAlani({ planlar, mudahalesizMaliyet, sinirliArama }: AltP
                 <strong>{plan.stratejikKoruma}</strong>
               </div>
               <div className="metrik">
+                <span className="etiket">Toplam Gecikme</span>
+                <strong>{plan.toplamGecikme}</strong>
+              </div>
+              <div className="metrik">
+                <span className="etiket">Kaynak Kaydırma</span>
+                <strong>{plan.kaydirma}</strong>
+              </div>
+              <div className="metrik">
                 <span className="etiket">Ek Harcama Limiti</span>
                 <strong
                   className={plan.butceMetni === "LİMİT AŞILDI" ? "yazi-kirmizi" : "yazi-yesil"}

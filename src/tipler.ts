@@ -31,6 +31,7 @@ export interface GorevEtki {
   durum: KrizSeviyesi;
   gecikme: string;
   kapsamYuzde: number;
+  etki: string; // boşsa görev etkilenmiyor
   aciklama: string;
 }
 
@@ -51,10 +52,19 @@ export interface MotorPlan {
   maliyet: string;
   butceMetni: string;
   stratejikKoruma: string;
+  toplamGecikme: string;
+  kaydirma: string;
   riskDurumu: KrizSeviyesi;
   riskMetni: string;
   oneriMetni: string | null;
   gerekce: string[];
+}
+
+export interface Kpi {
+  ad: string;
+  deger: string;
+  hedef: string;
+  tuttu: boolean | null; // null: bu durumda hesaplanamaz
 }
 
 /** MUD: hiçbir şey yapılmazsa; A, B, C: o plan uygulanırsa */
@@ -66,6 +76,7 @@ export interface EkranSonucu {
   eskalasyon: MotorEskalasyon;
   gorevler: Partial<Record<Gorunum, GorevEtki[]>>;
   planlar: MotorPlan[];
+  kpiler: Kpi[];
   sinirliArama: boolean;
   ham: Sonuc; // motorun çıktısı, karar kaydı için
 }

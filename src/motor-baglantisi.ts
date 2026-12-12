@@ -20,10 +20,24 @@ export const ikmalNoktalari = (veri: Senaryo): IkmalNoktasi[] =>
 
 const RENK = { yesil: "YESIL", sari: "SARI", kirmizi: "KIRMIZI" } as const;
 const SEVIYE_RENGI: KrizSeviyesi[] = ["YESIL", "SARI", "SARI", "KIRMIZI"];
+const ETKI = { YOK: "", DOGRUDAN: "Doğrudan etki", ZINCIRLEME: "Zincirleme etki", IKISI: "Doğrudan + zincirleme etki" };
+/** Hedefler PLAN.md bölüm 8'den; değerleri motor hesaplar. */
+const KPI_HEDEFLERI: [string, keyof Sonuc["kpi"], "≥" | "≤", number][] = [
+  ["Stratejik görev koruma", "stratejikKorumaOrani", "≥", 1],
+  ["Zincirleme etki kontrolü", "zincirlemeKontrolOrani", "≥", 0.6],
+  ["Ek bütçe kullanımı", "butceKullanimOrani", "≤", 1],
+  ["Maliyet azaltma", "maliyetAzaltmaOrani", "≥", 0.5],
+];
 const ONCELIK: Record<string, string> = { STRATEGIC: "STRATEJİK", HIGH: "YÜKSEK", NORMAL: "NORMAL", DEFERRABLE: "ERTELENEBİLİR" };
 export const para = (n: number) => `${Math.round(n).toLocaleString("tr-TR")} $`;
 const onerilenPlan = (s: Sonuc): Plan => s.planlar.find((p) => p.id === s.onerilen)!;
 const etkilenen = (g: GorevDurumu[]) => g.filter((x) => x.gecikme > 0 || x.baslangic === null).length;
+
+/** Yapılamayan görevin gecikmesi yoktur; ayrıca yazılmazsa "0 saat" iyi bir sonuç sanılır. */
+function gecikmeMetni(p: Plan): string {
+  const yapilamayan = p.gorevler.filter((g) => g.baslangic === null).length;
+  return `${p.toplamGecikme.toLocaleString("tr-TR")} saat${yapilamayan ? ` + ${yapilamayan} yapılmayan` : ""}`;
+}
 
 function aciklama(g: GorevDurumu): string {
   if (g.nedenler.length) return `${g.nedenler.join(". ")}.`;
@@ -47,6 +61,7 @@ export function ekranSonucu(veri: Senaryo, degisiklikler: Degisiklikler): EkranS
     durum: RENK[g.renk],
     gecikme: g.baslangic === null ? "yapılamıyor" : `+${g.gecikme} sa`,
     kapsamYuzde: Math.round(g.kapsamOrani * 100),
+    etki: ETKI[g.etki],
     aciklama: aciklama(g),
   }));
   const gorevler: EkranSonucu["gorevler"] = { MUD: kartlar(s.mudahalesizEtki) };
@@ -57,6 +72,10 @@ export function ekranSonucu(veri: Senaryo, degisiklikler: Degisiklikler): EkranS
     mudahalesizMaliyet: para(s.mudahalesizMaliyet),
     sinirliArama: s.aramaTuru === "SINIRLI",
     ham: s,
+    kpiler: KPI_HEDEFLERI.map(([ad, alan, yon, hedef]) => {
+      const x = s.kpi[alan];
+      return { ad, deger: x === null ? "–" : `%${Math.round(x * 100)}`, hedef: `${yon} %${hedef * 100}`, tuttu: x === null ? null : yon === "≥" ? x >= hedef : x <= hedef };
+    }),
     gorevler,
     eskalasyon: {
       seviye: SEVIYE_RENGI[e.seviye],
@@ -74,6 +93,8 @@ export function ekranSonucu(veri: Senaryo, degisiklikler: Degisiklikler): EkranS
       maliyet: p.uygulanabilir ? para(p.toplamMaliyet) : "–",
       butceMetni: !p.uygulanabilir ? "–" : p.planSonrasiEskalasyon.tetiklenenler.includes("ESK-3C") ? "LİMİT AŞILDI" : "LİMİT İÇİNDE",
       stratejikKoruma: p.uygulanabilir ? `${p.korunanStratejik}/${stratejikSayisi}` : "–",
+      toplamGecikme: p.uygulanabilir ? gecikmeMetni(p) : "–",
+      kaydirma: p.uygulanabilir ? `${p.kaydirmaSayisi}` : "–",
       riskDurumu: SEVIYE_RENGI[p.planSonrasiEskalasyon.seviye],
       riskMetni: !p.uygulanabilir ? "UYGULANAMAZ" : `SEVİYE ${p.planSonrasiEskalasyon.seviye}${p.gecerli ? "" : ", GEÇERSİZ"}${p.yikici ? ", YIKICI" : ""}`,
       oneriMetni: p.id !== s.onerilen ? null : s.oneriTuru === "GECERLI" ? "ÖNERİLEN" : "EN AZ ZARARLI",

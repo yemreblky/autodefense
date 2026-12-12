@@ -583,6 +583,30 @@ body {
   justify-content: flex-end;
 }
 
+/* KPI */
+.kpi-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi-izgara .metrik span {
+  font-size: 0.8rem;
+}
+
+.kpi-deger {
+  font-size: 1.5rem;
+}
+
+.gelismis > summary {
+  padding: 10px 4px;
+  color: var(--ikincil);
+}
+
+.gelismis > section {
+  margin-top: 10px;
+}
+
 /* KARAR, ANALİZ VE ACİL GÖREV */
 .kararlar,
 .analiz,
@@ -702,6 +726,10 @@ summary {
 @media (max-width: 1024px) {
   .analiz {
     grid-template-columns: 1fr;
+  }
+
+  .kpi-izgara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ust-bant-sag {
