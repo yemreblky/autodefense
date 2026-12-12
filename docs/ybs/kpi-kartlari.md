@@ -39,7 +39,7 @@
 - **Formül:** `Onay zamanı − Tespit zamanı`
 - **Hedef:** Tetiklenen seviyenin SLA'sı (`Seviye 1 ≤ 30 dk`, `Seviye 2 ≤ 15 dk`, `Seviye 3 ≤ 10 dk`)
 - **Sorumlu:** İlgili seviyedeki onay makamı
-- **Veri Kaynağı:** Arayüz karar kaydı *(henüz ölçülmüyor; onay ekranı 04.00 sonrası eklenecektir)*
+- **Veri Kaynağı:** Arayüz karar kaydı *(artık ekranda canlı olarak ölçülüyor)*
 - **Hedef Tutmazsa Ne Yapılır:** Süreç tasarımındaki takım önerisi gereği karar bir üst makama devredilir ve gecikme nedeni karar kaydına işlenir.
 
 ### KPI-6: Plan Kabul Oranı (Karar Kalitesi)
@@ -47,24 +47,25 @@
 - **Formül:** `(Revizyonsuz onay sayısı / Toplam karar sayısı) × 100`
 - **Hedef:** `≥ %85`
 - **Sorumlu:** YBS Süreç Sahibi ve Karar Motoru Ekibi
-- **Veri Kaynağı:** Arayüz karar kaydı *(henüz ölçülmüyor; onay ekranı 04.00 sonrası eklenecektir)*
+- **Veri Kaynağı:** Arayüz karar kaydı *(artık ekranda canlı olarak ölçülüyor)*
 - **Hedef Tutmazsa Ne Yapılır:** Revizyon gerekçeleri incelenir; tekrarlayan sapmalarda `kurallar.json` eşikleri veya motor öncelikleri takımca güncellenir.
 
 ---
 
 ## 2. Motordan Alınan Senaryo Bazlı KPI Değerleri
 
-Dört senaryoda da önerilen plan **Plan B**, kriz eskalasyonu **Seviye 3**'tür. Plan sonrası eskalasyon Başlangıç, TEST-3B ve TEST-3C'de **Seviye 2**; TEST-3A'da ise plan geçersiz ("en az zararlı") olduğundan `ESK-3F` ile **Seviye 3**'tür.
+Başlangıç, TEST-3A, TEST-3B ve TEST-3C'de önerilen plan **Plan B**, kriz eskalasyonu **Seviye 3**'tür. Plan sonrası eskalasyon Başlangıç, TEST-3B ve TEST-3C'de **Seviye 2**; TEST-3A'da ise plan geçersiz ("en az zararlı") olduğundan `ESK-3F` ile **Seviye 3**'tür.
 
-| Senaryo | Plan Durumu | Seviye (Kriz → Plan) | Stratejik Koruma (Hedef: %100) | Zincirleme Kontrol (Hedef: ≥ %60) | Bütçe Kullanımı (Hedef: ≤ %100) | Maliyet Azaltma (Hedef: ≥ %50) | Müdahalesiz | Plan B |
+| Senaryo | Plan Durumu | Seviye (Kriz → Plan) | Stratejik Koruma (Hedef: %100) | Zincirleme Kontrol (Hedef: ≥ %60) | Bütçe Kullanımı (Hedef: ≤ %100) | Maliyet Azaltma (Hedef: ≥ %50) | Müdahalesiz | Önerilen Plan |
 |---|---|:-:|---:|---:|---:|---:|---:|---:|
 | **Başlangıç** (10 sa, %75) | Geçerli | 3 → 2 | %100 | %71 | %56 | %74 | 296.000 $ | 75.500 $ |
 | **TEST-3A** (HUB-1: 18 sa) | En az zararlı | **3 → 3** | %100 | **%57** *(hedef altı)* | %56 | %80 | 636.000 $ | 129.900 $ |
 | **TEST-3B** (HUB-1: %50) | Geçerli | 3 → 2 | %100 | %71 | %56 | %77 | 322.500 $ | 75.500 $ |
 | **TEST-3C** (12 + 10 sa) | Geçerli | 3 → 2 | %100 | %63 | %88 | %76 | 436.200 $ | 105.700 $ |
+| **Kar Fırtınası** | _[prompttan eklenecek]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ |
 
 *Notlar:*
-- Karar Süresi (KPI-5) ve Plan Kabul Oranı (KPI-6) onay ekranı 04.00 sonrasında geleceği için henüz ölçülmemektedir; örnek değer verilmemiştir.
+- Karar Süresi (KPI-5) ve Plan Kabul Oranı (KPI-6) onay ve revizyon işlemleri üzerinden ekranda canlı olarak ölçülmektedir.
 - Kısmi kapsam ekranda ayrıca gösterilir: artan malzemenin kısmi yürüyen stratejik göreve eklenmesiyle Başlangıç Plan B'de `MSN-01` **%80**, `MSN-02` **%84** kapsamla yürür (maliyetler ve KPI değerleri değişmemiştir).
 
 ---
