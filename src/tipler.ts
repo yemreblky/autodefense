@@ -1,5 +1,8 @@
+// Ekran kartlarının tipleri. Motorun kendi tipleri motor/referans-motor.ts içindedir;
+// çeviri motor-baglantisi.ts dosyasında yapılır.
+import type { Sonuc } from "../motor/referans-motor.ts";
+
 export type KrizSeviyesi = "YESIL" | "SARI" | "KIRMIZI";
-export type GorevOnceligi = "KRITIK" | "YUKSEK" | "NORMAL";
 
 export interface IkmalNoktasi {
   id: string;
@@ -12,8 +15,6 @@ export interface DepoDetay {
   supply_id: string;
   item: string;
   emergency_airlift_available: boolean;
-  delay_hours?: number;
-  delivered_ratio?: number;
 }
 
 export interface OrtakEkip {
@@ -22,97 +23,49 @@ export interface OrtakEkip {
   max_concurrent_missions: number;
 }
 
-export interface OnHatGorevDetay {
-  mission_id: string;
-  shared_team: string;
-}
-
-export interface SahaGorevi {
-  id: string;
-  ad: string;
-  oncelik: GorevOnceligi;
-  bagliIkmalId: string;
-  toleransSaat: number;
-  gerekliStokOrani: number;
-}
-
-export interface SenaryoVerisi {
-  senaryoAdi: string;
-  varsayilanButce: number;
-  ikmalNoktalari: IkmalNoktasi[];
-  gorevler: SahaGorevi[];
-  supply_hubs?: DepoDetay[];
-  shared_teams?: OrtakEkip[];
-  frontline_missions?: OnHatGorevDetay[];
-}
-
-export interface EskalasyonKurali {
-  baslik: string;
-  onayMakami: string;
-  slaDakika: number;
-}
-
-export interface PlanKurali {
-  ad: string;
-  temelMaliyet: number;
-  riskliGorevBasiMaliyet: number;
-  kurtarmaOrani: number;
-}
-
-export interface Kurallar {
-  eskalasyon: {
-    sariRiskliGorevEsigi: number;
-    kirmiziRiskliGorevEsigi: number;
-    seviyeler: Record<KrizSeviyesi, EskalasyonKurali>;
-  };
-  planlar: {
-    planA: PlanKurali;
-    planB: PlanKurali;
-    planC: PlanKurali;
-  };
-}
-
-export interface Degisiklikler {
-  seciliIkmalId: string;
-  gecikmeSaat: number;
-  teslimatOrani: number;
-  butceSiniri: number;
-}
-
 export interface GorevEtki {
   id: string;
   ad: string;
-  oncelik: GorevOnceligi;
+  oncelik: string;
   bagliIkmalId: string;
   durum: KrizSeviyesi;
-  gecikmeFarkiSaat: number;
-  stokAcigiYuzde: number;
+  gecikme: string;
+  kapsamYuzde: number;
   aciklama: string;
 }
 
 export interface MotorEskalasyon {
   seviye: KrizSeviyesi;
+  rozet: string;
   baslik: string;
   onayMakami: string;
-  slaDakika: number;
-  kritikGorevSayisi: number;
-  riskliGorevSayisi: number;
+  sla: string;
+  seviyeGecisi: string;
+  etkilenenGecisi: string;
   gerekce: string;
 }
 
 export interface MotorPlan {
   kod: "A" | "B" | "C";
   ad: string;
-  maliyet: number;
-  butceyeUygun: boolean;
-  kurtarmaYuzdesi: number;
+  maliyet: string;
+  butceMetni: string;
+  stratejikKoruma: string;
   riskDurumu: KrizSeviyesi;
-  onerilen: boolean;
-  gerekce: string;
+  riskMetni: string;
+  oneriMetni: string | null;
+  gerekce: string[];
 }
 
-export interface MotorSonuc {
+/** MUD: hiçbir şey yapılmazsa; A, B, C: o plan uygulanırsa */
+export type Gorunum = "MUD" | "A" | "B" | "C";
+
+export interface EkranSonucu {
+  hatalar: string[];
+  mudahalesizMaliyet: string;
   eskalasyon: MotorEskalasyon;
-  gorevEtkileri: GorevEtki[];
+  gorevler: Partial<Record<Gorunum, GorevEtki[]>>;
   planlar: MotorPlan[];
+  sinirliArama: boolean;
+  ham: Sonuc; // motorun çıktısı, karar kaydı için
 }

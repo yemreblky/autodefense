@@ -539,3 +539,172 @@ body {
 .metrik .rozet-durum {
   align-self: flex-start;
 }
+
+/* Uzun metin rozeti daraltmasın */
+.rozet-seviye {
+  white-space: nowrap;
+}
+
+/* SAHNE SEÇİCİ */
+.sahne-secici {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.sahne-grubu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-sifirla small {
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.btn-sifirla[aria-pressed="true"] {
+  background: #0f253f;
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+.bilgi-kisa {
+  min-width: 110px;
+}
+
+.ekip-varis {
+  margin: 12px 0 0;
+}
+
+.orta-baslik-sag {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* KARAR, ANALİZ VE ACİL GÖREV */
+.kararlar,
+.analiz,
+.acil {
+  background: var(--panel);
+  border: 1px solid var(--kenar);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+
+.analiz {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kararlar h2,
+.analiz h2 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.analiz ul {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.satir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin: 8px 0;
+}
+
+.satir label {
+  width: 150px;
+  color: var(--ikincil);
+}
+
+.satir .genis {
+  flex: 1;
+  min-width: 220px;
+}
+
+.satir input,
+.satir select {
+  width: 100%;
+  background: var(--kart);
+  color: var(--metin);
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  padding: 7px;
+  font: inherit;
+}
+
+.kararlar button,
+.analiz button,
+.acil button {
+  background: #334155;
+  color: var(--metin);
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kararlar .onay {
+  background: var(--yesil);
+  border-color: var(--yesil);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.kararlar table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.kararlar th,
+.kararlar td {
+  text-align: left;
+  padding: 5px 8px;
+  border-top: 1px solid var(--kenar);
+}
+
+.kotu {
+  color: #f87171;
+}
+
+.not {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+
+@media (max-width: 1024px) {
+  .analiz {
+    grid-template-columns: 1fr;
+  }
+
+  .ust-bant-sag {
+    flex-wrap: wrap;
+  }
+}

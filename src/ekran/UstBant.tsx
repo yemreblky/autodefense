@@ -11,7 +11,7 @@ export function UstBant({ senaryoAdi, eskalasyon }: UstBantProps) {
   return (
     <header className={`ust-bant ${seviyeSinifi}`}>
       <div className="ust-bant-sol">
-        <span className="rozet-seviye">{eskalasyon.seviye}</span>
+        <span className="rozet-seviye">{eskalasyon.rozet}</span>
         <div>
           <h1>AUTODEFENSE — {eskalasyon.baslik}</h1>
           <p className="alt-bilgi">
@@ -21,13 +21,21 @@ export function UstBant({ senaryoAdi, eskalasyon }: UstBantProps) {
       </div>
 
       <div className="ust-bant-sag">
+        <div className="bilgi-kutu bilgi-kisa">
+          <span className="etiket">ETKİLENEN GÖREV</span>
+          <strong>{eskalasyon.etkilenenGecisi}</strong>
+        </div>
+        <div className="bilgi-kutu bilgi-kisa">
+          <span className="etiket">KRİZ → PLAN</span>
+          <strong>{eskalasyon.seviyeGecisi}</strong>
+        </div>
         <div className="bilgi-kutu">
           <span className="etiket">ONAY MAKAMI</span>
           <strong>{eskalasyon.onayMakami}</strong>
         </div>
         <div className="bilgi-kutu">
           <span className="etiket">MÜDAHALE SLA</span>
-          <strong>{eskalasyon.slaDakika} dk</strong>
+          <strong>{eskalasyon.sla}</strong>
         </div>
       </div>
     </header>

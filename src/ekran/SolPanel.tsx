@@ -24,6 +24,10 @@ interface SolPanelProps {
   aktifFiltre: AktifFiltre;
   onDepoSec: (nokta: IkmalNoktasi) => void;
   onEkipSec: (teamId: string) => void;
+  kararSaati: number;
+  onKararSaatiDegistir: (saat: number) => void;
+  ekipVarisSaati: (teamId: string) => number;
+  onEkipVarisDegistir: (teamId: string, saat: number) => void;
 }
 
 export function SolPanel({
@@ -41,6 +45,10 @@ export function SolPanel({
   aktifFiltre,
   onDepoSec,
   onEkipSec,
+  kararSaati,
+  onKararSaatiDegistir,
+  ekipVarisSaati,
+  onEkipVarisDegistir,
 }: SolPanelProps) {
   const aktifAyar = depoAyarlari[seciliIkmalId];
 
@@ -120,7 +128,7 @@ export function SolPanel({
             id="gecikme-slider"
             type="range"
             min={0}
-            max={24}
+            max={36}
             step={1}
             value={aktifAyar.gecikmeSaat}
             onChange={(e) =>
@@ -139,7 +147,7 @@ export function SolPanel({
           <input
             id="teslimat-slider"
             type="range"
-            min={30}
+            min={0}
             max={100}
             step={5}
             value={aktifAyar.teslimatOrani}
@@ -162,6 +170,23 @@ export function SolPanel({
             step={5000}
             value={butceSiniri}
             onChange={(e) => onButceDegistir(Number(e.target.value))}
+          />
+        </div>
+      </div>
+
+      <div className="slider-bolumu">
+        <div className="kontrol-grubu">
+          <div className="kontrol-ust">
+            <label htmlFor="karar-slider">Karar Saati</label>
+            <strong>{kararSaati}. saat</strong>
+          </div>
+          <input
+            id="karar-slider"
+            type="range"
+            min={0}
+            max={12}
+            value={kararSaati}
+            onChange={(e) => onKararSaatiDegistir(Number(e.target.value))}
           />
         </div>
       </div>
@@ -218,6 +243,25 @@ export function SolPanel({
               );
             })}
           </div>
+
+          {aktifFiltre?.tur === "EKIP" && (
+            <div className="kontrol-grubu ekip-varis">
+              <div className="kontrol-ust">
+                <label htmlFor="varis-slider">Göreve Varış ({aktifFiltre.id})</label>
+                <strong>{ekipVarisSaati(aktifFiltre.id)}. saat</strong>
+              </div>
+              <input
+                id="varis-slider"
+                type="range"
+                min={0}
+                max={24}
+                value={ekipVarisSaati(aktifFiltre.id)}
+                onChange={(e) =>
+                  onEkipVarisDegistir(aktifFiltre.id, Number(e.target.value))
+                }
+              />
+            </div>
+          )}
         </div>
       )}
     </aside>

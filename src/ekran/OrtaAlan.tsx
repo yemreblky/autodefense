@@ -1,11 +1,14 @@
 import type { AktifFiltre } from "../App";
-import type { GorevEtki } from "../tipler";
+import type { GorevEtki, Gorunum } from "../tipler";
 
 interface OrtaAlanProps {
   gorevEtkileri: GorevEtki[];
   gorevEkipHaritasi: Record<string, string>;
   aktifFiltre: AktifFiltre;
   onFiltreTemizle: () => void;
+  gorunum: Gorunum;
+  gorunumler: Gorunum[];
+  onGorunumSec: (g: Gorunum) => void;
 }
 
 export function OrtaAlan({
@@ -13,12 +16,26 @@ export function OrtaAlan({
   gorevEkipHaritasi,
   aktifFiltre,
   onFiltreTemizle,
+  gorunum,
+  gorunumler,
+  onGorunumSec,
 }: OrtaAlanProps) {
   return (
     <section className="panel orta-alan">
       <div className="panel-baslik">
         <h2>Ön Hat Görev Etkisi (Arka Hat → Saha)</h2>
         <div className="orta-baslik-sag">
+          {gorunumler.map((g) => (
+            <button
+              key={g}
+              type="button"
+              className="btn-sifirla"
+              aria-pressed={g === gorunum}
+              onClick={() => onGorunumSec(g)}
+            >
+              {g === "MUD" ? "Müdahalesiz" : `Plan ${g}`}
+            </button>
+          ))}
           {aktifFiltre && (
             <button
               type="button"
@@ -80,8 +97,8 @@ export function OrtaAlan({
                   Kaynak: {gorev.bagliIkmalId}
                 </span>
                 {ekipId && <span className="ekip-etiket">{ekipId}</span>}
-                <span>Gecikme: +{gorev.gecikmeFarkiSaat} sa</span>
-                <span>Stok Açığı: %{gorev.stokAcigiYuzde}</span>
+                <span>Gecikme: {gorev.gecikme}</span>
+                <span>Kapsam: %{gorev.kapsamYuzde}</span>
               </div>
             </article>
           );
