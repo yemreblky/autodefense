@@ -14,7 +14,7 @@ Bu belge, Furkan'ın güncel `veriler/kurallar.json` dosyası, `veriler/senaryo-
 
 ## 1. Eskalasyon ve Yetki Matrisi
 
-Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon** (önerilen plan) hesaplar; nihaî onay makamı bu ikisinden seviyesi yüksek olanıdır. `ESK-3D` ve `ESK-3E` hem müdahalesiz krize hem plan sonrasına uygulanır. `ESK-3F` geçerli olmayan ("en az zararlı") her planı Seviye 3'e taşır.
+Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon** (önerilen plan) hesaplar; nihaî onay makamı bu ikisinden seviyesi yüksek olanıdır. Yetkili önerilenden farklı bir plan seçerse hesap **seçilen** plana göre yapılır. `ESK-3D` ve `ESK-3E` hem müdahalesiz krize hem plan sonrasına uygulanır. `ESK-3F` geçerli olmayan ("en az zararlı") her planı Seviye 3'e taşır.
 
 **Kalan Zarar Tanımı:** `Kalan zarar = gecikme cezaları + iptal cezaları` (`cezaMaliyeti`). Hava ikmali harcaması kalan zarara dahil değildir; onun sınırı ayrıdır (75.000 $, `ESK-3C`).
 
@@ -32,6 +32,8 @@ Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon**
 | **ESK-3D** *(Takım kuralı)* | 3 | `KALAN_ZARAR_KRITIK` | Görev önceliğinden bağımsız olarak kalan zarar ≥ 1.000.000 $. Kalan zarar ≥ 10.000.000 $ ise ayrıca `yikici` işareti atanır. | Üst Komuta / Kriz Masası | 10 dk | `UC-07` (krizde `ESK-3A` ile birlikte, müdahalesiz 1.054.000 $; 10 milyon $ eşiğine ulaşan UC yoktur) |
 | **ESK-3E** *(Takım kuralı)* | 3 | `KURUM_DAYANMA_GUCU_ASILDI` | İsteğe bağlı `kurum_dayanma_gucu_usd` girilmişse ve kalan zarar bu değere ulaşırsa Seviye 3 ve `yikici` işareti atanır (girilmezse çalışmaz). | Üst Komuta / Kriz Masası | 10 dk | Başlangıç krizine `kurum_dayanma_gucu_usd = 200000` girilince `ESK-3A` ile birlikte tetiklenir |
 | **ESK-3F** *(Takım kuralı)* | 3 | `PLAN_GECERSIZ` | Önerilen plan geçerli değilse ("en az zararlı" ise) planı her zaman Üst Komuta / Kriz Masası onaylar. | Üst Komuta / Kriz Masası | 10 dk | `UC-30` (2 → 3); ayrıca `UC-05`, `UC-07` ve `TEST-3A` plan sonrasında Seviye 3 olur |
+
+**Çift Onay (Seviye 3):** Seviye 3'te karar iki adımda verilir: önce Operasyon & Lojistik Koordinasyon Merkezi uygun görüş verir, sonra Üst Komuta / Kriz Masası onaylar. Seviye 1 ve 2'de tek onay yeterlidir. *(Dayanak: `docs/kaynak/ybs-surec-ve-yetki-sablonu.md` bölüm 2, en üst seviyede "Çift onay ve kriz kayıt defteri". İlk adımın makamı takım kararıdır.)* Uygulandığı yer: `motor/onay.ts` (`CIFT_ONAY_SEVIYESI`) ve onay ekranı.
 
 *Arayüz Durumu:* Yıkıcı zarar uyarısı (`yikici`) artık ekranda gösterilmektedir.
 
@@ -75,4 +77,16 @@ Sistem **Kriz Eskalasyonu** (müdahalesiz durum) ve **Plan Sonrası Eskalasyon**
 - **Sistemin Kendi Yaptığı İşler:** Sapma yayılımını hesaplama, Plan A/B/C üretme, maliyet/kalan zarar/KPI hesaplama, tetiklenen eskalasyon kuralını ve onay makamını belirleme.
 - **İnsan Onayı Zorunlu İşler:** Stok veya ekip kaydırma, görev erteleme, görev iptali, kısmi kapsam uygulama ve acil hava ikmali harcaması. Sistem bu aksiyonları onaysız uygulamaz.
 - **Geçerli Plan Çıkmayan Durumlar:** Hiçbir plan tüm kısıtları sağlamazsa sistem en iyi seçeneği **"en az zararlı"** etiketiyle önerir ve `ESK-3F` ile doğrudan Üst Komuta / Kriz Masası onayına taşır.
-- **Onay ve Revizyonda Kaydedilecek Bilgiler:** Tespit zamanı, karar zamanı, seçilen plan (A/B/C), karar türü (Onay/Revizyon), tetiklenen eskalasyon seviyesi, kural kimliği, onaylayan makam ve revizyonda zorunlu gerekçe metni.
+- **Karar Türleri:** **Onay** (önerilen plan kabul edildi), **Revizyon** (önerilenden farklı plan onaylandı, gerekçe zorunlu), **Ret** (plan onaylanmadı, yeniden değerlendirme istendi, gerekçe zorunlu).
+- **Bedel Kabulü:** Yetkili, planın bedellerini tek tek kabul etmeden onay veremez. En fazla üç tür vardır: eksik malzemeyle yürüyen stratejik görev, sınırı aşan veya yapılamayan görev, ek harcama.
+- **Onayın Düşmesi:** Koşullardan biri değişirse eski onay geçersiz olur, yeni duruma taşınmaz.
+- **Kararda Kaydedilecek Bilgiler:** Tespit zamanı, karar zamanı, krizin kaçıncı saati olduğu, seçilen plan (A/B/C), karar türü (Onay/Revizyon/Ret), eskalasyon seviyesi, kural kimliği, onaylayan makam, Seviye 3'te uygun görüş veren makam, kabul edilen bedeller, revizyon ve rette zorunlu gerekçe metni.
+- **Sınır:** Yazılımda kullanıcı girişi ve dijital imza yoktur; kararı veren kişinin kimliğini süreç güvence altına alır.
+
+---
+
+## 5. Sunum Senaryosu Varsayımı: 50 Bidon Yedek Yakıt
+
+- Kar Fırtınası senaryosunda (`veriler/senaryo-3-sunum.json`) yakıt deposunda **50 bidon yedek** olduğu varsayılır. Bu **takım varsayımıdır**; yarışma verisi değildir ve yarışma verisini değiştirmez.
+- Kurallar bu sayıya bağlı değildir. Yedek, ekrandaki çubukla değiştirilebilir ve sonuç yeniden hesaplanır.
+- **Duyarlılık:** Sahra hastanesi en az 48 bidonla açılır. Yedek 47'ye inerse Plan A hastaneyi koruyamaz. Plan B, 36 bidona kadar iki stratejik görevi de korur.

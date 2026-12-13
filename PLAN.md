@@ -279,7 +279,7 @@ npm test
 - **Orta:** görevler (renk, kapsam yüzdesi, neden) ve Gantt
 - **Alt:** A/B/C kıyaslaması, "geçerli" veya "en az zararlı" etiketi, gerekçe, "Onayla" ve "Revize et"
 
-**İnsan onayı sınırı:** Sistem hesaplar, önerir ve makamı belirler. Kaydırma, erteleme, iptal ve harcama onaysız uygulanmaz. Revizyonda gerekçe zorunludur.
+**İnsan onayı sınırı:** Sistem hesaplar, önerir ve makamı belirler. Kaydırma, erteleme, iptal ve harcama onaysız uygulanmaz. Revizyonda ve rette gerekçe zorunludur. Seviye 3'te iki adımlı onay gerekir: Koordinasyon Merkezi uygun görüş verir, Kriz Masası onaylar. Koşul değişince onay düşer (13 Aralık, `motor/onay.ts`).
 
 | KPI | Formül | Hedef | Başlangıçta Plan B |
 |---|---|---|---|

@@ -35,26 +35,26 @@
 - **Hedef Tutmazsa Ne Yapılır:** Yüksek ceza veya zorunlu hava ikmali nedeniyle tasarruf %50 altında kalıyorsa, maliyet–stratejik koruma takası gerekçesiyle onay ekranında sunulur.
 
 ### KPI-5: Karar Süresi
-- **Tanım:** Kriz tespiti ile yetkili makamın onayı/revizyonu arasında geçen süre.
-- **Formül:** `Onay zamanı − Tespit zamanı`
+- **Tanım:** Kriz tespiti ile yetkili makamın kararı (onay, revizyon veya ret) arasında geçen süre.
+- **Formül:** `Karar zamanı − Tespit zamanı`
 - **Hedef:** Tetiklenen seviyenin SLA'sı (`Seviye 1 ≤ 30 dk`, `Seviye 2 ≤ 15 dk`, `Seviye 3 ≤ 10 dk`)
 - **Sorumlu:** İlgili seviyedeki onay makamı
 - **Veri Kaynağı:** Arayüz karar kaydı *(artık ekranda canlı olarak ölçülüyor)*
-- **Hedef Tutmazsa Ne Yapılır:** Süreç tasarımındaki takım önerisi gereği karar bir üst makama devredilir ve gecikme nedeni karar kaydına işlenir.
+- **Hedef Tutmazsa Ne Yapılır:** Süreç tasarımındaki takım önerisi gereği karar bir üst makama bildirilir. Bu bir süreç kuralıdır; yazılım kararı otomatik devretmez, yalnızca süreyi ölçer ve aşımı kaydeder.
 
 ### KPI-6: Plan Kabul Oranı (Karar Kalitesi)
 - **Tanım:** Önerilen planların yönetici tarafından revizyonsuz onaylanma oranı.
-- **Formül:** `(Revizyonsuz onay sayısı / Toplam karar sayısı) × 100`
+- **Formül:** `(Revizyonsuz onay sayısı / Toplam karar sayısı) × 100` *(Revizyon ve ret toplam karara dahildir, kabul sayılmaz)*
 - **Hedef:** `≥ %85`
 - **Sorumlu:** YBS Süreç Sahibi ve Karar Motoru Ekibi
 - **Veri Kaynağı:** Arayüz karar kaydı *(artık ekranda canlı olarak ölçülüyor)*
-- **Hedef Tutmazsa Ne Yapılır:** Revizyon gerekçeleri incelenir; tekrarlayan sapmalarda `kurallar.json` eşikleri veya motor öncelikleri takımca güncellenir.
+- **Hedef Tutmazsa Ne Yapılır:** Revizyon ve ret gerekçeleri incelenir; tekrarlayan sapmalarda `kurallar.json` eşikleri veya motor öncelikleri takımca güncellenir.
 
 ---
 
 ## 2. Motordan Alınan Senaryo Bazlı KPI Değerleri
 
-Başlangıç, TEST-3A, TEST-3B ve TEST-3C'de önerilen plan **Plan B**, kriz eskalasyonu **Seviye 3**'tür. Plan sonrası eskalasyon Başlangıç, TEST-3B ve TEST-3C'de **Seviye 2**; TEST-3A'da ise plan geçersiz ("en az zararlı") olduğundan `ESK-3F` ile **Seviye 3**'tür.
+Başlangıç, TEST-3A, TEST-3B ve TEST-3C'de önerilen plan **Plan B**, kriz eskalasyonu **Seviye 3**'tür; Kar Fırtınası ana krizi de böyledir. Plan sonrası eskalasyon Başlangıç, TEST-3B, TEST-3C ve Kar Fırtınası'nda **Seviye 2**; TEST-3A'da ise plan geçersiz ("en az zararlı") olduğundan `ESK-3F` ile **Seviye 3**'tür.
 
 | Senaryo | Plan Durumu | Seviye (Kriz → Plan) | Stratejik Koruma (Hedef: %100) | Zincirleme Kontrol (Hedef: ≥ %60) | Bütçe Kullanımı (Hedef: ≤ %100) | Maliyet Azaltma (Hedef: ≥ %50) | Müdahalesiz | Önerilen Plan |
 |---|---|:-:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +62,7 @@ Başlangıç, TEST-3A, TEST-3B ve TEST-3C'de önerilen plan **Plan B**, kriz esk
 | **TEST-3A** (HUB-1: 18 sa) | En az zararlı | **3 → 3** | %100 | **%57** *(hedef altı)* | %56 | %80 | 636.000 $ | 129.900 $ |
 | **TEST-3B** (HUB-1: %50) | Geçerli | 3 → 2 | %100 | %71 | %56 | %77 | 322.500 $ | 75.500 $ |
 | **TEST-3C** (12 + 10 sa) | Geçerli | 3 → 2 | %100 | %63 | %88 | %76 | 436.200 $ | 105.700 $ |
-| **Kar Fırtınası** | _[prompttan eklenecek]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ | _[prompttan]_ |
+| **Kar Fırtınası** *(sunum senaryosu; 10 sa, %90, 50 bidon yedek)* | Geçerli | 3 → 2 | %100 | %80 | %61 | %64 | 143.488 $ | 52.165 $ |
 
 *Notlar:*
 - Karar Süresi (KPI-5) ve Plan Kabul Oranı (KPI-6) onay ve revizyon işlemleri üzerinden ekranda canlı olarak ölçülmektedir.

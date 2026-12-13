@@ -59,6 +59,16 @@ Plan A zararı yarıya indirir ama çözüm değildir: radar toleransını aşt�
 
 Kitapçığın üç zorunlu testi: 4'ten 16 saate (SAHNE-3 → SAHNE-5), %100'den %50'ye (SAHNE-6), tolerans aşılınca Seviye 3 (4'ten 5 saate kaydırma).
 
+**Nasıl gösterilir?** Ekrandaki öncesi/sonrası şeridi, hazır bir kriz seçilince onu başlangıç alır.
+
+| Test | Yapılacak | Müdahalesiz zarar | Öneri | Onay seviyesi |
+|---|---|---|---|:-:|
+| 4 saatten 16 saate | "Yakıt 4 saat gecikti" krizini seç, gecikmeyi 16'ya çek | 14.275 $ → 257.569 $ | C → B | 2 → 3 |
+| %100'den %50'ye | Ana krizde gelen malzemeyi %100 yap, "Bunu başlangıç yap"a bas, %50'ye indir | 131.251 $ → 7.769.881 $ | B → B | 3 → 3 |
+| 6 saatten 18 saate (jüri örneği) | Ana krizde gecikmeyi 6 yap, "Bunu başlangıç yap"a bas, 18'e çek | 61.333 $ → 310.608 $ | B → B, en az zararlı | 3 → 3 |
+
+**%50 testinde:** Plan B iki durumda da 52.165 $ tutar. Değişen, müdahale edilmezse oluşacak zarar ve yapılamayan görev sayısıdır (0 → 7). Etkilenen sayısı 10'dan 9'a iner, ama bu iyileşme değildir: yapılamayan görevler ekibi meşgul etmediği için eğitim zamanında yürür.
+
 ## Bütün sahneler
 
 | Sahne | Durum | Seviye | Öneri | Müdahalesiz | Plan |
