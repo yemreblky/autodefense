@@ -145,4 +145,5 @@ function Ekran() {
   );
 }
 
+addEventListener("hashchange", () => location.reload()); // açık sayfada #acilis veya #hikaye yazılınca oraya geçer
 createRoot(document.getElementById("root")!).render(<Ekran />);
