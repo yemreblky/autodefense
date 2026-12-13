@@ -177,15 +177,15 @@ const Yol = memo(function Yol({ bag, a, b, soluk }: { bag: Baglanti; a: Dugum | 
 
 function Kamera({ ag, secili }: Pick<AgProps, "ag" | "secili">) {
   const k = useRef<CameraControls>(null);
-  const oran = useThree((s) => s.size.width / s.size.height);
+  const oran = useThree((s) => s.size.width / s.size.height), en = useThree((s) => s.size.width);
   const d = ag.dugumler.find((x) => x.id === secili);
   const [x, y, z] = d?.konum ?? [0, 0, 0];
   const var_ = !!d;
   useEffect(() => {
-    const uzak = Math.max(1, 1.78 / oran); // dar ekranda ağ taşmasın diye geri çekilir
+    const uzak = Math.max(1, 1.78 / oran, 975 / en); // dar ekranda ağ ve sabit boydaki etiketler taşmasın diye geri çekilir
     if (var_) k.current?.setLookAt(x * 0.8 + 1.5, y + 3.5, z + 11, x + 1.5, y, z, !sakin);
     else k.current?.setLookAt(0, 9 * uzak, 32 * uzak, 0, 2.6, 0, !sakin);
-  }, [var_, x, y, z, oran]);
+  }, [var_, x, y, z, oran, en]);
   return <CameraControls ref={k} makeDefault smoothTime={0.32} minAzimuthAngle={-0.45} maxAzimuthAngle={0.45} minPolarAngle={0.9} maxPolarAngle={1.5}
     mouseButtons={{ left: 1, middle: 0, right: 0, wheel: 0 }} touches={{ one: 64, two: 0, three: 0 }} />;
 }
