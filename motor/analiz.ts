@@ -14,7 +14,8 @@ export type Vakit = {
   depolar: { hub: string; ad: string; simdiki: number; sonGecikme: number | null; sinirVar: boolean; asilinca: string[] }[];
 };
 
-export function vakit(veri: any, kurallar: any, degisiklikler: Degisiklikler = {}): Vakit {
+/** depolarla: false ise yalnızca son karar saati bulunur, depo sınırları hesaplanmaz. */
+export function vakit(veri: any, kurallar: any, degisiklikler: Degisiklikler = {}, depolarla = true): Vakit {
   const r = hesapla(veri, kurallar, degisiklikler), sonuc: Vakit = { hatalar: r.hatalar, sonKararSaati: null, gecikince: [], depolar: [] };
   if (r.hatalar.length) return sonuc;
   const p = oneri(r), yeniIhlal = (q: Plan) => q.ihlaller.filter((x) => !p.ihlaller.includes(x));
@@ -26,7 +27,7 @@ export function vakit(veri: any, kurallar: any, degisiklikler: Degisiklikler = {
     if (q.korunanStratejik < p.korunanStratejik || q.ihlaller.length > p.ihlaller.length) { sonuc.sonKararSaati = t - 1; sonuc.gecikince = yeniIhlal(q); break; }
   }
 
-  for (const h of veri.supply_hubs) {
+  if (depolarla) for (const h of veri.supply_hubs) {
     const yol = `${h.supply_id}.delay_hours`, simdiki = Number(degisiklikler[yol] ?? h.delay_hours), oran = Number(degisiklikler[`${h.supply_id}.delivered_ratio`] ?? h.delivered_ratio);
     if (simdiki === 0 && oran === 1) continue; // yalnızca sapan depolar
     const d: Vakit["depolar"][number] = { hub: h.supply_id, ad: h.name, simdiki, sonGecikme: null, sinirVar: false, asilinca: [] };
