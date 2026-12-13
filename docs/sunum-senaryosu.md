@@ -45,28 +45,38 @@ Plan A zararı yarıya indirir ama çözüm değildir: radar toleransını aşt�
 
 ## Canlı demo (yaklaşık 3,5 dakika)
 
-**Başlamadan önce:** `noron.html#acilis` adresini açın ve ekranı açılışta bekletin. Açılışı ekrandan okumayın; sorunu kendi cümlenizle anlatıp sağ oka basın. Süre, haritanın ilk göründüğü andan başlar.
+Yedi dakikanın tamamı ve soru provası `juri-provasi.md` dosyasında. Demo, sunumun 2.30 – 6.00 arasıdır. Kitapçık en az 3 dakika ve en az 2 canlı değişiklik ister; aşağıda ikisi de var.
 
-### 1. Hikâye (0.00 – 1.30, yalnızca sağ ok)
+**Başlamadan önce:** `noron.html#yeni` adresini açın. Provadan kalan ayarları ve kararları siler, açılış ekranını getirir. Açılışı okumayın, doğrudan sağ oka basın. Süre, haritanın ilk göründüğü andan başlar.
+
+### 1. Hikâye (0.00 – 1.10, yalnızca sağ ok)
 
 | Süre | Ekranda | Söylenecek |
 |---|---|---|
-| 0.00 | Sakin bir gün, hepsi yeşil | "Dört depo, on görev. Arkada depolar, önde cephe. Her şey zamanında." |
-| 0.10 | Geçit kapanır, 10/10, 143.488 $ | "Kar geçidi kapattı, yakıt 10 saat gecikiyor. Yalnızca bir depo aksadı ama on görevin hepsi etkilendi." |
-| 0.30 | Tahliyenin yolu parlak kalır | "Yaralı tahliyesi yakıt kullanmıyor. Yine de 7 saat gecikiyor, çünkü hem hastaneyi hem radarı bekliyor." |
-| 0.45 | Plan C, 143.488 $ | "Beklersek hastane de radar da sınırını aşıyor." |
-| 0.55 | Plan A, 72.982 $ | "Eldeki yakıtı kaydırırsak hastane kurtuluyor, radar kurtulamıyor." |
-| 1.05 | Plan B, 52.165 $, 2/10 | "Helikopterle ikisi de zamanında açılıyor." |
-| 1.15 | Kararı insan verir | "Ama bedeli var: hastane yakıtın %97'siyle, radar %75'iyle çalışacak. Bu bedeli sistem değil, insan kabul eder." |
+| 0.00 | Sakin bir gün, hepsi yeşil | "Dört depo, on görev. Her şey zamanında." |
+| 0.08 | Geçit kapanır, 10/10, 143.488 $ | "Kar geçidi kapattı. Yalnızca yakıt deposu aksadı ama on görevin hepsi etkilendi." |
+| 0.22 | Tahliyenin yolu parlak kalır | "Yaralı tahliyesi yakıt kullanmıyor. Yine de gecikiyor, çünkü hem hastaneyi hem radarı bekliyor." |
+| 0.36 | Plan C, 143.488 $ | "Beklersek ikisi de sınırını aşıyor." |
+| 0.43 | Plan A, 72.982 $ | "Eldeki yakıtı kaydırırsak hastane kurtuluyor, radar kurtulamıyor." |
+| 0.51 | Plan B, 52.165 $, 2/10 | "Helikopterle ikisi de zamanında açılıyor." |
+| 0.58 | Kararı insan verir | "Ama bedeli var: hastane yakıtın %97'siyle, radar %75'iyle çalışacak. Bunu sistem değil, insan kabul eder." |
 
-### 2. Koşul değişir (1.30 – 2.15)
+### 2. Birinci değişiklik: helikopter uçamıyor (1.10 – 1.35)
 
 | Yapılacak | Ekranda | Söylenecek |
 |---|---|---|
-| **Serbest moda geç**, Kriz listesinden **Yakıt 4 saat gecikti** | 14.275 $, 3 görev, Plan C | "Gecikme 4 saatse helikopter göndermiyor. Beklemek yetiyor." |
-| **Gecikme** çubuğunu 16 saate çek | 14.275 $ → 257.569 $, 3 → 10 görev, Plan C → Plan B, onay 2 → 3 | "Gecikmeyi 16 saate çıkarıyorum. Zarar, öneri ve onay makamı aynı anda değişti. Bunlar hazır ekran değil, şimdi hesaplandı." |
+| **Serbest moda geç**, **Helikopter uçabiliyor** işaretini kaldır | Öneri Plan B → Plan A | "Hava kapandı, helikopter uçamıyor. Öneri hemen değişti. Bu planla hastane kurtuluyor, radar kurtulamıyor." |
 
-### 3. Karar (2.15 – 3.00)
+Helikopter işaretini geri koymaya gerek yok; sonraki adımda kriz seçilince kendiliğinden döner.
+
+### 3. İkinci değişiklik: 4 saatten 16 saate (1.35 – 2.15)
+
+| Yapılacak | Ekranda | Söylenecek |
+|---|---|---|
+| Kriz listesinden **Yakıt 4 saat gecikti** | 14.275 $, 3 görev, Plan C, onay Seviye 2 | "Gecikme 4 saatse helikopter istemiyor. Beklemek yetiyor, Koordinasyon Merkezi onaylıyor." |
+| **Gecikme** çubuğunu 16 saate çek | 14.275 $ → 257.569 $, 3 → 10 görev, Plan C → Plan B, onay 2 → 3 | "16 saate çıkarıyorum. Zarar, öneri ve onay makamı aynı anda değişti. Artık karar Kriz Masası'nda." |
+
+### 4. Karar (2.15 – 3.05)
 
 | Yapılacak | Ekranda | Söylenecek |
 |---|---|---|
@@ -74,17 +84,17 @@ Plan A zararı yarıya indirir ama çözüm değildir: radar toleransını aşt�
 | Üç kutuyu tek tek işaretle | Eksik malzeme, yapılamayan konvoy dolumu, 45.783 $ uçuş | "Bu planda konvoy dolumu yapılamıyor. Sistem bunu saklamıyor, yetkiliye soruyor." |
 | **Uygun görüş ver**, sonra **Plan B'yi onayla** | Plan B onaylandı, iki makam ve saat | "Seviye 3 olduğu için iki ayrı makam gerekiyor." |
 
-### 4. Rapor ve kapanış (3.00 – 3.30)
+### 5. Rapor (3.05 – 3.30)
 
 | Yapılacak | Ekranda | Söylenecek |
 |---|---|---|
-| **Plan B raporu (PDF)** düğmesi, inen dosyayı aç | Onaylı acil durum kartı | "Sistem kapansa bile ekip bu kâğıtla devam eder. Sistem önerdi, kararı insan verdi." |
+| **Plan B raporu (PDF)** düğmesi, inen dosyayı aç | Onaylı acil durum kartı | "Sistem kapansa bile ekip bu kâğıtla devam eder." |
 
-**Süre azalırsa:** 2. bölümü atlayın, hikâyeden doğrudan **Karar ver**'e geçin. O zaman ana kriz açıktır: 52.165 $ ve iki kutu (eksik malzeme, ek harcama).
+**Süre azalırsa:** Raporu atlayın, yalnızca düğmeyi gösterin. İki canlı değişikliği atlamayın, kitapçık bunları istiyor.
 
 **Bir şey ters giderse:** Sayfayı yenileyin, kaldığı yerden açılır. Harita hiç açılmazsa sade görünüme geçin (adresten `noron.html` kısmını silin). O da olmazsa yedek videoyu oynatın.
 
-**Demodan sonra yeniden başlamak için:** Altta **Açılış** bağlantısına basın, ya da `#acilis` adresini yazın.
+**Yeniden başlamak için:** `#yeni` adresini yazın. `#acilis` de açılışı getirir ama eski ayarları silmez.
 
 ## Jüri koşul değiştirmek isterse
 
@@ -99,6 +109,8 @@ Plan A zararı yarıya indirir ama çözüm değildir: radar toleransını aşt�
 **%50 testinde:** Plan B iki durumda da 52.165 $ tutar. Değişen, müdahale edilmezse oluşacak zarar ve yapılamayan görev sayısıdır (0 → 7). Etkilenen sayısı 10'dan 9'a iner, ama bu iyileşme değildir: yapılamayan görevler ekibi meşgul etmediği için eğitim zamanında yürür.
 
 **Tolerans aşılınca Seviye 3:** "Yakıt 4 saat gecikti" krizinde gecikmeyi 5'e çekin, onay 2'den 3'e çıkar.
+
+**Bütçe:** Ana krizde bütçeyi 40.000 $'a indirin. Plan yasaklanmaz; ek harcama kutusunda sınırın aşıldığı yazar, bütçe KPI'sı %114 olur.
 
 **Vakit kalırsa gösterilecek üç kriz:**
 

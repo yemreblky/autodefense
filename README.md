@@ -24,10 +24,10 @@ npm run build    # dist/ klasörüne üretim çıktısı
 
 1. **Açılış:** Sorun, çalışma adımları, farkımız ve sınırımız. "Vadiye geç" düğmesi veya sağ ok hikâyeyi başlatır.
 2. **Hikâye:** Beş durak. Sağ ve sol ok ilerletir ve geri alır, Esc serbest moda geçirir. Dördüncü durakta üç plan sırayla gösterilir.
-3. **Koşulları ayarla:** Hazır krizler, gecikme, gelen malzeme, yedek, ekip ve helikopter. Üstteki şerit başlangıç ile yeni durumu yan yana gösterir.
-4. **Karar ver:** Planlar kıyaslanır, bedeller tek tek kabul edilir, yetkili onaylar veya gerekçesiyle reddeder. Seviye 3'te iki ayrı onay gerekir. Plan raporu PDF olarak iner.
+3. **Koşulları ayarla:** Hazır krizler, gecikme, gelen malzeme, yedek, ekip, helikopter, bütçe ve karar saati. Üstteki şerit başlangıç ile yeni durumu yan yana gösterir.
+4. **Karar ver:** Planlar ve KPI'lar görünür, bedeller tek tek kabul edilir, yetkili onaylar veya gerekçesiyle reddeder. Seviye 3'te iki ayrı onay gerekir. Plan raporu PDF olarak iner.
 
-Sunuma başlarken `noron.html#acilis` adresini açın. Açılış yalnızca ilk girişte kendiliğinden gelir, sonraki girişlerde ekran kaldığı yerden devam eder. Hikâyeyi doğrudan açmak için adresin sonuna `#hikaye` yazın.
+Sunuma başlarken `noron.html#yeni` adresini açın: önceki ayarları ve kararları siler, açılış ekranını getirir. Açılış yalnızca ilk girişte kendiliğinden gelir, sonraki girişlerde ekran kaldığı yerden devam eder. Hikâyeyi doğrudan açmak için adresin sonuna `#hikaye` yazın.
 
 Ayarlar ve kararlar yalnızca o tarayıcıda saklanır. Sunucu, veritabanı ve kullanıcı girişi yoktur.
 
@@ -64,6 +64,7 @@ git push
 
 - `PLAN.md`: ana plan, veri sözleşmesi, kurallar ve bilinen sınırlar. Başka bir dosyayla çelişirse PLAN.md geçerlidir.
 - `docs/sunum-senaryosu.md`: Kar Fırtınası senaryosu ve demo akışı
+- `docs/juri-provasi.md`: 7 dakikanın planı, mimari anlatımı, soru provası
 - `docs/noron-hikayesi.md`: haritanın yapısı ve hikâyenin durakları
 - `docs/veri-seti.md`: gerçekçi veri seti (testler üretir, elle değiştirmeyin)
 - `docs/kaynak/`: yarışma kitapçıkları
