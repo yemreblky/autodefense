@@ -7,9 +7,10 @@ import type { Degisiklikler, Plan } from "../../motor/referans-motor.ts";
 import { agKur, riskYazisi, type Gorunum } from "./ag-verisi.ts";
 import { Ag3B } from "./Ag3B.tsx";
 import { Ayarla } from "./Ayarla.tsx";
+import { Fark } from "./Fark.tsx";
 import { KararVer, kararYazisi } from "./KararVer.tsx";
 import { pdfYukle } from "./rapor.ts";
-import { ac, anahtar, kararlariOku, kararlariYaz, oturumYaz, saat, veri, type Durum } from "./oturum.ts";
+import { ac, anahtar, hesaplaDurum, kararlariOku, kararlariYaz, oturumYaz, saat, veri, type Durum } from "./oturum.ts";
 import "./noron.css";
 
 const planAdlari: Record<string, { ad: string }> = kurallar.planPolitikalari;
@@ -49,6 +50,8 @@ function Ekran() {
   const [istenen, setGorunum] = useState<Gorunum | "ONERI">(acilis.gorunum), [elle, setElle] = useState(true), [secili, setSecili] = useState<string | null>(null), [sekme, setSekme] = useState<"AYAR" | "KARAR">("AYAR");
   const [karar, setKarar] = useState(acilis.karar), [dusen, setDusen] = useState<KararKaydi | null>(null), [kayitlar, setKayitlar] = useState(kararlariOku);
   const [haber, setHaber] = useState(acilis.haber), [saklanamadi, setSaklanamadi] = useState(false);
+  // Karşılaştırmanın başlangıcı: hazır kriz seçilince o kriz olur, çubuk oynayınca değişmez.
+  const [bazGirdi, setBazGirdi] = useState(acilis.baz.girdi), [baz, setBaz] = useState(acilis.baz);
   const { sonuc } = durum;
   const plan = sonuc.planlar.find((p) => p.id === (istenen === "ONERI" ? sonuc.onerilen : istenen) && p.uygulanabilir), gorunum: Gorunum = plan ? plan.id : "MUD";
   const ag = useMemo(() => agKur(veri, sonuc, gorunum, durum.girdi), [durum, gorunum]);
@@ -58,13 +61,19 @@ function Ekran() {
     addEventListener("keydown", tus);
     return () => removeEventListener("keydown", tus);
   }, []);
-  useEffect(() => { if (!oturumYaz(durum, gorunum, karar)) setSaklanamadi(true); }, [durum, gorunum, karar]);
+  useEffect(() => {
+    if (anahtar(baz.girdi) === anahtar(bazGirdi)) return;
+    if (anahtar(durum.girdi) === anahtar(bazGirdi)) setBaz(durum);
+    else if (!bekliyor) setBaz(hesaplaDurum(bazGirdi)); // kriz seçilir seçilmez çubuk oynadıysa arka plan onu atlamış olabilir
+  }, [bazGirdi, baz, durum, bekliyor]);
+  useEffect(() => { if (!oturumYaz(durum, gorunum, karar, baz.girdi)) setSaklanamadi(true); }, [durum, gorunum, karar, baz]);
 
   const girdiDegis = (g: Degisiklikler) => { // koşul değişince eski karar yeni koşula taşınmaz
     if (anahtar(g) === anahtar(girdi)) return;
     if (karar && karar.tur !== "RED") setDusen(karar);
     setKarar(null); setHaber(""); setElle(false); gonder(g);
   };
+  const sahneSec = (g: Degisiklikler) => { setBazGirdi(g); girdiDegis(g); };
   const kararVer = (k: KararKaydi) => { const y = [k, ...kayitlar]; setKarar(k); setDusen(null); setHaber(""); setKayitlar(y); if (!kararlariYaz(y)) setSaklanamadi(true); };
   const kararaGec = () => { setSekme("KARAR"); setSecili(null); if (gorunum === "MUD" || !elle) setGorunum("ONERI"); };
   const gorunumSec = (g: Gorunum) => { setGorunum(g); setElle(true); };
@@ -105,9 +114,10 @@ function Ekran() {
         {dusen && !hata ? sekme === "AYAR" && !onaysiz && <button onClick={kararaGec}>Yeniden karar ver</button> : haber && !hata ? <button onClick={() => setHaber("")}>Kapat</button> : null}</div>}
       <aside className="yan">
         <div className="dilim sekmeler"><button aria-pressed={sekme === "AYAR"} onClick={() => setSekme("AYAR")}>Koşulları ayarla</button><button aria-pressed={sekme === "KARAR"} onClick={kararaGec}>Karar ver</button></div>
-        {sekme === "AYAR" ? <Ayarla girdi={girdi} onGirdi={girdiDegis} />
+        {sekme === "AYAR" ? <Ayarla girdi={girdi} onGirdi={girdiDegis} onSahne={sahneSec} />
           : <KararVer durum={durum} plan={plan ?? sonuc.planlar.find((p) => p.id === sonuc.onerilen)!} onPlan={gorunumSec} bekliyor={bekliyor || hata} karar={karar} kayitlar={kayitlar} onKarar={kararVer} />}
       </aside>
+      <Fark baz={baz} simdi={durum} ayni={anahtar(baz.girdi) === anahtar(durum.girdi)} bekliyor={bekliyor || hata || anahtar(baz.girdi) !== anahtar(bazGirdi)} onBaz={() => { setBaz(durum); setBazGirdi(durum.girdi); }} />
       <main className="sahne"><Ag3B ag={ag} secili={secili} onSec={setSecili} />
         {d && (
           <aside className="kart">

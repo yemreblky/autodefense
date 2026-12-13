@@ -12,7 +12,7 @@ function Cubuk({ ad, yazi, deger: d, enCok, adim = 1, onDegis }: { ad: string; y
   );
 }
 
-export function Ayarla({ girdi, onGirdi }: { girdi: Degisiklikler; onGirdi: (g: Degisiklikler) => void }) {
+export function Ayarla({ girdi, onGirdi, onSahne }: { girdi: Degisiklikler; onGirdi: (g: Degisiklikler) => void; onSahne: (g: Degisiklikler) => void }) {
   const [depo, setDepo] = useState("SUP-HUB-1");
   const ver = (yol: string, x: unknown) => onGirdi(sade({ ...girdi, [yol]: x }));
   const sayi = (yol: string) => Number(deger(girdi, yol));
@@ -21,7 +21,7 @@ export function Ayarla({ girdi, onGirdi }: { girdi: Degisiklikler; onGirdi: (g: 
   return (
     <div className="ayarla">
       <label className="secim">Kriz
-        <select value={sahne?.id ?? ""} onChange={(e) => onGirdi(SAHNELER.find((s) => s.id === e.target.value)!.girdi)}>
+        <select value={sahne?.id ?? ""} onChange={(e) => onSahne(SAHNELER.find((s) => s.id === e.target.value)!.girdi)}>
           {!sahne && <option value="" disabled>Kendi ayarın</option>}
           {SAHNELER.map((s) => <option key={s.id} value={s.id}>{s.ad}</option>)}
         </select></label>
@@ -44,7 +44,7 @@ export function Ayarla({ girdi, onGirdi }: { girdi: Degisiklikler; onGirdi: (g: 
         })}
       </fieldset>
       <Cubuk ad="Kararın verildiği saat" yazi={`${sayi("karar_saati")}. saat`} deger={sayi("karar_saati")} enCok={12} onDegis={(n) => ver("karar_saati", n)} />
-      <button className="ikincil" disabled={!Object.keys(girdi).length} onClick={() => onGirdi({})}>Başa dön</button>
+      <button className="ikincil" disabled={!Object.keys(girdi).length} onClick={() => onSahne({})}>Başa dön</button>
     </div>
   );
 }

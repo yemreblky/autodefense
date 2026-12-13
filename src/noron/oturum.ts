@@ -8,7 +8,8 @@ import type { Gorunum } from "./ag-verisi.ts";
 export const veri: any = sunum;
 /** sonuc her zaman aynı satırdaki girdinin sonucudur. tespit: bu durumun ekranda ilk hesaplandığı an. */
 export type Durum = { girdi: Degisiklikler; sonuc: Sonuc; tespit: number };
-export type Acilis = { durum: Durum; gorunum: Gorunum; karar: KararKaydi | null; haber: string };
+/** baz: öncesi/sonrası karşılaştırmasının başlangıcı. */
+export type Acilis = { durum: Durum; baz: Durum; gorunum: Gorunum; karar: KararKaydi | null; haber: string };
 
 const OTURUM = "autodefense-oturum", KARARLAR = "autodefense-kararlar";
 
@@ -33,6 +34,7 @@ export const SAHNELER: { id: string; ad: string; girdi: Degisiklikler }[] = [
 export const sahneBul = (g: Degisiklikler) => SAHNELER.find((s) => anahtar(s.girdi) === anahtar(g));
 
 export const saat = (ms: number) => new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+export const hesaplaDurum = (girdi: Degisiklikler): Durum => ({ girdi, sonuc: hesapla(veri, kurallar, girdi), tespit: Date.now() });
 /** Aynı girdinin yeniden açılışta aynı sonucu verip vermediğini karşılaştırmak için. */
 const iz = (s: Sonuc) => JSON.stringify([s.mudahalesizMaliyet, s.onerilen, s.planlar.map((p) => [p.id, p.toplamMaliyet, p.korunanStratejik, p.toplamGecikme])]);
 const kayitMi = (k: any): k is KararKaydi => !!k && typeof k === "object" && ["ONAY", "REVIZYON", "RED"].includes(k.tur) && ["A", "B", "C"].includes(k.secilen) &&
@@ -43,11 +45,11 @@ export function kararlariOku(): KararKaydi[] {
 }
 const yaz = (yer: string, x: unknown) => { try { localStorage.setItem(yer, JSON.stringify(x)); return true; } catch { return false; } };
 export const kararlariYaz = (k: KararKaydi[]) => yaz(KARARLAR, k);
-export const oturumYaz = (d: Durum, gorunum: Gorunum, karar: KararKaydi | null) => yaz(OTURUM, { girdi: d.girdi, tespit: d.tespit, gorunum, karar, iz: iz(d.sonuc), zaman: Date.now() });
+export const oturumYaz = (d: Durum, gorunum: Gorunum, karar: KararKaydi | null, baz: Degisiklikler) => yaz(OTURUM, { baz, girdi: d.girdi, tespit: d.tespit, gorunum, karar, iz: iz(d.sonuc), zaman: Date.now() });
 
 /** Sayfa açılınca son ayarlarla motoru yeniden çalıştırır. Kayıt bozuksa ana krizle açar. */
 export function ac(): Acilis {
-  const ana = (haber: string): Acilis => ({ durum: { girdi: {}, sonuc: hesapla(veri, kurallar), tespit: Date.now() }, gorunum: "MUD", karar: null, haber });
+  const ana = (haber: string): Acilis => { const durum = hesaplaDurum({}); return { durum, baz: durum, gorunum: "MUD", karar: null, haber }; };
   let ham: string | null = null;
   try { ham = localStorage.getItem(OTURUM); } catch { /* tarayıcı kayda izin vermiyorsa baştan açılır */ }
   if (!ham) return ana("");
@@ -58,6 +60,8 @@ export function ac(): Acilis {
     const gorunum: Gorunum = sonuc.planlar.find((p) => p.id === k.gorunum)?.uygulanabilir ? (k.gorunum as Plan["id"]) : "MUD";
     const haber = Object.keys(girdi).length || k.karar
       ? `Kaldığın yerden devam ediyorsun (son kayıt ${saat(k.zaman)}). Planları motor yeniden hesapladı, ${ayni ? "sonuç aynı" : "sonuç değişti, yeniden karar gerekiyor"}.${karar ? ` Plan ${karar.secilen} ${karar.tur === "RED" ? "reddi" : "onayı"} duruyor.` : ""}` : "";
-    return { durum: { girdi, sonuc, tespit: k.tespit }, gorunum, karar, haber };
+    const durum: Durum = { girdi, sonuc, tespit: k.tespit }, bazGirdi = sade(k.baz ?? {});
+    const hesaplanan = anahtar(bazGirdi) === anahtar(girdi) ? durum : hesaplaDurum(bazGirdi);
+    return { durum, baz: hesaplanan.sonuc.hatalar.length ? durum : hesaplanan, gorunum, karar, haber };
   } catch { return ana("Son kayıt okunamadı, ana krizle açıldı."); }
 }
