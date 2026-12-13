@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Degisiklikler } from "../../motor/referans-motor.ts";
 import { deger, SAHNELER, sade, sahneBul, veri } from "./oturum.ts";
 
+const BUTCE = "max_rebalancing_budget_usd";
 const kisa = new Map<string, string>(veri.harita.dugumler.map((d: any) => [d.id, d.kisa]));
 
 function Cubuk({ ad, yazi, deger: d, enCok, adim = 1, onDegis }: { ad: string; yazi: string; deger: number; enCok: number; adim?: number; onDegis: (n: number) => void }) {
@@ -43,7 +44,11 @@ export function Ayarla({ girdi, onGirdi, onSahne }: { girdi: Degisiklikler; onGi
           );
         })}
       </fieldset>
-      <Cubuk ad="Kararın verildiği saat" yazi={`${sayi("karar_saati")}. saat`} deger={sayi("karar_saati")} enCok={12} onDegis={(n) => ver("karar_saati", n)} />
+      <div className="ikiz">
+        <Cubuk ad="Karar saati" yazi={`${sayi("karar_saati")}. saat`} deger={sayi("karar_saati")} enCok={12} onDegis={(n) => ver("karar_saati", n)} />
+        {/* Sınır aşılırsa plan yasaklanmaz, Seviye 3 onayına çıkar (ESK-3C) */}
+        <Cubuk ad="Bütçe" yazi={`${sayi(BUTCE).toLocaleString("tr-TR")} $`} deger={sayi(BUTCE)} enCok={150_000} adim={5_000} onDegis={(n) => ver(BUTCE, n)} />
+      </div>
       <button className="ikincil" disabled={!Object.keys(girdi).length} onClick={() => onSahne({})}>Başa dön</button>
     </div>
   );

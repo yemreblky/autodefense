@@ -3,7 +3,7 @@ import { useState } from "react";
 import { planGerekcesi } from "../../motor/gerekce.ts";
 import { kararKpi, kararMakami, kararOlustur, type KararKaydi } from "../../motor/karar-kaydi.ts";
 import { bedeller, CIFT_ONAY_SEVIYESI } from "../../motor/onay.ts";
-import { degistir, type Plan } from "../../motor/referans-motor.ts";
+import { degistir, type Plan, type Sonuc } from "../../motor/referans-motor.ts";
 import { raporDurumu, raporIndir } from "./rapor.ts";
 import { deger, saat, sahneBul, veri, type Durum } from "./oturum.ts";
 
@@ -22,6 +22,13 @@ const SATIRLAR: [string, (p: Plan) => string][] = [
   ["Maliyet ($)", (p) => sayi(p.toplamMaliyet)],
   ["Ek harcama", (p) => sayi(p.ekHarcama)],
 ];
+// Hedefler docs/ybs/kpi-kartlari.md ile aynıdır; oranları motor hesaplar.
+const KPILAR: [string, (k: Sonuc["kpi"]) => number | null, string, (v: number) => boolean][] = [
+  ["Stratejik görev koruma", (k) => k.stratejikKorumaOrani, "%100", (v) => v >= 1],
+  ["Zincirleme etki kontrolü", (k) => k.zincirlemeKontrolOrani, "≥ %60", (v) => v >= 0.6],
+  ["Bütçe kullanımı", (k) => k.butceKullanimOrani, "≤ %100", (v) => v <= 1],
+  ["Maliyet azaltma", (k) => k.maliyetAzaltmaOrani, "≥ %50", (v) => v >= 0.5],
+];
 export const kararYazisi = (k: KararKaydi) => k.tur === "RED" ? `Plan ${k.secilen} onaylanmadı` : k.tur === "ONAY" ? `Plan ${k.secilen} onaylandı` : `Plan ${k.onerilen} yerine Plan ${k.secilen} onaylandı`;
 
 type Ozellik = { durum: Durum; plan: Plan; onPlan: (id: Plan["id"]) => void; bekliyor: boolean; karar: KararKaydi | null; kayitlar: KararKaydi[]; onKarar: (k: KararKaydi) => void };
@@ -37,6 +44,8 @@ export function KararVer({ durum, plan, onPlan, bekliyor, karar, kayitlar, onKar
       </table>
       <RaporDugmesi durum={durum} plan={plan} karar={karar} kapali={bekliyor} />
       <p className="neden">{onerilen ? (plan.gecerli ? "" : "Bütün sınırlara uyan plan yok; bu, en az zararlı olan. ") + gerekce[1] : gerekce[3]}</p>
+      {plan.yikici && <p className="not kotu">Yıkıcı zarar: bu planla bile {sayi(plan.cezaMaliyeti)} $ zarar kalıyor.</p>}
+      <details><summary>KPI (önerilen plan)</summary><ul className="kpi">{KPILAR.map(([ad, oku, hedef, tutar]) => { const v = oku(sonuc.kpi); return <li key={ad}><span>{ad}</span><b data-tutmuyor={v !== null && !tutar(v)}>{yuzde(v)}</b><small>hedef {hedef}</small></li>; })}</ul></details>
       <details><summary>Ayrıntılı gerekçe</summary>{gerekce.map((g) => <p key={g}>{g}</p>)}<p>Plan uygulanınca kalan durum: Seviye {plan.planSonrasiEskalasyon.seviye}. {plan.planSonrasiEskalasyon.neden}</p></details>
       {/* Plan veya koşul değişince kutular sıfırlanır; yarım kalan onay hiçbir yere kaydedilmez */}
       <Onay key={`${plan.id}${durum.tespit}${karar?.karar ?? ""}`} durum={durum} plan={plan} bekliyor={bekliyor} karar={karar} onKarar={onKarar} />

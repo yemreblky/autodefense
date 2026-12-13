@@ -51,6 +51,8 @@ export const oturumYaz = (d: Durum, gorunum: Gorunum, karar: KararKaydi | null, 
 export function ac(): Acilis {
   const ana = (haber: string): Acilis => { const durum = hesaplaDurum({}); return { durum, baz: durum, gorunum: "MUD", karar: null, haber }; };
   let ham: string | null = null;
+  // Sunumdan önce temiz başlangıç: noron.html#yeni eski ayarları ve kararları siler, açılış ekranını açar
+  if (location.hash === "#yeni") try { localStorage.removeItem(OTURUM); localStorage.removeItem(KARARLAR); } catch { /* kayıt zaten yok */ }
   try { ham = localStorage.getItem(OTURUM); } catch { /* tarayıcı kayda izin vermiyorsa baştan açılır */ }
   if (!ham) return { ...ana(""), ilkGiris: true };
   try {
