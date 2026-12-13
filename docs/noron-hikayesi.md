@@ -1,6 +1,6 @@
-# Nöron haritası: hikâye akışı (onay bekliyor)
+# Nöron haritası: hikâye akışı
 
-Durum: senaryo hazır ve sınandı, arayüz yazılmadı. Bütün sayılar motordan gelir; ekrana sabit yazılmaz.
+Durum: yazıldı. Bütün sayılar motordan gelir; ekrana sabit yazılmaz.
 
 ## Ağ
 
@@ -10,20 +10,19 @@ Durum: senaryo hazır ve sınandı, arayüz yazılmadı. Bütün sayılar motord
 - **Üç bağlantı türü:** malzeme (düz), önceki görev (oklu), aynı ekip (kesikli, plana göre değişir).
 - **İki kesişme noktası:** Tahliye (hastane + radar) ve Köyler (tahliye + su). Dalga burada iki yönden gelir.
 
-## Hikâye modu: 8 durak
+## Hikâye modu: 5 durak
 
-| Durak | Kamera | Motora giden girdi | Görünen | Cümle |
-|:-:|---|---|---|---|
-| 1 | Uzaktan, bütün ağ | gecikme 0, teslimat %100 | Hepsi yeşil | "Sakin bir gece." |
-| 2 | Yakıt nöronuna iner | aynı | Kar yolu kapanır | "Geçit kapandı, yakıt konvoyu yolda kaldı." |
-| 3 | Yavaşça geri çekilir | gecikme 0 → 10 | Etkilenen 0 → 10, kırmızı öne yayılır | "Her saat bir görev daha." |
-| 4 | Hastane | ana kriz (10 saat, %90) | +8 saat | "Yakıt olmadan ameliyathane çalışmaz." |
-| 5 | Radar → Haberleşme → İHA → Sensörler | aynı | +6, +5, +4, +3 | "Üçünün malzemesi hazır. Yine de bekliyorlar." |
-| 6 | Tahliye | aynı | İki kırmızı yol birleşir | "Hem hastaneyi hem radarı bekliyor." |
-| 7 | Yukarıdan, üç yol | C, A, sonra B | C: ağ değişmez. A: hastane ve köyler düzelir, etkilenen 8. B: helikopter yolu açılır, etkilenen 2 | "Zincir baştan kırılıyor." |
-| 8 | Sabit, ön cepheden | ana kriz, Plan B | Seviye 3 → 2, onay Kriz Masası | "Sistem önerdi. Kararı insan verir." |
+Kod: `src/noron/Hikaye.tsx`. Sağ ve sol ok tuşlarıyla (veya sunum kumandasıyla) ilerler, Esc serbest moda geçirir. Dördüncü durakta üç plan sırayla gösterilir.
 
-5. durakta "üçünün" haberleşme, İHA ve sensörlerdir; kendi depoları sorunsuzdur.
+| Durak | Haritada | Söylenen |
+|:-:|---|---|
+| 1 | Hepsi yeşil | Sakin bir gün, her şey zamanında |
+| 2 | Geçit kapanır, renk arka hattan ön hatta yayılır | Yakıt 10 saat gecikiyor, 10 görevin 10'u etkileniyor |
+| 3 | Tahliyeye gelen iki yol vurgulanır | Tahliye hem hastaneyi hem radarı bekliyor |
+| 4 | Plan C, Plan A, Plan B | C beklemek. A hastaneyi kurtarır, radarı kurtaramaz. B ikisini de kurtarır |
+| 5 | Plan B | Sistem önerir, kararı insan verir |
+
+Hikâye, serbest moddaki ayarları ve onayı değiştirmez.
 
 ## Serbest mod
 
@@ -34,7 +33,3 @@ Kamera sabit. Sahneler, kaydırıcılar, Müdahalesiz / A / B / C ve onay açık
 - Plan B'de 6 görev yeşil, 4 görev sarıdır: hastane ve radar eksik yakıtla, su ve konvoy geç yürür. Hepsi yeşil gösterilmez.
 - Renk yanında her zaman yazı vardır.
 - Hareket azaltma ayarı açıksa kamera uçuşu yapılmaz.
-
-## Karar noktası
-
-04.00'te akıcı ve okunaklı çalışmıyorsa aynı harita 2 boyutlu yapılır. O da yetişmezse bugünkü ekranla sunulur.

@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CameraControls, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -7,16 +7,17 @@ import { Vadi, cigYeri, yukseklik } from "./Vadi.tsx";
 import { riskRengi, riskYazisi, sebepYolu, type AgProps, type Baglanti, type Dugum } from "./ag-verisi.ts";
 
 const SORUNSUZ = { MALZEME: "#3E7FA3", ONCUL: "#0E9F6E", EKIP: "#5B6B7B", HAVA: "#0B7F5A" };
-const DALGA_MS = 260; // renk değişimi arka hattan ön hatta katman katman ilerler
+/** Renk değişimi arka hattan ön hatta katman katman ilerler; katman başına milisaniye. Hikâyede daha yavaştır. */
+export const DalgaSuresi = createContext(260);
 const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Değeri katman sırasına göre gecikmeli gösterir. */
 function useDalga<T>(deger: T, derinlik: number): T {
-  const [gorunen, setGorunen] = useState(deger);
+  const [gorunen, setGorunen] = useState(deger), ms = useContext(DalgaSuresi);
   useEffect(() => {
-    const z = setTimeout(() => setGorunen(deger), sakin ? 0 : derinlik * DALGA_MS);
+    const z = setTimeout(() => setGorunen(deger), sakin ? 0 : derinlik * ms);
     return () => clearTimeout(z);
-  }, [deger, derinlik]);
+  }, [deger, derinlik, ms]);
   return gorunen;
 }
 
@@ -185,7 +186,8 @@ function Kamera({ ag, secili }: Pick<AgProps, "ag" | "secili">) {
     mouseButtons={{ left: 1, middle: 0, right: 0, wheel: 0 }} touches={{ one: 64, two: 0, three: 0 }} />;
 }
 
-export function Ag3B({ ag, secili, onSec }: AgProps) {
+/** sabit: seçili görevin yolu vurgulanır ama kamera yaklaşmaz. */
+export function Ag3B({ ag, secili, onSec, sabit = false }: AgProps & { sabit?: boolean }) {
   const dugum = useMemo(() => new Map(ag.dugumler.map((d) => [d.id, d])), [ag]);
   const yol = useMemo(() => (secili ? sebepYolu(ag, secili) : null), [ag, secili]);
   // Seçim varken yalnız sebep yolu ve seçilenin beklettikleri parlak kalır
@@ -204,7 +206,7 @@ export function Ag3B({ ag, secili, onSec }: AgProps) {
       <Vadi depolar={depolar} />
       {ag.baglantilar.map((b) => <Yol key={b.id} bag={b} a={dugum.get(b.kaynak) ?? null} b={dugum.get(b.hedef)!} soluk={!parlak(b)} />)}
       {ag.dugumler.map((d) => <Noron key={d.id} dugum={d} secili={d.id === secili} soluk={!!canli && !canli.has(d.id)} onSec={onSec} />)}
-      <Kamera ag={ag} secili={secili} />
+      <Kamera ag={ag} secili={sabit ? null : secili} />
       <EtiketKonumu dugumler={ag.dugumler} yerler={yerler} />
     </Canvas>
     <div className="etiketler">

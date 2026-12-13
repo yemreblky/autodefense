@@ -114,7 +114,17 @@ button:focus-visible { outline: 3px solid #1d5f8a; outline-offset: 2px; }
 .kart .ayrinti { color: var(--soluk); font-size: 14px; }
 .kapat { position: absolute; right: 12px; top: 12px; background: none; border: 1px solid var(--cizgi); border-radius: 4px; padding: 4px 10px; }
 .aciklama { grid-row: 5; display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 6px 18px; color: var(--soluk); background: #fff; border-top: 1px solid var(--cizgi); font-size: 13px; }
-.aciklama a { margin-left: auto; color: inherit; }
+.aciklama button { margin-left: auto; padding: 0; background: none; border: 0; text-decoration: underline; }
+.aciklama a { color: inherit; }
+.hikaye .sahne { grid-row: 4; grid-column: 1 / -1; }
+.hikaye .gec, .anlatim button { min-height: 44px; padding: 6px 20px; background: #fff; border: 1px solid var(--soluk); border-radius: 5px; font-weight: 600; white-space: nowrap; }
+.anlatim { grid-row: 5; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 124px; padding: 12px 24px; background: #fff; border-top: 1px solid var(--cizgi); }
+.anlatim div { flex: 1; max-width: 1100px; text-align: center; }
+.anlatim small { color: var(--soluk); font-size: 14px; }
+.anlatim h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 650; }
+.anlatim p { margin: 4px 0 0; font-size: 20px; line-height: 1.35; }
+.anlatim .ileri { background: var(--murekkep); border-color: var(--murekkep); color: #fff; }
+.anlatim button:disabled { opacity: .4; cursor: default; }
 .aciklama i { display: inline-block; width: 26px; margin-right: 6px; vertical-align: middle; border-top: 3px solid #3e7fa3; }
 .aciklama .olcek i { width: 70px; height: 7px; border: 0; margin: 0 8px; border-radius: 3px; background: linear-gradient(90deg, #0e9f6e, #84b020, #f0a500); }
 .aciklama .olcek i + i { background: linear-gradient(90deg, #f0a500, #ea6214, #d92620); }

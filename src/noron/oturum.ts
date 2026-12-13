@@ -9,7 +9,7 @@ export const veri: any = sunum;
 /** sonuc her zaman aynı satırdaki girdinin sonucudur. tespit: bu durumun ekranda ilk hesaplandığı an. */
 export type Durum = { girdi: Degisiklikler; sonuc: Sonuc; tespit: number };
 /** baz: öncesi/sonrası karşılaştırmasının başlangıcı. */
-export type Acilis = { durum: Durum; baz: Durum; gorunum: Gorunum; karar: KararKaydi | null; haber: string };
+export type Acilis = { durum: Durum; baz: Durum; gorunum: Gorunum; karar: KararKaydi | null; haber: string; ilkGiris?: boolean };
 
 const OTURUM = "autodefense-oturum", KARARLAR = "autodefense-kararlar";
 
@@ -52,7 +52,7 @@ export function ac(): Acilis {
   const ana = (haber: string): Acilis => { const durum = hesaplaDurum({}); return { durum, baz: durum, gorunum: "MUD", karar: null, haber }; };
   let ham: string | null = null;
   try { ham = localStorage.getItem(OTURUM); } catch { /* tarayıcı kayda izin vermiyorsa baştan açılır */ }
-  if (!ham) return ana("");
+  if (!ham) return { ...ana(""), ilkGiris: true };
   try {
     const k = JSON.parse(ham), girdi = sade(k.girdi), sonuc = hesapla(veri, kurallar, girdi);
     if (sonuc.hatalar.length || !Number.isFinite(k.tespit) || !Number.isFinite(k.zaman)) throw new Error("bozuk kayıt");
