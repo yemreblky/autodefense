@@ -77,11 +77,13 @@
   "Asgari yakıt: hastane ve radar 72, su arıtma 48 saatlik. Tam: 96 ve 72 saatlik",
   "Bidon 20 litre; miktar = kW x 0,07 galon x 3,785 x saat / 20, yukarı yuvarlanır",
   "Hava ikmali: sorti başına 3 uçuş saati ve 1,5 acil çarpanı. Yakıt 2 sorti, 70 bidon; diğerleri 1 sorti",
+  "Yakıt deposunda başlangıçta 50 bidon yedek var. Bu sayı bizim seçimimizdir; hastane en az 48 bidonla açıldığı için 48'in altında Plan A ana krizde hastaneyi koruyamaz",
   "Görev süreleri, toleranslar, ekip atamaları, depo miktarları ve sözleşme bedelleri",
   "Saatlik ceza = ekip bekleme 320 $ (ertelenebilirde 160 $) + boşluğu helikopterle kapatma (stratejik 5.087 $, HIGH bunun %25'i) + sözleşmenin binde 2'si / 24",
   "İptal bedeli = sözleşmenin %31'i (%6 teminat + %25 elde kalan malzeme; %25 kaynaksızdır)",
   "Bütçe sınırı, makam ve SLA yarışma verisinden alındı",
-  "Ekipler, aksi girilmedikçe 0. saatte görev yerindedir. Görevler arası yol süresi görev süresinin içindedir"
+  "Ekipler, aksi girilmedikçe 0. saatte görev yerindedir. Görevler arası yol süresi görev süresinin içindedir",
+  "Bağlantılar: hava gözetlemesi olmadan yaralı tahliye koridoru, temiz su olmadan köy dağıtımı başlatılmaz"
  ],
  "scenario_id": "SUNUM-FIRTINA",
  "title": "Kar Fırtınası: Yakıt Konvoyu Yolda Kaldı",
@@ -167,7 +169,7 @@
   }
  ],
  "local_buffer_inventory": {
-  "SUP-HUB-1": 40,
+  "SUP-HUB-1": 50,
   "SUP-HUB-2": 5,
   "SUP-HUB-3": 10,
   "SUP-HUB-4": 10
@@ -235,7 +237,8 @@
    "cancellation_penalty_usd": 3410000,
    "can_be_cancelled": false,
    "downstream_dependent_missions": [
-    "MSN-03"
+    "MSN-03",
+    "MSN-04"
    ],
    "quantity_basis": {
     "kW": 60,
@@ -296,7 +299,9 @@
    "delay_penalty_per_hour_usd": 1883,
    "cancellation_penalty_usd": 1085000,
    "can_be_cancelled": false,
-   "downstream_dependent_missions": [],
+   "downstream_dependent_missions": [
+    "MSN-09"
+   ],
    "quantity_basis": {
     "kW": 60,
     "tam_saat": 72,
@@ -358,7 +363,7 @@
   },
   {
    "mission_id": "MSN-09",
-   "name": "Köylere Tıbbi Malzeme Dağıtımı",
+   "name": "Köylere Su ve Tıbbi Malzeme Dağıtımı",
    "priority": "NORMAL",
    "depends_on_supply": "SUP-HUB-3",
    "required_units": 30,
@@ -419,10 +424,10 @@
   },
   {
    "id": "SAHNE-4",
-   "name": "Yakıt 4 saat geç, %85'i geldi: stok kaydırma yetiyor",
+   "name": "Yakıt 4 saat geç, %80'i geldi: stok kaydırma yetiyor",
    "changes": {
     "SUP-HUB-1.delay_hours": 4,
-    "SUP-HUB-1.delivered_ratio": 0.85
+    "SUP-HUB-1.delivered_ratio": 0.8
    }
   },
   {
@@ -449,9 +454,9 @@
   },
   {
    "id": "SAHNE-8",
-   "name": "Onay gecikti: karar 6. saatte",
+   "name": "Onay gecikti: karar 9. saatte",
    "changes": {
-    "karar_saati": 6
+    "karar_saati": 9
    }
   },
   {
@@ -488,5 +493,113 @@
     "TEAM-BRAVO.ready_hour": 14
    }
   }
- ]
+ ],
+ "harita": {
+  "aciklama": "Ekrandaki nöron haritası için. Motor bu alanı okumaz; bağlantılar görevlerin kendi alanlarından kurulur.",
+  "hatlar": {
+   "INSAN": "İnsan",
+   "GUVENLIK": "Güvenlik",
+   "DESTEK": "Destek"
+  },
+  "dugumler": [
+   {
+    "id": "SUP-HUB-1",
+    "kisa": "Yakıt",
+    "derinlik": 0,
+    "hat": "DESTEK",
+    "cumle": "Geçitte kalan konvoy buraya yakıt getirecekti."
+   },
+   {
+    "id": "SUP-HUB-2",
+    "kisa": "Telsiz",
+    "derinlik": 0,
+    "hat": "GUVENLIK",
+    "cumle": "Telsizler hazır, kurulacak ekibi bekliyor."
+   },
+   {
+    "id": "SUP-HUB-3",
+    "kisa": "Tıbbi set",
+    "derinlik": 0,
+    "hat": "INSAN",
+    "cumle": "Malzeme hazır, hastanenin açılmasını bekliyor."
+   },
+   {
+    "id": "SUP-HUB-4",
+    "kisa": "Batarya",
+    "derinlik": 0,
+    "hat": "GUVENLIK",
+    "cumle": "Bataryalar hazır, haberleşmenin kurulmasını bekliyor."
+   },
+   {
+    "id": "MSN-01",
+    "kisa": "Hastane",
+    "derinlik": 1,
+    "hat": "INSAN",
+    "cumle": "Yakıt olmadan ameliyathane çalışmaz."
+   },
+   {
+    "id": "MSN-02",
+    "kisa": "Radar",
+    "derinlik": 1,
+    "hat": "GUVENLIK",
+    "cumle": "Yakıt olmadan gökyüzü görünmez."
+   },
+   {
+    "id": "MSN-05",
+    "kisa": "Su",
+    "derinlik": 2,
+    "hat": "DESTEK",
+    "cumle": "Arıtma cihazı jeneratörle çalışır."
+   },
+   {
+    "id": "MSN-07",
+    "kisa": "Konvoy",
+    "derinlik": 2,
+    "hat": "DESTEK",
+    "cumle": "Araçlar yakıt almadan yola çıkamaz."
+   },
+   {
+    "id": "MSN-03",
+    "kisa": "Haberleşme",
+    "derinlik": 2,
+    "hat": "GUVENLIK",
+    "cumle": "Radarı kuran ekip sonra haberleşmeyi kurar."
+   },
+   {
+    "id": "MSN-04",
+    "kisa": "Tahliye",
+    "derinlik": 2,
+    "hat": "INSAN",
+    "cumle": "Açık hastane ve güvenli gökyüzü ister."
+   },
+   {
+    "id": "MSN-06",
+    "kisa": "İHA",
+    "derinlik": 3,
+    "hat": "GUVENLIK",
+    "cumle": "Haberleşme olmadan uçamaz."
+   },
+   {
+    "id": "MSN-09",
+    "kisa": "Köyler",
+    "derinlik": 4,
+    "hat": "INSAN",
+    "cumle": "Temiz su ve tahliyeden dönen ekibi bekler."
+   },
+   {
+    "id": "MSN-08",
+    "kisa": "Sensörler",
+    "derinlik": 4,
+    "hat": "GUVENLIK",
+    "cumle": "İHA keşfi bitmeden ekip sahaya çıkmaz."
+   },
+   {
+    "id": "MSN-10",
+    "kisa": "Eğitim",
+    "derinlik": 4,
+    "hat": "DESTEK",
+    "cumle": "İlk vazgeçilecek iş."
+   }
+  ]
+ }
 }

@@ -15,12 +15,12 @@ const sahne = (id: string) => sunum.stress_test_presets.find((s: any) => s.id ==
 // 1) Vakit. Değerler uç senaryolardan biliniyor: UC-22/23 (karar 5/6), PLAN bölüm 5 (12 saat), sunum senaryosu (5 ve 16 saat)
 const v1 = vakit(yarisma, kurallar), v2 = vakit(sunum, kurallar);
 bekle("Yarışma: son karar saati", v1.sonKararSaati, 5);
-bekle("Sunum: son karar saati", [v2.sonKararSaati, v2.gecikince], [5, ["MSN-01 toleransı 1 saat aşıyor"]]);
+bekle("Sunum: son karar saati", [v2.sonKararSaati, v2.gecikince], [8, ["MSN-02 toleransı 1 saat aşıyor"]]);
 bekle("Yarışma: dayanılan gecikme", v1.depolar.map((d) => [d.hub, d.simdiki, d.sinirVar && d.sonGecikme]), [["SUP-HUB-1", 10, 12], ["SUP-HUB-3", 4, false]]);
 // HUB-3: tampon 20 + hava ikmali 25 = 45, MSN-05'e tam yeter; MSN-07 iptal edilebilir. Sevkiyat hiç gelmese de plan geçerli
 bekle("Yarışma: yakıt hiç gelmese de geçerli plan var", hesapla(yarisma, kurallar, { "SUP-HUB-3.delivered_ratio": 0 }).oneriTuru, "GECERLI");
 bekle("Sunum: dayanılan gecikme", v2.depolar.map((d) => [d.hub, d.simdiki, d.sonGecikme]), [["SUP-HUB-1", 10, 16]]);
-bekle("Karar 3. saatteyse de son saat 5", vakit(sunum, kurallar, { karar_saati: 3 }).sonKararSaati, 5);
+bekle("Karar 3. saatteyse de son saat 8", vakit(sunum, kurallar, { karar_saati: 3 }).sonKararSaati, 8);
 bekle("Hava ikmali önerilmiyorsa son saat yok", [vakit(sunum, kurallar, sahne("SAHNE-4")).sonKararSaati, vakit(sunum, kurallar, sahne("SAHNE-9")).sonKararSaati], [null, null]);
 bekle("Sakin günde sapan depo yok", vakit(sunum, kurallar, sahne("SAHNE-1")).depolar, []);
 bekle("Geçerli plan zaten yoksa dayanma payı yok", vakit(sunum, kurallar, sahne("SAHNE-9")).depolar.map((d) => d.sonGecikme), [null]);
