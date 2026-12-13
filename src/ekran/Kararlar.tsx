@@ -31,7 +31,7 @@ export function Kararlar({ sonuc, senaryo }: { sonuc: Sonuc; senaryo: string }) 
       <p>Karar <b>{kpi.karar}</b> · Ortalama süre <b>{kpi.ortalamaSureDk === null ? "–" : sure(kpi.ortalamaSureDk)}</b> · SLA'ya uyan <b>{yuzde(kpi.slaUyumOrani)}</b> · Revizyonsuz kabul <b>{yuzde(kpi.kabulOrani)}</b> (hedef en az %85)</p>
       {kayitlar.length > 0 && <details><summary>Simülasyon kayıtları ({kayitlar.length})</summary>
         <table><thead><tr><th>Saat</th><th>Durum</th><th>Karar</th><th>Makam</th><th>Süre</th><th>Gerekçe</th></tr></thead>
-          <tbody>{kayitlar.map((k, i) => <tr key={i}><td>{new Date(k.karar).toLocaleTimeString("tr-TR")}</td><td>{k.senaryo}</td><td>{k.tur === "ONAY" ? `Onay: Plan ${k.secilen}` : `Revizyon: ${k.onerilen} yerine ${k.secilen}`}</td><td>Seviye {k.seviye}: {k.makam}</td><td>{sure(k.sureDk)} / {k.slaDk} dk{!k.slaUygun && " (aşıldı)"}</td><td>{k.gerekce || "–"}</td></tr>)}</tbody></table>
+          <tbody>{kayitlar.map((k, i) => <tr key={i}><td>{new Date(k.karar).toLocaleTimeString("tr-TR")}</td><td>{k.senaryo}</td><td>{k.tur === "RED" ? `Onaylanmadı: Plan ${k.secilen}` : k.tur === "ONAY" ? `Onay: Plan ${k.secilen}` : `Revizyon: ${k.onerilen} yerine ${k.secilen}`}</td><td>Seviye {k.seviye}: {k.makam}</td><td>{sure(k.sureDk)} / {k.slaDk} dk{!k.slaUygun && " (aşıldı)"}</td><td>{k.gerekce || "–"}</td></tr>)}</tbody></table>
         <button onClick={() => { if (confirm("Bu tarayıcıdaki bütün simülasyon kayıtları silinsin mi?")) yaz([]); }}>Kayıtları sil</button></details>}
     </section>
   );
