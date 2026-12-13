@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type Re
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CameraControls, Line } from "@react-three/drei";
 import * as THREE from "three";
+import { DepoBinasi, HelikopterBicimi } from "./Nesneler.tsx";
 import { Vadi, cigYeri, yukseklik } from "./Vadi.tsx";
 import { riskRengi, riskYazisi, sebepYolu, type AgProps, type Baglanti, type Dugum } from "./ag-verisi.ts";
 
@@ -48,13 +49,10 @@ const Noron = memo(function Noron({ dugum, secili, soluk, onSec }: { dugum: Dugu
     <group position={d.konum}>
       {d.tur === "GOREV" && <mesh position={[0, -ayak / 2, 0]}><cylinderGeometry args={[0.035, 0.035, ayak, 6]} /><meshStandardMaterial color="#64748b" /></mesh>}
       <sprite scale={r * 6}><spriteMaterial ref={hale} map={HALE} transparent opacity={0} depthWrite={false} /></sprite>
-      <mesh castShadow onClick={(e) => { e.stopPropagation(); sec(); }} rotation={[0, d.tur === "DEPO" ? 0.35 : 0.4, 0]}>
-        {d.tur === "DEPO" ? <boxGeometry args={[r * 1.9, 1.15, r * 1.3]} /> : <icosahedronGeometry args={[r, 1]} />}
-        <meshStandardMaterial ref={govde} flatShading emissiveIntensity={secili ? 0.45 : 0.3} roughness={0.45} metalness={0.15} transparent opacity={soluk ? 0.35 : 1} />
-      </mesh>
-      {d.tur === "DEPO" && ( // karlı çatı
-        <mesh castShadow position={[0, 0.83, 0]} rotation={[0, 0.35, 0]} scale={[r * 1.5, 0.52, r * 1.06]}>
-          <coneGeometry args={[1, 1, 4, 1, false, Math.PI / 4]} /><meshStandardMaterial color="#ffffff" flatShading transparent opacity={soluk ? 0.4 : 1} />
+      {d.tur === "DEPO" ? <group onClick={(e) => { e.stopPropagation(); sec(); }}><DepoBinasi renkli={govde} secili={secili} soluk={soluk} /></group> : (
+        <mesh castShadow onClick={(e) => { e.stopPropagation(); sec(); }} rotation={[0, 0.4, 0]}>
+          <icosahedronGeometry args={[r, 1]} />
+          <meshStandardMaterial ref={govde} flatShading emissiveIntensity={secili ? 0.45 : 0.3} roughness={0.45} metalness={0.15} transparent opacity={soluk ? 0.35 : 1} />
         </mesh>
       )}
       {d.tur === "GOREV" && ( // halka bir göstergedir: risk arttıkça dolar
@@ -119,11 +117,7 @@ function Helikopter({ egri }: { egri: THREE.QuadraticBezierCurve3 }) {
     if (pervane.current && !sakin) pervane.current.rotation.y += dt * 22;
   });
   return (
-    <group ref={g} scale={1.15}>
-      <mesh castShadow scale={[0.42, 0.42, 0.75]}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial color="#0B7F5A" flatShading /></mesh>
-      <mesh castShadow position={[0, 0.1, -1.1]}><boxGeometry args={[0.14, 0.16, 1.3]} /><meshStandardMaterial color="#0B7F5A" /></mesh>
-      <mesh ref={pervane} position={[0, 0.55, 0]}><boxGeometry args={[2.9, 0.04, 0.16]} /><meshStandardMaterial color="#27343f" /></mesh>
-    </group>
+    <group ref={g} scale={1.1}><HelikopterBicimi pervane={pervane} /></group>
   );
 }
 
@@ -160,7 +154,8 @@ const Yol = memo(function Yol({ bag, a, b, soluk }: { bag: Baglanti; a: Dugum | 
   });
   return (
     <group>
-      <Line points={noktalar} vertexColors={renkler} lineWidth={v.tur === "HAVA" ? 4 : belirgin ? 3.5 : 1.4} transparent
+      {/* key: renk değişince çizgi yeniden kurulur, yoksa kesikli çizgi düz çizilir */}
+      <Line key={bas + son} points={noktalar} vertexColors={renkler} lineWidth={v.tur === "HAVA" ? 4 : belirgin ? 3.5 : 1.4} transparent
         opacity={soluk ? 0.08 : belirgin ? 1 : 0.5} dashed={v.tur === "EKIP"} dashSize={0.45} gapSize={0.35} depthWrite={false} />
       {(v.tur === "ONCUL" || v.tur === "HAVA") && (
         <mesh position={ok.yer} quaternion={ok.don}>

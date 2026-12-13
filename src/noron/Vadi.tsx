@@ -2,6 +2,7 @@
 import { memo, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { KATMAN, type Dugum } from "./ag-verisi.ts";
+import { CAM, Kamyon } from "./Nesneler.tsx";
 
 const yumusak = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const karis = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -100,32 +101,27 @@ function Zemin() {
   return <mesh geometry={geo} receiveShadow castShadow><meshStandardMaterial roughness={0.95} onBeforeCompile={kayaVeKar} /></mesh>;
 }
 
-/** Yamaç eteklerine serpilmiş karlı çamlar. */
+/** Yamaç eteklerine kümeler halinde serpilmiş karlı çamlar. */
 function Camlar() {
-  const ref = useRef<THREE.InstancedMesh>(null), kar = useRef<THREE.InstancedMesh>(null);
+  const ref = useRef<THREE.InstancedMesh>(null);
   const yerler = useMemo(() => {
     const y: [number, number, number][] = [];
-    for (let i = 0; i < 1400 && y.length < 190; i++) {
-      const x = karma(i, 1) * 84 - 42, z = karma(i, 2) * 52 - 42, d = yamac(x, z);
-      if (d > 0.8 && d < 9 && Math.abs(z + 13.5) > 3 && gurultu(x * 0.2, z * 0.2) > 0.42) y.push([x, z, 0.7 + karma(i, 3) * 0.8]);
+    for (let i = 0; i < 4000 && y.length < 420; i++) {
+      const x = karma(i, 1) * 88 - 44, z = karma(i, 2) * 54 - 44, d = yamac(x, z);
+      if (d > 0.9 && d < 10 && Math.abs(z + 13.5) > 2.6 && gurultu(x * 0.2, z * 0.2) > 0.5) y.push([x, z, 0.62 + karma(i, 3) * 0.75]);
     }
     return y;
   }, []);
   useLayoutEffect(() => {
-    const m = new THREE.Matrix4();
+    const o = new THREE.Object3D(), c = new THREE.Color();
     yerler.forEach(([x, z, b], i) => {
-      const y = yukseklik(x, z);
-      ref.current!.setMatrixAt(i, m.makeScale(b, b, b).setPosition(x, y + 0.8 * b, z));
-      kar.current!.setMatrixAt(i, m.makeScale(b, b, b).setPosition(x, y + 1.35 * b, z));
+      o.position.set(x, yukseklik(x, z) - 0.12, z); o.rotation.set((karma(i, 4) - 0.5) * 0.08, karma(i, 5) * 6.28, (karma(i, 6) - 0.5) * 0.08);
+      o.scale.set(b * (0.85 + karma(i, 7) * 0.3), b, b * (0.85 + karma(i, 8) * 0.3)); o.updateMatrix();
+      ref.current!.setMatrixAt(i, o.matrix); ref.current!.setColorAt(i, c.setScalar(0.85 + karma(i, 9) * 0.2));
     });
-    ref.current!.instanceMatrix.needsUpdate = kar.current!.instanceMatrix.needsUpdate = true;
+    ref.current!.instanceMatrix.needsUpdate = true; ref.current!.instanceColor!.needsUpdate = true;
   }, [yerler]);
-  return (
-    <>
-      <instancedMesh ref={ref} args={[undefined, undefined, yerler.length]} castShadow frustumCulled={false}><coneGeometry args={[0.5, 1.8, 6]} /><meshStandardMaterial color="#5c7280" flatShading /></instancedMesh>
-      <instancedMesh ref={kar} args={[undefined, undefined, yerler.length]} frustumCulled={false}><coneGeometry args={[0.27, 0.85, 6]} /><meshStandardMaterial color="#f4f6f7" flatShading /></instancedMesh>
-    </>
-  );
+  return <instancedMesh ref={ref} args={[CAM, undefined, yerler.length]} castShadow frustumCulled={false}><meshStandardMaterial vertexColors roughness={1} side={THREE.DoubleSide} /></instancedMesh>;
 }
 
 const v3 = (x: number, z: number) => new THREE.Vector3(x, 0, z);
@@ -156,23 +152,27 @@ const Yol = memo(function Yol({ depo }: { depo: Dugum }) {
   return <mesh geometry={geo} receiveShadow><meshStandardMaterial color="#8d9aa7" roughness={1} side={THREE.DoubleSide} /></mesh>;
 });
 
-/** Yolu kapatan kar yığını ve arkasında kalan konvoy. */
+/** Yolu kapatan kar yığını: tek parça, yüzeyi pürüzlü. */
+const YIGIN = (() => {
+  const g = new THREE.SphereGeometry(1, 48, 28), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 0.74 + gurultu(x * 1.9 + 5, z * 1.9 + 3) * 0.42 + gurultu(x * 4.5 + 9, z * 4.5 + 7) * 0.1;
+    p.setXYZ(i, x * k, y * k, z * k);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+/** Yolu kapatan çığ ve arkasında kalan konvoy. */
 const Cig = memo(function Cig({ depo }: { depo: Dugum }) {
   const yer = cigYeri(depo.konum), gecit = Math.abs(depo.konum[0]) < 3;
+  const yigin: [number, number, number, number, number, number][] = [[0, 0, 0, 3.1, 1.25, 1.7], [-2, 0, 0.9, 1.7, 0.75, 1.2], [1.9, 0, 0.8, 1.5, 0.8, 1.1], [0.5, 0, 1.7, 1.3, 0.45, 0.8]];
   return (
     <group position={yer}>
-      {Array.from({ length: 13 }, (_, i) => {
-        const r = 0.45 + karma(i, 7) * 0.6;
-        return <mesh key={i} castShadow receiveShadow position={[(karma(i, 8) - 0.5) * 5.4, r * 0.35, (karma(i, 9) - 0.5) * 2.6]} rotation={[i, i * 2, 0]}><icosahedronGeometry args={[r, 1]} /><meshStandardMaterial color="#ffffff" flatShading roughness={0.9} /></mesh>;
-      })}
+      {yigin.map(([x, y, z, a, b, c], i) => <mesh key={i} castShadow receiveShadow geometry={YIGIN} position={[x, y, z]} rotation={[0, i * 1.7, 0]} scale={[a, b, c]}><meshStandardMaterial color="#f4f6f8" roughness={1} /></mesh>)}
+      {[0, 1, 2, 3, 4].map((i) => <mesh key={i} castShadow position={[(karma(i, 8) - 0.5) * 5, 0.15, 1.6 + karma(i, 9) * 1.4]} rotation={[i, i * 2, 0]} scale={0.14 + karma(i, 7) * 0.16}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#70777d" roughness={1} /></mesh>)}
       {gecit && [0, 1, 2].map((i) => { // konvoy yolun üstünde, çığın arkasında
-        const x = 0.4 + i * 0.12, z = -3.4 - i * 3.2, y = yukseklik(yer[0] + x, yer[2] + z) - yer[1];
-        return (
-          <group key={i} position={[x, y + 0.8, z]} scale={1.45}>
-            <mesh castShadow><boxGeometry args={[0.85, 0.8, 1.2]} /><meshStandardMaterial color="#4b5a4a" /></mesh>
-            <mesh castShadow position={[0, -0.1, 0.85]}><boxGeometry args={[0.8, 0.6, 0.5]} /><meshStandardMaterial color="#36424f" /></mesh>
-          </group>
-        );
+        const x = 0.4 + i * 0.12, z = -3.6 - i * 4, y = yukseklik(yer[0] + x, yer[2] + z) - yer[1];
+        return <group key={i} position={[x, y + 0.14, z]} scale={1.35}><Kamyon /></group>;
       })}
     </group>
   );
