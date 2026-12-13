@@ -12,6 +12,17 @@ function gurultu(x: number, z: number) {
 }
 const sirt = (x: number, z: number) => 1 - Math.abs(gurultu(x, z) * 2 - 1);
 
+/** Kat kat sırt gürültüsü: büyük sırtlar, üzerlerinde yarıklar. Yaklaşık 0–1. */
+function daglik(x: number, z: number) {
+  const bx = x + (gurultu(x * 0.07 + 3, z * 0.07) - 0.5) * 9, bz = z + (gurultu(x * 0.07, z * 0.07 + 8) - 0.5) * 9; // sırtlar düz çizgi olmasın
+  let t = 0, g = 0.5, f = 0.055, agir = 1;
+  for (let i = 0; i < 5; i++) {
+    const r = sirt(bx * f + i * 17, bz * f + i * 9) ** 2 * agir;
+    t += r * g; agir = Math.min(1, r * 1.8 + 0.15); g *= 0.52; f *= 2.1;
+  }
+  return Math.min(1, t * 1.25);
+}
+
 const GECIT_X = 9;
 /** Noktanın vadi tabanının ne kadar dışında kaldığı. Taban arkada daralıp geçide dönüşür. */
 function yamac(x: number, z: number) {
@@ -23,35 +34,70 @@ export function yukseklik(x: number, z: number) {
   const d = yamac(x, z);
   // Yan vadiler: öteki depoların yolları buradan gelir, bu yüzden dağ orada alçalır
   const yanVadi = karis(0.12, 1, yumusak(1.5, 8, Math.abs(z + 13.5)));
-  const dag = Math.min(d * 0.95, 13 + sirt(x * 0.05, z * 0.05) * 9) * (0.45 + 0.75 * sirt(x * 0.11 + 4, z * 0.11) + 0.22 * sirt(x * 0.31, z * 0.31)) * yanVadi;
+  const dag = d > 0 ? Math.min(d, 13 + sirt(x * 0.05, z * 0.05) * 9) * (0.4 + 1.15 * daglik(x, z)) * yanVadi : 0;
   const depoDuzlugu = 0.85 * (1 - yumusak(-9, -6, z));
   return taban + depoDuzlugu + dag + (gurultu(x * 0.22, z * 0.22) - 0.5) * 0.7 * yumusak(-8, -4, z) + (gurultu(x * 0.5 + 9, z * 0.5) - 0.5) * Math.min(1, d) * 1.2;
 }
 
-const KAR = new THREE.Color("#f3f2ee"), GOLGE = new THREE.Color("#d9e3ec"), KAYA = new THREE.Color("#8796a5");
+/** Kendini tekrar eden pürüz dokusu: r ve g eğim, b yükseklik. Dosya indirmeden, açılışta üretilir. */
+const PURUZ = (() => {
+  const n = 256, h = new Float32Array(n * n), veri = new Uint8Array(n * n * 4);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    let t = 0, g = 0.5;
+    for (let k = 8; k <= 128; k *= 2) {
+      const x = (i / n) * k, y = (j / n) * k, a = Math.floor(x), b = Math.floor(y), u = yumusak(0, 1, x - a), v = yumusak(0, 1, y - b), q = (p: number, r: number) => karma((p % k) + k * 3, (r % k) + k);
+      const deger = karis(karis(q(a, b), q(a + 1, b), u), karis(q(a, b + 1), q(a + 1, b + 1), u), v);
+      t += g * (k < 32 ? 1 - Math.abs(deger * 2 - 1) : deger); g *= 0.55;
+    }
+    h[j * n + i] = t;
+  }
+  const bayt = (x: number) => Math.max(0, Math.min(255, Math.round(x * 255)));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const y = j * n + i;
+    veri.set([bayt(0.5 + (h[j * n + ((i + 1) % n)] - h[j * n + ((i + n - 1) % n)]) * 1.6), bayt(0.5 + (h[((j + 1) % n) * n + i] - h[((j + n - 1) % n) * n + i]) * 1.6), bayt(h[y] * 0.9), 255], y * 4);
+  }
+  const d = new THREE.DataTexture(veri, n, n);
+  d.wrapS = d.wrapT = THREE.RepeatWrapping; d.magFilter = THREE.LinearFilter; d.minFilter = THREE.LinearMipmapLinearFilter; d.generateMipmaps = true; d.anisotropy = 8; d.needsUpdate = true;
+  return d;
+})();
 
-/** Kara hafif eş yükselti çizgileri ekler; harita hissi verir. */
-function esYukselti(s: { vertexShader: string; fragmentShader: string }) {
-  s.vertexShader = "varying float vYuk;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vYuk = position.y;");
-  s.fragmentShader = "varying float vYuk;\n" + s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-    { float h = vYuk * .9; float c = 1. - min(abs(fract(h - .5) - .5) / fwidth(h), 1.); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .55, .66), c * .28); }`);
+/** Dik yere kaya, yatık yere kar koyar; ikisine de ışığı kıran pürüz verir. */
+function kayaVeKar(s: { uniforms: Record<string, { value: unknown }>; vertexShader: string; fragmentShader: string }) {
+  s.uniforms.puruz = { value: PURUZ };
+  s.vertexShader = "attribute float dis; varying float vDis; varying vec3 vYer; varying vec3 vDik;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vYer = position; vDik = normal; vDis = dis;");
+  s.fragmentShader = `varying float vDis; varying vec3 vYer; varying vec3 vDik; uniform sampler2D puruz;
+    vec3 gDik; float gKar;
+    vec3 ucYon(vec3 p, vec3 w) { return texture2D(puruz, p.zy).xyz * w.x + texture2D(puruz, p.xz).xyz * w.y + texture2D(puruz, p.xy).xyz * w.z; }
+    ` + s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
+    {
+      vec3 n = normalize(vDik), w = pow(abs(n), vec3(4.)); w /= w.x + w.y + w.z;
+      vec3 iri = ucYon(vYer * vec3(.055, .075, .055), w), ince = ucYon(vYer * .21, w);
+      gKar = smoothstep(.47, .60, n.y + (iri.z - .5) * .62 + (ince.z - .5) * .22);
+      gKar = mix(1., gKar, smoothstep(.15, .9, vDis)); // vadi tabanı hep karlı kalır, yazılar okunur
+      // Kaya: yatay katmanlar ve çatlaklar
+      float katman = texture2D(puruz, vec2(vYer.y * .16 + iri.z * .3, (vYer.x + vYer.z) * .012)).z;
+      vec3 kaya = mix(vec3(.135, .15, .17), vec3(.47, .475, .48), clamp(katman * .7 + ince.z * .9 - .35, 0., 1.));
+      // Kar: rüzgârın bıraktığı hafif ton farkı
+      vec3 kar = mix(vec3(.80, .86, .92), vec3(.955, .955, .94), clamp(iri.z * 1.3, 0., 1.));
+      diffuseColor.rgb = mix(kaya, kar, gKar);
+      vec2 e = (iri.xy - .5) * 1.1 + (ince.xy - .5) * .8;
+      float guc = mix(1.5, .34, gKar);
+      // Eğim, yüzeyin kendi düzleminde uygulanır
+      vec3 sapma = vec3(e.x * (w.y + w.z), e.y * (w.x + w.z) , e.y * w.y + e.x * w.x);
+      gDik = normalize(n - (sapma - n * dot(sapma, n)) * guc);
+    }`).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n normal = normalize(mat3(viewMatrix) * gDik);");
 }
 
 function Zemin() {
   const geo = useMemo(() => {
-    const g = new THREE.PlaneGeometry(150, 120, 230, 190).rotateX(-Math.PI / 2).translate(0, 0, -36);
+    const g = new THREE.PlaneGeometry(150, 120, 400, 320).rotateX(-Math.PI / 2).translate(0, 0, -36);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) p.setY(i, yukseklik(p.getX(i), p.getZ(i)));
     g.computeVertexNormals();
-    const n = g.attributes.normal, renk = new Float32Array(p.count * 3), c = new THREE.Color();
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), z = p.getZ(i), dik = yumusak(0.66, 0.42, n.getY(i)) * Math.min(1, yamac(x, z) / 3);
-      c.copy(KAR).lerp(GOLGE, gurultu(x * 0.09, z * 0.09) * 0.55).lerp(KAYA, dik * 0.8).toArray(renk, i * 3);
-    }
-    g.setAttribute("color", new THREE.BufferAttribute(renk, 3));
+    g.setAttribute("dis", new THREE.Float32BufferAttribute(Array.from({ length: p.count }, (_, i) => Math.min(1, yamac(p.getX(i), p.getZ(i)) / 3)), 1)); // 0 vadi tabanı, 1 yamaç
     return g;
   }, []);
-  return <mesh geometry={geo} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={0.95} onBeforeCompile={esYukselti} /></mesh>;
+  return <mesh geometry={geo} receiveShadow castShadow><meshStandardMaterial roughness={0.95} onBeforeCompile={kayaVeKar} /></mesh>;
 }
 
 /** Yamaç eteklerine serpilmiş karlı çamlar. */
