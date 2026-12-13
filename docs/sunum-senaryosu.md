@@ -45,21 +45,50 @@ Plan A zararı yarıya indirir ama çözüm değildir: radar toleransını aşt�
 
 ## Canlı demo (yaklaşık 3,5 dakika)
 
-| Süre | Yapılacak | Ekranda | Söylenecek |
-|---|---|---|---|
-| 0.00 | **SAHNE-1** | Seviye 0, zarar 0 $ | "Sakin bir gün. Sistem yalnızca izliyor." |
-| 0.20 | Yakıt gecikmesini 0'dan 10'a kaydır | Etkilenen görev 0 → 1 → 3 → 5 → 6 → 8 → 10 | "Tek depo gecikiyor. 4 saatte ertelemek yetiyor; 5. saatte Kriz Masası devreye giriyor." |
-| 1.00 | **Başlangıca dön** (ana kriz) | 143.488 $ → 52.165 $, Plan B | "C beklemek, yetmiyor. A eldeki yakıtla hastaneyi kurtarıyor. B radarı da kurtarıyor: 10 etkilenen görev 2'ye iniyor." |
-| 1.40 | **SAHNE-4** | Plan A önerilir, 26.675 $ | "Her krize helikopter göndermiyor. Burada stok kaydırmak yetiyor." |
-| 2.10 | **SAHNE-7** | Ek harcama 91.567 $, Seviye 3 | "Üç depo birden. Sınır aşılıyor; plan yasaklanmıyor, üst makama çıkıyor." |
-| 2.40 | **SAHNE-8** | Korunan stratejik 1/2, en az zararlı | "Aynı kriz, aynı uçuş, yalnızca karar 9. saate kaldı. Artık radar kurtarılamıyor." |
-| 3.10 | **SAHNE-10** | 10,2 milyon $, yıkıcı | "Her şey çökünce çözüm uydurmuyor, kararı Kriz Masası'na bırakıyor." |
+**Başlamadan önce:** `noron.html#acilis` adresini açın ve ekranı açılışta bekletin. Açılışı ekrandan okumayın; sorunu kendi cümlenizle anlatıp sağ oka basın. Süre, haritanın ilk göründüğü andan başlar.
 
-**Yedekte:** SAHNE-2 (Seviye 1), SAHNE-3 (Plan C), SAHNE-5 (16 saat), SAHNE-6 (%50 teslimat), SAHNE-9 (uçuş yok), SAHNE-11 (Bravo karda).
+### 1. Hikâye (0.00 – 1.30, yalnızca sağ ok)
 
-Kitapçığın üç zorunlu testi: 4'ten 16 saate (SAHNE-3 → SAHNE-5), %100'den %50'ye (SAHNE-6), tolerans aşılınca Seviye 3 (4'ten 5 saate kaydırma).
+| Süre | Ekranda | Söylenecek |
+|---|---|---|
+| 0.00 | Sakin bir gün, hepsi yeşil | "Dört depo, on görev. Arkada depolar, önde cephe. Her şey zamanında." |
+| 0.10 | Geçit kapanır, 10/10, 143.488 $ | "Kar geçidi kapattı, yakıt 10 saat gecikiyor. Yalnızca bir depo aksadı ama on görevin hepsi etkilendi." |
+| 0.30 | Tahliyenin yolu parlak kalır | "Yaralı tahliyesi yakıt kullanmıyor. Yine de 7 saat gecikiyor, çünkü hem hastaneyi hem radarı bekliyor." |
+| 0.45 | Plan C, 143.488 $ | "Beklersek hastane de radar da sınırını aşıyor." |
+| 0.55 | Plan A, 72.982 $ | "Eldeki yakıtı kaydırırsak hastane kurtuluyor, radar kurtulamıyor." |
+| 1.05 | Plan B, 52.165 $, 2/10 | "Helikopterle ikisi de zamanında açılıyor." |
+| 1.15 | Kararı insan verir | "Ama bedeli var: hastane yakıtın %97'siyle, radar %75'iyle çalışacak. Bu bedeli sistem değil, insan kabul eder." |
 
-**Nasıl gösterilir?** Ekrandaki öncesi/sonrası şeridi, hazır bir kriz seçilince onu başlangıç alır.
+### 2. Koşul değişir (1.30 – 2.15)
+
+| Yapılacak | Ekranda | Söylenecek |
+|---|---|---|
+| **Serbest moda geç**, Kriz listesinden **Yakıt 4 saat gecikti** | 14.275 $, 3 görev, Plan C | "Gecikme 4 saatse helikopter göndermiyor. Beklemek yetiyor." |
+| **Gecikme** çubuğunu 16 saate çek | 14.275 $ → 257.569 $, 3 → 10 görev, Plan C → Plan B, onay 2 → 3 | "Gecikmeyi 16 saate çıkarıyorum. Zarar, öneri ve onay makamı aynı anda değişti. Bunlar hazır ekran değil, şimdi hesaplandı." |
+
+### 3. Karar (2.15 – 3.00)
+
+| Yapılacak | Ekranda | Söylenecek |
+|---|---|---|
+| **Karar ver** sekmesi | Plan B 86.337 $, onay düğmesi kilitli | "Bedeller kabul edilmeden onay düğmesi açılmıyor." |
+| Üç kutuyu tek tek işaretle | Eksik malzeme, yapılamayan konvoy dolumu, 45.783 $ uçuş | "Bu planda konvoy dolumu yapılamıyor. Sistem bunu saklamıyor, yetkiliye soruyor." |
+| **Uygun görüş ver**, sonra **Plan B'yi onayla** | Plan B onaylandı, iki makam ve saat | "Seviye 3 olduğu için iki ayrı makam gerekiyor." |
+
+### 4. Rapor ve kapanış (3.00 – 3.30)
+
+| Yapılacak | Ekranda | Söylenecek |
+|---|---|---|
+| **Plan B raporu (PDF)** düğmesi, inen dosyayı aç | Onaylı acil durum kartı | "Sistem kapansa bile ekip bu kâğıtla devam eder. Sistem önerdi, kararı insan verdi." |
+
+**Süre azalırsa:** 2. bölümü atlayın, hikâyeden doğrudan **Karar ver**'e geçin. O zaman ana kriz açıktır: 52.165 $ ve iki kutu (eksik malzeme, ek harcama).
+
+**Bir şey ters giderse:** Sayfayı yenileyin, kaldığı yerden açılır. Harita hiç açılmazsa sade görünüme geçin (adresten `noron.html` kısmını silin). O da olmazsa yedek videoyu oynatın.
+
+**Demodan sonra yeniden başlamak için:** Altta **Açılış** bağlantısına basın, ya da `#acilis` adresini yazın.
+
+## Jüri koşul değiştirmek isterse
+
+Üstteki şerit başlangıç ile yeni durumu yan yana gösterir. Hazır bir kriz seçilince başlangıç o kriz olur.
 
 | Test | Yapılacak | Müdahalesiz zarar | Öneri | Onay seviyesi |
 |---|---|---|---|:-:|
@@ -69,22 +98,30 @@ Kitapçığın üç zorunlu testi: 4'ten 16 saate (SAHNE-3 → SAHNE-5), %100'de
 
 **%50 testinde:** Plan B iki durumda da 52.165 $ tutar. Değişen, müdahale edilmezse oluşacak zarar ve yapılamayan görev sayısıdır (0 → 7). Etkilenen sayısı 10'dan 9'a iner, ama bu iyileşme değildir: yapılamayan görevler ekibi meşgul etmediği için eğitim zamanında yürür.
 
+**Tolerans aşılınca Seviye 3:** "Yakıt 4 saat gecikti" krizinde gecikmeyi 5'e çekin, onay 2'den 3'e çıkar.
+
+**Vakit kalırsa gösterilecek üç kriz:**
+
+- **Yakıt 4 saat geç, %80'i geldi:** Plan A önerilir, 26.675 $. "Her krize helikopter göndermiyor."
+- **Onay gecikti: karar 9. saatte:** Korunan stratejik görev 1/2. "Aynı kriz, aynı uçuş, yalnızca karar geç kaldı. Artık radar kurtarılamıyor."
+- **Tam çöküş:** 10,2 milyon $. "Çözüm uydurmuyor, kararı Kriz Masası'na bırakıyor."
+
 ## Bütün sahneler
 
-| Sahne | Durum | Seviye | Öneri | Müdahalesiz | Plan |
-|---|---|:-:|---|---:|---:|
-| Ana kriz | 10 saat, %90 | 3 → 2 | B | 143.488 $ | 52.165 $ |
-| 1 | Sapma yok | 0 → 0 | C | 0 $ | 0 $ |
-| 2 | Tıbbi setlerin %80'i | 1 → 1 | A | 93.000 $ | 0 $ |
-| 3 | Yakıt 4 saat | 2 → 2 | C | 14.275 $ | 14.275 $ |
-| 4 | Yakıt 4 saat, %80 | 3 → 2 | A | 1.192.275 $ | 26.675 $ |
-| 5 | Yakıt 16 saat | 3 → 2 | B | 268.828 $ | 86.337 $ |
-| 6 | Yakıt 10 saat, %50 | 3 → 2 | B | 7.769.881 $ | 52.165 $ |
-| 7 | Üç depo birden | 3 → 3 | B, bütçe aşımı | 154.963 $ | 100.288 $ |
-| 8 | Karar 9. saatte | 3 → 3 | B, en az zararlı | 143.488 $ | 116.591 $ |
-| 9 | Uçuş yok | 3 → 3 | A, en az zararlı | 143.488 $ | 72.982 $ |
-| 10 | Tam çöküş | 3 → 3 | A, en az zararlı, yıkıcı | 10.236.200 $ | 10.236.200 $ |
-| 11 | Yakıt geldi, Bravo 14. saatte varıyor | 3 → 3 | A, en az zararlı | 66.927 $ | 66.927 $ |
+| Sahne | Ekrandaki adı | Durum | Seviye | Öneri | Müdahalesiz | Plan |
+|---|---|---|:-:|---|---:|---:|
+| Ana kriz | Kar fırtınası: yakıt 10 saat geç | 10 saat, %90 | 3 → 2 | B | 143.488 $ | 52.165 $ |
+| 1 | Sakin gün: her şey zamanında | Sapma yok | 0 → 0 | C | 0 $ | 0 $ |
+| 2 | Tıbbi setlerin %80'i geldi | Tıbbi setlerin %80'i | 1 → 1 | A | 93.000 $ | 0 $ |
+| 3 | Yakıt 4 saat gecikti | Yakıt 4 saat | 2 → 2 | C | 14.275 $ | 14.275 $ |
+| 4 | Yakıt 4 saat geç, %80'i geldi: stok kaydırma yetiyor | Yakıt 4 saat, %80 | 3 → 2 | A | 1.192.275 $ | 26.675 $ |
+| 5 | Fırtına büyüyor: 16 saat gecikme | Yakıt 16 saat | 3 → 2 | B | 268.828 $ | 86.337 $ |
+| 6 | Yakıtın yarısı yolda kaldı (%50) | Yakıt 10 saat, %50 | 3 → 2 | B | 7.769.881 $ | 52.165 $ |
+| 7 | Üç depo birden: yakıt, tıbbi set, batarya | Üç depo birden | 3 → 3 | B, bütçe aşımı | 154.963 $ | 100.288 $ |
+| 8 | Onay gecikti: karar 9. saatte | Karar 9. saatte | 3 → 3 | B, en az zararlı | 143.488 $ | 116.591 $ |
+| 9 | Fırtınada uçuş yok | Uçuş yok | 3 → 3 | A, en az zararlı | 143.488 $ | 72.982 $ |
+| 10 | Tam çöküş: ikmal, yedek ve uçuş yok | Tam çöküş | 3 → 3 | A, en az zararlı, yıkıcı | 10.236.200 $ | 10.236.200 $ |
+| 11 | Yakıt geldi ama Bravo ekibi karda kaldı | Yakıt geldi, Bravo 14. saatte varıyor | 3 → 3 | A, en az zararlı | 66.927 $ | 66.927 $ |
 
 **SAHNE-9 ana krizin yedeğidir:** Helikopter uçamazsa Plan A hastaneyi yine kurtarır, radar kaybedilir.
 
