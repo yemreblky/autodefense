@@ -8,6 +8,7 @@ import { agKur, riskYazisi, type Gorunum } from "./ag-verisi.ts";
 import { Ag3B } from "./Ag3B.tsx";
 import { Ayarla } from "./Ayarla.tsx";
 import { Fark } from "./Fark.tsx";
+import { Acilis, acilisAdresi } from "./Acilis.tsx";
 import { adrestekiAdim, Hikaye } from "./Hikaye.tsx";
 import { KararVer, kararYazisi } from "./KararVer.tsx";
 import { pdfYukle } from "./rapor.ts";
@@ -53,7 +54,8 @@ function Ekran() {
   const [haber, setHaber] = useState(acilis.haber), [saklanamadi, setSaklanamadi] = useState(false);
   // Karşılaştırmanın başlangıcı: hazır kriz seçilince o kriz olur, çubuk oynayınca değişmez.
   const [bazGirdi, setBazGirdi] = useState(acilis.baz.girdi), [baz, setBaz] = useState(acilis.baz);
-  const [hikaye, setHikaye] = useState(() => adrestekiAdim() ?? (acilis.ilkGiris ? 0 : null)), hikayeBitti = useCallback(() => setHikaye(null), []); // null: serbest mod
+  const [hikaye, setHikaye] = useState(adrestekiAdim), hikayeBitti = useCallback(() => setHikaye(null), []); // null: serbest mod
+  const [giris, setGiris] = useState(() => acilisAdresi() || (!!acilis.ilkGiris && adrestekiAdim() === null)), vadiyeGec = useCallback(() => { setGiris(false); setHikaye(0); }, []);
   const { sonuc } = durum;
   const plan = sonuc.planlar.find((p) => p.id === (istenen === "ONERI" ? sonuc.onerilen : istenen) && p.uygulanabilir), gorunum: Gorunum = plan ? plan.id : "MUD";
   const ag = useMemo(() => agKur(veri, sonuc, gorunum, durum.girdi), [durum, gorunum]);
@@ -96,6 +98,7 @@ function Ekran() {
     : karar ? [karar.tur === "RED" ? "uyari" : "iyi", `${kararYazisi(karar)}${karar.tur === "RED" ? ", yeniden değerlendirme istendi" : ""}. ${karar.makam}, kayıt ${saat(karar.karar)}, krizin ${karar.krizSaati ?? 0}. saati.`]
     : onaysiz ? ["iyi", sakin]
     : saklanamadi ? ["uyari", "Bu tarayıcı kayda izin vermiyor; sayfa yenilenirse ayarların kaybolur."] : null;
+  if (giris) return <Acilis onGec={vadiyeGec} />;
   if (hikaye !== null) return <Hikaye ilk={hikaye} onBitir={hikayeBitti} />;
   return (
     <div className="ekran">
@@ -136,7 +139,7 @@ function Ekran() {
       <footer className="aciklama">
         <span className="olcek">Zamanında<i />Sınırda<i />Kritik</span>
         <span><i className="duz" />Malzeme</span><span><i className="ok" />Önceki görev</span><span><i className="kesik" />Aynı ekip</span>
-        <span>Nörona tıkla: yaklaş, Esc: geri dön</span><button onClick={() => { setSecili(null); setHikaye(0); }}>Hikâyeyi göster</button><a href="./">Sade görünüm</a>
+        <span>Nörona tıkla: yaklaş, Esc: geri dön</span><button onClick={() => { setSecili(null); setGiris(true); }}>Açılış</button><button onClick={() => { setSecili(null); setHikaye(0); }}>Hikâyeyi göster</button><a href="./">Sade görünüm</a>
       </footer>
     </div>
   );
